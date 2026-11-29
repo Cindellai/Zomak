@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, MapPin } from 'lucide-react'
+import { Fragment, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react'
 
 import { JsonLd } from '@/components/seo/JsonLd'
-import { providers, providerClinicalInterests, providerSeo } from '@/data/providers'
+import { getProviderLocationLabels, providers, providerClinicalInterests, providerSeo } from '@/data/providers'
 import type { Provider } from '@/data/providers'
 import { locations } from '@/data/site'
 import { absoluteUrl, pageMetadata } from '@/lib/seo'
@@ -44,21 +45,11 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
     notFound()
   }
 
-  const providerLocations = provider.slug === 'izuchukwu-ezeh'
-    ? 'Rotating Specialist · All ZOMAK Locations'
-    : provider.slug === 'chika-olijo'
-      ? 'ZOMAK Northmount and ZOMAK Fairview · Referrals accepted from all five locations'
-      : provider.locations?.length
-        ? provider.locations.join(', ')
-    : provider.secondaryLocation
-      ? `${provider.location} and ${provider.secondaryLocation}`
-      : provider.location
-  const affiliationLabels = provider.locations?.length
-    ? provider.locations
-    : [provider.location, provider.secondaryLocation].filter((item): item is string => Boolean(item))
+  const affiliationLabels = getProviderLocationLabels(provider)
   const affiliatedClinics = affiliationLabels
-    .map(findClinicByProviderLabel)
+    .map((label) => locations.find(({ shortName }) => label === `Zomak ${shortName}`))
     .filter((clinic): clinic is (typeof locations)[number] => Boolean(clinic))
+  const clinicNote = provider.slug === 'izuchukwu-ezeh' ? 'Rotates across all five Zomak clinics' : ''
   const clinicalInterests = providerClinicalInterests[provider.slug] || []
   const bookingHref = provider.slug === 'izuchukwu-ezeh'
     ? '/services/internal-medicine#referral-process'
@@ -67,10 +58,9 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
       : affiliatedClinics.length === 1
         ? `/locations/${affiliatedClinics[0].slug}`
         : '/locations#choose-clinic'
-  const bookingLabel = provider.slug === 'izuchukwu-ezeh' || provider.slug === 'chika-olijo'
-    ? 'Review referral process'
-    : 'Book appointment'
-  const bookingInstructions = getBookingInstructions(provider, affiliatedClinics[0]?.name)
+  const requiresReferral = provider.status === 'Referral Required'
+  const bookingLabel = provider.slug === 'barrow' ? 'Contact Centre Street' : 'Book appointment'
+  const bookingInstructions = getBookingInstructions(provider, affiliatedClinics[0]?.shortName)
   const physicianSchema = {
     '@context': 'https://schema.org',
     '@type': 'Physician',
@@ -95,154 +85,193 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
     }))
   }
 
+  // Areas of care: desktop left column; directly under the header on phones.
+  const areasOfCare = (
+  <section aria-labelledby="areas-of-care-heading">
+    <h2 id="areas-of-care-heading" className="font-serif text-[22px] font-normal">Areas of care</h2>
+    {clinicalInterests.length > 0 ? (
+      <ul className="mt-3 grid list-disc gap-2 pl-5 marker:text-teal">
+        {clinicalInterests.map((interest) => (
+          <li className="pl-1 text-[15px] leading-relaxed text-ink" key={interest}>{interest}</li>
+        ))}
+      </ul>
+    ) : (
+      <p className="mt-3 text-[15px] leading-relaxed text-ink">Approved clinical-interest information is forthcoming.</p>
+    )}
+  </section>
+  )
+
   return (
-    <section className="min-h-screen bg-white px-5 pb-20 pt-24 text-[#333333] antialiased sm:px-10 sm:pb-24 sm:pt-28 lg:px-16">
+    <section className="min-h-screen bg-white px-5 pb-20 pt-24 text-ink antialiased sm:px-10 sm:pb-24 sm:pt-24 lg:px-16">
       <JsonLd data={physicianSchema} />
-      <div className="mx-auto max-w-[1320px]">
-        
-        {/* Back Navigation Link */}
-        <div className="mb-8">
-          <Link
-            href="/doctors"
-            className="inline-flex items-center gap-2 text-[14px] font-normal text-black no-underline transition hover:text-[#2AA7A1]"
-          >
-            <ArrowLeft size={18} />
-            Back to providers
-          </Link>
-        </div>
+      <div className="mx-auto max-w-[1200px]">
+        <Link href="/doctors" className="inline-flex min-h-11 items-center gap-2 text-[14px] text-ink no-underline transition-colors hover:text-teal-text">
+          <ArrowLeft size={17} aria-hidden="true" />
+          Back to providers
+        </Link>
 
-        {/* Outer Split Layout */}
-        <div className="grid gap-9 sm:gap-10 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[350px_minmax(0,1fr)] xl:gap-12">
-          
-          {/* Main Biography Stream Column */}
-          <article className="lg:col-start-2 lg:row-start-1">
-            
-            {/* Header Identity Block */}
-            <div className="mb-7 border-b border-neutral-100 pb-7">
-              <h1
-                className="font-serif text-[34px] font-normal leading-[1.08] tracking-tight text-[#333333] sm:text-[42px] lg:text-[48px]"
-              >
-                {provider.name}
-              </h1>
-
-              <p className="mt-3 text-[16px] leading-7 text-[#333333]">
-                {provider.credentials ? provider.credentials.replaceAll(', ', ' · ') : 'Verified credentials forthcoming'}
+        <div className="mt-6 grid gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[380px_minmax(0,1fr)] xl:gap-20">
+          {/* Biography */}
+          <article className="min-w-0 lg:col-start-2 lg:row-start-1">
+            <header>
+              <p className="text-[15px] font-medium text-teal-text">{provider.role}</p>
+              <h1 className="mt-2 font-serif text-[clamp(2.125rem,4vw,3rem)] font-normal leading-[1.08] tracking-tight">{provider.name}</h1>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-ink">
+                {provider.credentials
+                  ? provider.credentials.split(', ').map((credential, index, all) => (
+                      // Each credential stays whole; the space after its separator is where lines may break.
+                      <Fragment key={credential}>
+                        <span className="whitespace-nowrap">
+                          {credential}
+                          {index < all.length - 1 && <span aria-hidden="true">&nbsp;·</span>}
+                        </span>
+                        {index < all.length - 1 && ' '}
+                      </Fragment>
+                    ))
+                  : 'Verified credentials forthcoming'}
               </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <p className="text-[17px] font-medium text-[#333333]">{provider.role}</p>
-                <p className="rounded-full bg-[#E7F5F2] px-3 py-1.5 text-[14px] font-medium text-[#247F7A]">{provider.status}</p>
-              </div>
-            </div>
-
-            {/* Narrative Body Text */}
-            <div className="space-y-3">
-              {provider.description.split(/\n\s*\n/).map((paragraph) => {
-                const lines = paragraph.split('\n')
-                const isCertificationList = lines[0] === 'Certifications:'
-
-                if (isCertificationList) {
-                  return (
-                    <div key={paragraph}>
-                      <p className="text-[17px] font-medium text-[#333333]">Certifications</p>
-                      <ul className="mt-2 list-disc space-y-1.5 pl-6 marker:text-[#2AA7A1]">
-                        {lines.slice(1).map((line) => (
-                          <li className="pl-1 text-[16px] font-light leading-7 text-neutral-600 sm:text-[17px]" key={line}>
-                            {line.replace(/^[-–]\s*/, '')}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )
-                }
-
-                return (
-                  <p className="whitespace-pre-line text-[16px] font-light leading-8 text-neutral-600 sm:text-[17px]" key={paragraph}>
-                    {paragraph}
+              {/* Clinic and availability, said once each */}
+              <div className="mt-7 space-y-3 text-[15px] leading-relaxed">
+                <p className="flex items-start gap-2">
+                  <MapPin size={16} className="mt-[3px] shrink-0 text-teal-text" aria-hidden="true" />
+                  {affiliatedClinics.length >= 3 ? (
+                    // Many clinics: one tidy line instead of a long wrapped list.
+                    <Link href="/locations" className="text-ink underline decoration-ink/25 underline-offset-4 hover:text-teal-text">
+                      {clinicNote || `All ${affiliatedClinics.length} Zomak clinics`}
+                    </Link>
+                  ) : (
+                    <span>
+                      {affiliatedClinics.map((clinic, index) => (
+                        <span key={clinic.slug}>
+                          {index > 0 && <span aria-hidden="true"> · </span>}
+                          <Link href={`/locations/${clinic.slug}`} className="text-ink underline decoration-ink/25 underline-offset-4 hover:text-teal-text">
+                            {affiliatedClinics.length === 1 ? `Zomak ${clinic.shortName}` : clinic.shortName}
+                          </Link>
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </p>
+                {requiresReferral ? (
+                  <p>
+                    By referral only. Ask your healthcare provider or any Zomak clinic to send one.{' '}
+                    <Link href={bookingHref} className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:text-teal-text">
+                      How referrals work <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
                   </p>
-                )
-              })}
+                ) : (
+                  <p>{formatStatus(provider.status)}</p>
+                )}
+              </div>
+            </header>
+
+            <div className="mt-10 lg:hidden">{areasOfCare}</div>
+
+            <div className="mt-10 space-y-5">
+              {provider.description
+                .split(/\n\s*\n/)
+                .filter((paragraph) => !isAvailabilityLine(paragraph) && !paragraph.trim().startsWith('Certifications:'))
+                .map((paragraph) => (
+                  <BioBlock key={paragraph} text={paragraph} />
+                ))}
             </div>
 
-            {/* Call To Action Block */}
-            <div className="mt-12 border-t border-neutral-100 pt-8">
-              <p className="mb-5 max-w-[720px] text-[15px] leading-7 text-neutral-600">{bookingInstructions}</p>
-              <Link
-                href={bookingHref}
-                className="inline-flex w-full items-center justify-center rounded-[12px] bg-[#333333] px-8 py-4 text-[15px] font-normal text-white no-underline transition hover:bg-[#2AA7A1] sm:w-auto"
-              >
-                {bookingLabel}
-              </Link>
-            </div>
-
+            {!requiresReferral && (
+              <div className="mt-10">
+                <p className="max-w-[60ch] text-[15px] leading-relaxed text-ink">{bookingInstructions}</p>
+                <Link
+                  href={bookingHref}
+                  className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-7 text-[15px] text-white no-underline transition-colors hover:bg-teal sm:w-auto"
+                >
+                  {bookingLabel}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            )}
           </article>
 
-          {/* Left Sticky/Fixed Frame Profile Panel */}
-          <aside className="lg:col-start-1 lg:row-start-1">
-            <div className="aspect-[4/5] overflow-hidden rounded-[20px] bg-[#BFEAE7]">
+          {/* Photo, clinic and areas of care (stays in view on desktop) */}
+          <aside className="order-first min-w-0 lg:sticky lg:top-24 lg:order-none lg:col-start-1 lg:row-start-1 lg:self-start">
+            <div className="aspect-square w-full overflow-hidden rounded-2xl bg-mint sm:aspect-[4/5] sm:max-w-[360px] lg:max-w-none">
               {provider.image ? (
-                <img
-                  src={provider.image}
-                  alt={provider.name}
-                  className="h-full w-full object-cover object-top"
-                />
+                <img src={provider.image} alt={provider.name} className="h-full w-full object-cover object-top" />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-5xl font-medium text-[#2AA7A1]" aria-label={`${provider.name} photo forthcoming`}>
+                <div className="flex h-full w-full items-center justify-center font-serif text-5xl text-teal-text" aria-label={`${provider.name} photo forthcoming`}>
                   {provider.name.split(' ').slice(1).map((part) => part[0]).join('')}
                 </div>
               )}
             </div>
 
-            {/* Minimal Flat Footer Meta tags */}
-            <div className="mt-6 border-b border-[#333333]/10 pb-7">
-              <div className="flex items-start gap-3 text-[#333333]">
-                <MapPin size={20} className="mt-0.5 shrink-0 text-[#2AA7A1]" />
-                <div className="text-[17px] leading-7">
-                  {affiliatedClinics.length === 1 ? (
-                    <Link className="font-medium text-[#333333] underline decoration-[#2AA7A1]/35 underline-offset-4 hover:text-[#247F7A]" href={`/locations/${affiliatedClinics[0].slug}`}>
-                      ZOMAK {shortClinicName(affiliatedClinics[0].name)}
-                    </Link>
-                  ) : (
-                    <>
-                      <p className="font-medium">{providerLocations}</p>
-                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[15px]">
-                        {affiliatedClinics.map((clinic) => (
-                          <Link className="text-[#247F7A] underline decoration-[#2AA7A1]/25 underline-offset-4" href={`/locations/${clinic.slug}`} key={clinic.slug}>
-                            {shortClinicName(clinic.name)}
-                          </Link>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <section className="mt-7" aria-labelledby="areas-of-care-heading">
-              <h2 id="areas-of-care-heading" className="font-serif text-[25px] font-normal text-[#333333]">Areas of care</h2>
-              {clinicalInterests.length > 0 ? (
-                <ul className="mt-4 grid list-disc gap-2.5 pl-5 marker:text-[#2AA7A1]">
-                  {clinicalInterests.map((interest) => (
-                    <li className="pl-1 text-[15px] leading-6 text-[#333333]" key={interest}>{interest}</li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-4 text-[15px] leading-7 text-[#333333]">Approved clinical-interest information is forthcoming.</p>
-              )}
-            </section>
+            <div className="mt-8 hidden lg:block">{areasOfCare}</div>
           </aside>
-
         </div>
-
       </div>
     </section>
   )
 }
 
+/**
+ * Renders one bio paragraph with light structure: a short first line followed by more text becomes a
+ * sub-heading, and lines starting with "•" or "-" become a proper list.
+ */
+function BioBlock({ text }: { text: string }) {
+  const lines = text.split('\n').map((line) => line.trim()).filter(Boolean)
+  const isBullet = (line: string) => /^[•\-–]\s+/.test(line)
+  const looksLikeHeading = lines.length > 1 && lines[0].length <= 40 && !/[.:,;!?]$/.test(lines[0]) && !isBullet(lines[0])
+
+  const parts: ReactNode[] = []
+  let bullets: string[] = []
+  const flushBullets = () => {
+    if (!bullets.length) return
+    parts.push(
+      <ul key={`list-${parts.length}`} className="list-disc space-y-1 pl-5 marker:text-teal">
+        {bullets.map((item) => (
+          <li key={item} className="pl-1">{item}</li>
+        ))}
+      </ul>
+    )
+    bullets = []
+  }
+
+  lines.forEach((line, index) => {
+    if (isBullet(line)) {
+      bullets.push(line.replace(/^[•\-–]\s+/, ''))
+      return
+    }
+    flushBullets()
+    if (index === 0 && looksLikeHeading) {
+      parts.push(<h2 key="heading" className="font-serif text-[21px] font-normal leading-snug">{line}</h2>)
+    } else {
+      parts.push(<p key={`p-${index}`}>{line}</p>)
+    }
+  })
+  flushBullets()
+
+  return <div className="max-w-[68ch] space-y-2.5 text-[16px] leading-relaxed text-ink sm:text-[17px]">{parts}</div>
+}
+
+/** Bio sentences like "He is accepting patients." that only repeat the status line in the header. */
+function isAvailabilityLine(paragraph: string) {
+  const text = paragraph.trim()
+  return (
+    /^(Dr\. [\w-]+|He|She) is (currently |now )?accepting (new )?patients\.$/i.test(text) ||
+    /^Patient acceptance is assessed .* case-by-case basis\.$/i.test(text)
+  )
+}
+
+/** Plain-language status line (no badge). */
+function formatStatus(status: string) {
+  if (status === 'Accepting New Patients and Walk-ins') return 'Accepting new patients and walk-ins'
+  if (status === 'Accepting New Patients') return 'Accepting new patients'
+  if (status === 'Case-by-Case') return 'Accepting new patients case-by-case'
+  if (status === 'Referral Required') return 'By referral only'
+  return status
+}
+
 function getProviderPageTitle(provider: Provider) {
   const area = provider.slug === 'chika-olijo'
     ? 'Calgary'
-    : provider.location === 'All ZOMAK Locations'
+    : provider.location === 'All Zomak Locations'
       ? 'Calgary and Cochrane'
       : provider.location.includes('Griffin Road')
         ? 'Cochrane'
@@ -264,45 +293,25 @@ function getProviderPageTitle(provider: Provider) {
           ? 'Family Doctor Accepting New Patients'
           : 'Family Physician'
 
-  return `${provider.name} | ${intent} in ${area} | ZOMAK`
+  return `${provider.name} | ${intent} in ${area} | Zomak`
 }
 
 function getBookingInstructions(provider: Provider, clinicName?: string) {
   if (provider.slug === 'izuchukwu-ezeh') {
-    return 'Internal medicine is available by referral. Choose a ZOMAK clinic to initiate the referral; appointment location and timing are confirmed after review.'
+    return 'Ask your healthcare provider or any Zomak clinic to send a referral. Dr. Ezeh sees patients at all five clinics. The clinic confirms the appointment location and time after reviewing your referral.'
   }
 
   if (provider.slug === 'chika-olijo') {
-    return 'Pediatric care is available by referral. Referrals may be initiated through any ZOMAK clinic, with appointments provided at Northmount or Fairview.'
+    return 'Ask your healthcare provider or any Zomak clinic to send a referral. Dr. Olijo sees patients at Northmount and Fairview.'
   }
 
-  const clinic = clinicName ? shortClinicName(clinicName) : 'the physician’s clinic'
+  const clinic = clinicName || 'the physician’s clinic'
+  if (provider.slug === 'barrow') {
+    return `Contact ${clinic} to ask about appointment availability with Dr. Barrow.`
+  }
   if (provider.status === 'Case-by-Case') {
     return `Contact ${clinic} to ask whether this physician is currently accepting patients and to confirm appointment availability.`
   }
 
   return `Contact ${clinic} to confirm new-patient registration and current appointment availability.`
-}
-
-function shortClinicName(name: string) {
-  return name.replace(/^Zomak Medical Clinic\s*-\s*/i, '').replace('Centre St', 'Centre Street')
-}
-
-function findClinicByProviderLabel(label: string) {
-  if (label.includes('Griffin Road')) {
-    return locations.find((location) => location.slug === 'griffin-road-medical-clinic')
-  }
-  if (label.includes('Centre Street')) {
-    return locations.find((location) => location.slug === 'centre-street-north-medical-clinic')
-  }
-  if (label.includes('Northmount')) {
-    return locations.find((location) => location.slug === 'northmount')
-  }
-  if (label.includes('Fairview')) {
-    return locations.find((location) => location.slug === 'fairview')
-  }
-  if (label.includes('Lewisburg')) {
-    return locations.find((location) => location.slug === 'lewisburg')
-  }
-  return undefined
 }

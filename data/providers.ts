@@ -11,6 +11,11 @@ export type Provider = {
   description: string
 }
 
+export function getProviderLocationLabels(provider: Provider) {
+  if (provider.locations?.length) return provider.locations
+  return provider.secondaryLocation ? [provider.location, provider.secondaryLocation] : [provider.location]
+}
+
 export const providers: Provider[] = [
   {
     slug: 'fatima-yerima-bulama',
@@ -22,7 +27,7 @@ export const providers: Provider[] = [
     status: 'Accepting New Patients and Walk-ins',
     description: `Dr. Fatima Yerima Bulama is a UK trained Family Physician with a unique journey into medicine. She first earned a BSc in Human Anatomy before returning to medical school to pursue her MBBS. Her passion for both individual and public health led her to complete an MSc in Public Health at Glasgow Caledonian University.
 
-With training in Nigeria (MBBS) and the UK (MRCGP), Dr. Bulama blends clinical expertise with a holistic, patient-centered approach. She is passionate about chronic disease management, women’s health, and preventive care, bringing a culturally aware and compassionate touch to every patient she serves. Her work across Nigeria and the UK has shaped her belief that medicine is not just about treating illness but empowering people to take control of their health.
+With training in Nigeria (MBBS) and the UK (MRCGP), Dr. Bulama blends clinical expertise with a holistic, patient-centred approach. She is passionate about chronic disease management, women’s health, and preventive care, bringing a culturally aware and compassionate touch to every patient she serves. Her work across Nigeria and the UK has shaped her belief that medicine is not just about treating illness but empowering people to take control of their health.
 
 Dr. Fatima is accepting patients.`
   },
@@ -52,7 +57,7 @@ She warmly welcomes new patients and looks forward to providing personalized, co
     locations: ['Zomak Northmount', 'Zomak Fairview'],
     image: '/images/provider-chika-olijo.jpg',
     status: 'Referral Required',
-    description: `Dr. Olijo recently graduated from the University of Calgary Medical School in 2024 and was honored with the prestigious George Frieur Award. This award recognizes senior pediatric residency students who demonstrate not only clinical excellence but also a commitment to delivering care with warmth and compassion for both patients and their families.
+    description: `Dr. Olijo completed her training at the University of Calgary in 2024 and received the George Frieur Award. The award recognises senior pediatric residents for clinical excellence and compassionate care for patients and families.
 
 In addition to this recognition, she received a supplementary prize for her professionalism, neatness, and dedication throughout her training.
 
@@ -60,20 +65,20 @@ Her journey in medicine began at the University of Nigeria in Enugu, followed by
 
 Outside of medicine, she is a proud wife and mother of four children.
 
-Her dedication to warm, compassionate patient care aligns with the mission of ZOMAK Medical Clinic.
+Her dedication to warm, compassionate patient care aligns with the mission of Zomak Medical Clinic.
 
 Family Physicians: We invite you to refer your pediatric patients to Dr. Olijo. For referral inquiries, please contact us at 403-250-2150 or fax 403-538-6747.
 
 Parents: If you’re looking for a compassionate pediatrician for your child, encourage your family physician to refer you to Dr. Chika Olijo.
 
-Dr. Olijo rotates between ZOMAK Northmount and ZOMAK Fairview. Pediatric referrals may be initiated through any ZOMAK clinic location.`
+Dr. Olijo rotates between Zomak Northmount and Zomak Fairview. Pediatric referrals may be initiated through any Zomak clinic location.`
   },
   {
     slug: 'izuchukwu-ezeh',
     name: 'Dr. Izuchukwu Ezeh',
     credentials: 'MBBS, MRCP(UK), DGM, DipHIV, DipGUM, DFSRH, PGC MedEd',
     role: 'General Internist',
-    location: 'All ZOMAK Locations',
+    location: 'All Zomak Locations',
     locations: ['Zomak Griffin Road', 'Zomak Centre Street', 'Zomak Lewisburg', 'Zomak Northmount', 'Zomak Fairview'],
     image: '/images/provider-izuchukwu-ezeh.jpg',
     status: 'Referral Required',
@@ -104,7 +109,7 @@ His background in geriatrics also informs his interest in:
 Approach to Care
 Known for his warm bedside manner, clear communication, and holistic approach, he aims to give patients the knowledge and support they need to navigate their health journey. His broad training supports thorough, integrated care for adults with both routine and complex medical concerns.
 
-Dr. Ezeh is now accepting referrals for all Internal Medicine conditions. He rotates across all five ZOMAK locations; appointment location and timing are confirmed after referral review.`
+Dr. Ezeh is now accepting referrals for all Internal Medicine conditions. He rotates across all five Zomak locations; appointment location and timing are confirmed after referral review.`
   },
   {
     slug: 'oloko-abdulmujeeb-olugbenga',
@@ -193,12 +198,12 @@ Patient acceptance is assessed by the Griffin Road clinic on a case-by-case basi
   {
     slug: 'ijeoma-ofoto',
     name: 'Dr. Ijeoma Ofoto',
-    credentials: 'MBBS, LMCC, CCFP',
+    credentials: 'MD, LMCC, CCFP',
     role: 'Family Physician',
     location: 'Zomak Griffin Road',
     image: '/images/provider-ijeoma-ofoto.jpg',
     status: 'Case-by-Case',
-    description: `With eight years of dedicated practice, Dr. Ijeoma Ofoto is a compassionate and detail-oriented family physician based in Cochrane, committed to delivering high-quality, patient-centered care.
+    description: `With eight years of dedicated practice, Dr. Ijeoma Ofoto is a compassionate and detail-oriented family physician based in Cochrane, committed to delivering high-quality, patient-centred care.
 
 She earned her medical degree from Odessa National Medical University in Ukraine and continued practising in Nigeria. She prioritizes strong, lasting patient relationships and personalized care.
 
@@ -212,7 +217,7 @@ Patient acceptance is assessed by the Griffin Road clinic on a case-by-case basi
     credentials: 'MD, MSc (Paediatric Sciences), MCFP',
     role: 'Family Physician',
     location: 'Zomak Griffin Road',
-    image: '',
+    image: '/images/provider-rose-kalu.jpg',
     status: 'Case-by-Case',
     description: `Dr. Rose Kalu is a highly motivated and dedicated family physician with over eight years of experience in providing care in both acute and chronic medical conditions, to all age groups within a multicultural population. She is very friendly with a warm disposition and is committed to providing high quality evidence based medical services. She believes in a holistic approach to the care of each patient.
 
@@ -228,11 +233,11 @@ Patient acceptance is assessed by the Griffin Road clinic on a case-by-case basi
     slug: 'abimbola-uwaoluetan',
     name: 'Dr. Abimbola Uwaoluetan',
     credentials: 'MBBS, MRCGP, LMCC, CCFP',
-    role: 'Family Physician (Dr. Bola)',
+    role: 'Family Physician',
     location: 'Zomak Griffin Road',
     image: '/images/provider-abimbola-uwaoluetan.jpg',
     status: 'Accepting New Patients and Walk-ins',
-    description: `Dr. Abimbola Uwaoluetan (Dr. BOLA) is a skilled and compassionate Medical Practitioner with over 12 years of continuous clinical experience. He is a UK trained Family Physician, with a background in Emergency Medicine, Urgent Care, and comprehensive primary care.
+    description: `Dr. Abimbola Uwaoluetan is a skilled and compassionate Medical Practitioner with over 12 years of continuous clinical experience. He is a UK trained Family Physician, with a background in Emergency Medicine, Urgent Care, and comprehensive primary care.
 
 He earned his medical degree (MBBS) from the College of Health Sciences at Delta State University in Abraka, Nigeria. After his housemanship, he served as a Senior Medical Officer across acute and internal medicine, women’s health and child health.
 
@@ -253,7 +258,7 @@ He is currently accepting new patients.`
     role: 'Family Physician',
     location: 'Zomak Centre Street',
     image: '/images/provider-john-barrow.jpg',
-    status: 'Accepting New Patients',
+    status: 'Call Clinic for Availability',
     description: `For more than five decades, Dr. John Barrow has cared for individuals and families across Calgary. His long-standing commitment to community medicine, combined with extensive experience in family practice, seniors’ health and medical education, has made him a trusted physician to generations of patients.
 
 His comprehensive family-medicine practice includes preventive care, chronic disease management, medication review and the complex healthcare needs of older adults. His background also includes obstetrics training and many years of caring for patients in hospitals, assisted-living residences, long-term care facilities and community group homes.
@@ -272,7 +277,7 @@ Patients appreciate the depth of experience, continuity and sound clinical judgm
     location: 'Zomak Centre Street',
     image: '/images/provider-uche-nwadike.jpg',
     status: 'Accepting New Patients',
-    description: `Dr. Uche C. Nwadike is an accomplished family physician and healthcare leader with more than 20 years of clinical experience across Canada, the United Kingdom, the Caribbean and Nigeria. As Medical Director of ZOMAK Medical Group, he is committed to improving access to high-quality, compassionate and culturally responsive healthcare for individuals and families across Calgary and Cochrane.
+    description: `Dr. Uche C. Nwadike is an accomplished family physician and healthcare leader with more than 20 years of clinical experience across Canada, the United Kingdom, the Caribbean and Nigeria. As Medical Director of Zomak Medical Group, he is committed to improving access to high-quality, compassionate and culturally responsive healthcare for individuals and families across Calgary and Cochrane.
 
 He earned his medical degree from the University of Nigeria and holds a Master of Public Health with Distinction from the University of Hertfordshire in England. He is certified in family medicine by the College of Family Physicians of Canada and is a Certified Independent Medical Examiner through the American Board of Independent Medical Examiners.
 
@@ -287,12 +292,12 @@ He is accepting patients.`
   {
     slug: 'opeyemi-familusi',
     name: 'Dr. Opeyemi Familusi',
-    credentials: '',
+    credentials: 'MBBS, LMCC, CCFP',
     role: 'Family Physician',
     location: 'Zomak Centre Street',
     image: '',
     status: 'Accepting New Patients',
-    description: 'Professional biography and credentials forthcoming.'
+    description: 'Dr. Opeyemi Familusi is a family physician certified in family medicine by the College of Family Physicians of Canada.'
   },
   {
     slug: 'yetunde',
@@ -312,7 +317,7 @@ Her previous clinical training included family medicine, emergency medicine, ear
 
 She believes excellent primary care is built on trust, clear communication and continuity, and strives to create a welcoming environment where every patient feels heard and supported.
 
-She welcomes patients at ZOMAK Lewisburg for scheduled, same-day, in-person, walk-in and virtual appointments.`
+She welcomes patients at Zomak Lewisburg for scheduled, same-day, in-person, walk-in and virtual appointments.`
   },
   {
     slug: 'ngozi',
@@ -332,7 +337,7 @@ Her previous clinical training and experience include family medicine, pediatric
 
 She provides compassionate, respectful and evidence-based care, working collaboratively with patients on personalized treatment plans in a welcoming environment.
 
-She welcomes patients at ZOMAK Lewisburg for scheduled, same-day, in-person, walk-in and virtual appointments, subject to availability.`
+She welcomes patients at Zomak Lewisburg for scheduled, same-day, in-person, walk-in and virtual appointments, subject to availability.`
   }
 ]
 
@@ -341,10 +346,10 @@ export const providerSeo: Record<string, { description: string }> = {
     description: 'Meet Dr. Uche C. Nwadike, an experienced Calgary family physician and IRCC Panel Physician providing Canadian, Saudi Arabian and international immigration medical examinations.'
   },
   yetunde: {
-    description: 'Meet Dr. Yetunde Agbeja, a compassionate family physician at ZOMAK Medical Clinic Lewisburg in Calgary, providing comprehensive primary care, chronic disease management, preventive care and same-day appointments.'
+    description: 'Meet Dr. Yetunde Agbeja, a compassionate family physician at Zomak Medical Clinic Lewisburg in Calgary, providing comprehensive primary care, chronic disease management, preventive care and same-day appointments.'
   },
   ngozi: {
-    description: 'Meet Dr. Ngozi Ohaka-Ibe, an experienced family physician at ZOMAK Medical Clinic Lewisburg in Calgary, providing comprehensive and patient-centred care.'
+    description: 'Meet Dr. Ngozi Ohaka-Ibe, an experienced family physician at Zomak Medical Clinic Lewisburg in Calgary, providing comprehensive and patient-centred care.'
   }
 }
 

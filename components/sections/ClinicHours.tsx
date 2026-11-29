@@ -2,10 +2,10 @@ import { clinicHours, walkInCapacityNotice } from '@/data/site'
 
 export function ClinicHours() {
   return (
-    <section id="clinic-hours" className="scroll-mt-24 border-y border-[#333333]/10 bg-[#F7FAFA] px-5 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+    <section id="clinic-hours" className="scroll-mt-24 border-y border-[#333333]/10 bg-[#F4F6F7] px-5 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
       <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <p className="text-sm font-medium uppercase tracking-[0.16em] text-[#2AA7A1]">
+          <p className="text-sm font-medium text-[#2AA7A1]">
             Clinic hours
           </p>
           <h2 className="mt-3 font-serif text-[34px] font-normal leading-tight text-[#333333] sm:text-[44px]">

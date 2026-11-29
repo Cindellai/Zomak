@@ -1,15 +1,31 @@
 import { notFound } from 'next/navigation'
+import { Clock3, MapPin, Phone } from 'lucide-react'
+import { Fragment } from 'react'
 
 import { LocationCareCta } from '@/components/sections/LocationCareCta'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { LiveWalkInStatusBanner } from '@/components/sections/LiveWalkInStatusBanner'
-import { GriffinAesthetics } from '@/components/sections/GriffinAesthetics'
+import { GriffinRoadGallery } from '@/components/sections/GriffinRoadGallery'
+import { ClinicVideo, ScrollVideo } from '@/components/sections/ClinicVideo'
 import { LocationProviders } from '@/components/sections/LocationProviders'
 import { LocationServicesCarousel } from '@/components/sections/LocationServicesCarousel'
-import { providers } from '@/data/providers'
-import { locations, services } from '@/data/site'
+import { getProviderLocationLabels, providers } from '@/data/providers'
+import { formatCompactClinicHours, getServiceCategorySlug, locations, services } from '@/data/site'
+import { centreStreetImmigrationPhone, centreStreetImmigrationPhoneHref } from '@/data/visa-medicals'
+import { getClinicDirectionsHref } from '@/lib/routes'
 import { getEditableWalkInStatus, getLiveWalkInStatus } from '@/lib/sanity/walkIns'
 import { absoluteUrl, pageMetadata } from '@/lib/seo'
+
+// Walk-in section photo per clinic, chosen so it differs from the hero photo at the top of the page.
+const walkInImages: Record<string, { src: string; alt: string; position?: string }> = {
+  'griffin-road-medical-clinic': { src: '/images/locations/griffin-road-hero.jpg', alt: 'Griffin Road Med Clinic sign at the reception desk' },
+  'centre-street-north-medical-clinic': { src: '/images/locations/centre-street-hero.jpg', alt: 'Centre Street North Medical Clinic storefront with a Family Practice & Walk-in Clinic sign' },
+  lewisburg: { src: '/images/locations/lewisburg-exterior.jpg', alt: 'Exterior of Zomak Medical Clinic Lewisburg' },
+  northmount: { src: '/images/locations/northmount-sign.jpg', alt: 'Zomak Medical Clinic sign at the Northmount clinic', position: '30% center' },
+  fairview: { src: '/images/services/pediatric-care-hero.jpg', alt: 'Clinician and young patient giving each other a high five' }
+}
+
+const shortDayLabels: Record<string, string> = { 'Monday to Friday': 'Mon–Fri', Saturday: 'Sat', Sunday: 'Sun' }
 
 type LocationPageProps = {
   params: Promise<{
@@ -44,30 +60,47 @@ export default async function LocationPage({ params }: LocationPageProps) {
     getEditableWalkInStatus(location.slug),
     getLiveWalkInStatus(location.slug)
   ])
+  const hasTourPhoto = ['centre-street-north-medical-clinic', 'griffin-road-medical-clinic', 'northmount'].includes(slug)
   const clinic = {
     ...location,
     ...Object.fromEntries(Object.entries(editableLocation || {}).filter(([, value]) => value !== undefined && value !== null && value !== '')),
     services: editableLocation?.services?.length ? editableLocation.services : location.services,
-    heroImageUrl: editableLocation?.heroImageUrl || location.heroImageUrl,
-    heroImageAlt: editableLocation?.heroImageAlt || location.heroImageAlt,
+    heroImageUrl: hasTourPhoto ? location.heroImageUrl : editableLocation?.heroImageUrl || location.heroImageUrl,
+    heroImageAlt: hasTourPhoto ? location.heroImageAlt : editableLocation?.heroImageAlt || location.heroImageAlt,
     philosophy: editableLocation?.philosophy
   }
   const displayClinicName = removeTitleDash(clinic.name)
+  const isCentreStreet = clinic.shortName === 'Centre Street'
+  const clinicPhoneHref = `tel:${clinic.phone.replace(/\D/g, '')}`
 
-  const allowedServiceTitles = filterLocationServices(clinic.slug, clinic.services)
+  const listedServiceTitles = new Set(clinic.services)
   const relatedServices = services
-    .filter((service) => allowedServiceTitles.includes(service.title))
-    .map((service) => ({
-      ...service,
-      image: getUpdatedServiceCardImage(service.title, service.image)
-    }))
+    .filter((service) => {
+      if (['visa-medical-experts', 'panel-physician-appointments'].includes(service.slug)) {
+        return isCentreStreet
+      }
+      if (getServiceCategorySlug(service.category) === 'aesthetics' && clinic.slug !== 'griffin-road-medical-clinic') {
+        return false
+      }
+      if (getServiceCategorySlug(service.category) === 'pediatric-care' && !['northmount', 'fairview'].includes(clinic.slug)) {
+        return false
+      }
+      return listedServiceTitles.has(service.title)
+    })
+    .map((service) => {
+      const image = getUpdatedServiceCardImage(service.title, service.image)
+      if (service.slug === 'panel-physician-appointments') {
+        return { ...service, image, title: 'Book an IRCC medical', href: '/immigration-medical-exam-calgary' }
+      }
+      if (service.slug === 'visa-medical-experts') {
+        return { ...service, image, title: 'International visa medicals', href: '/visa-medical-calgary' }
+      }
+      return { ...service, image }
+    })
 
-  const providerLocationKey = getProviderLocationKey(clinic.name)
+  const providerLocationKey = `Zomak ${clinic.shortName}`
   const locationProviders = providers.filter(
-    (provider) =>
-      provider.location === providerLocationKey ||
-      provider.secondaryLocation === providerLocationKey ||
-      provider.locations?.includes(providerLocationKey)
+    (provider) => getProviderLocationLabels(provider).includes(providerLocationKey)
   )
   const heroImageStyle = {
     backgroundImage: `url('${clinic.heroImageUrl}')`,
@@ -79,7 +112,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
       .filter(Boolean)
       .join(', ')
   )
-  const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
+  const directionsUrl = getClinicDirectionsHref(clinic)
   const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`
   const locationSchema = {
     '@context': 'https://schema.org',
@@ -99,24 +132,16 @@ export default async function LocationPage({ params }: LocationPageProps) {
       postalCode: clinic.postalCode,
       addressCountry: 'CA'
     },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '18:00'
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: 'Saturday',
-        opens: '10:00',
-        closes: '15:00'
-      }
-    ],
+    openingHoursSpecification: clinic.hours.flatMap((entry) => 'opens' in entry ? [{
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: entry.dayOfWeek,
+      opens: entry.opens,
+      closes: entry.closes
+    }] : []),
     hasMap: directionsUrl,
     parentOrganization: {
       '@type': 'MedicalOrganization',
-      name: 'ZOMAK Medical',
+      name: 'Zomak Medical',
       url: absoluteUrl('/')
     }
   }
@@ -134,7 +159,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
   }
 
   return (
-    <section className="bg-white text-ink">
+    <section className="bg-white pt-16 text-ink">
       <JsonLd data={locationSchema} />
       <JsonLd data={faqSchema} />
       <LiveWalkInStatusBanner
@@ -144,8 +169,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
         actionLabel="Directions"
         phone={clinic.phone}
       />
-      <header className="grid overflow-hidden bg-white lg:min-h-[calc(100svh-42px)] lg:grid-cols-2">
-        <div className="relative z-0 min-h-[340px] bg-[#293538] sm:min-h-[500px] lg:min-h-0 lg:w-[calc(100%+72px)]">
+      <header className="grid overflow-hidden bg-white lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-2">
+        <div className="relative z-0 aspect-[4/3] bg-[#333333] sm:aspect-[16/9] lg:aspect-auto lg:min-h-0 lg:w-[calc(100%+72px)]">
           <div
             aria-label={clinic.heroImageAlt || 'Bright medical clinic interior'}
             className="absolute inset-0 bg-cover"
@@ -154,46 +179,93 @@ export default async function LocationPage({ params }: LocationPageProps) {
           />
         </div>
 
-        <div className="relative z-10 -mt-8 rounded-t-[38px] bg-white px-5 py-12 sm:px-10 sm:py-14 lg:mt-0 lg:flex lg:items-center lg:rounded-l-[72px] lg:rounded-r-none lg:px-12 lg:py-10 xl:px-16">
+        <div className="relative z-10 -mt-6 rounded-t-[28px] bg-white px-5 pb-12 pt-8 sm:-mt-8 sm:rounded-t-[38px] sm:px-10 sm:py-14 lg:mt-0 lg:flex lg:items-center lg:rounded-l-[72px] lg:rounded-r-none lg:px-12 lg:py-10 xl:px-16">
           <div className="mx-auto w-full max-w-[720px]">
-            <h1 className="text-balance font-serif text-[34px] font-normal leading-[1.06] tracking-[-0.025em] text-[#333333] sm:text-[42px] lg:text-[40px] xl:text-[44px]">
+            <h1 className="text-balance font-serif text-[30px] font-normal leading-[1.1] tracking-[-0.02em] text-ink sm:text-[42px] lg:text-[40px] xl:text-[44px]">
               {clinic.h1}
             </h1>
-            <p className="mt-5 max-w-[680px] text-[16px] leading-[1.65] text-[#52605E]">
+            <p className="mt-4 max-w-[680px] text-[15px] leading-relaxed text-ink sm:mt-5 sm:text-[16px]">
               {clinic.introduction}
             </p>
 
-            <div className="mt-7 grid border-t border-[#333333]/10 pt-6 lg:grid-cols-2 lg:gap-10">
-              <div id="clinic-hours" className="scroll-mt-24">
-                <h2 className="font-serif text-[24px] font-normal text-[#333333]">Clinic hours</h2>
-                <dl className="mt-3 divide-y divide-[#333333]/10 border-y border-[#333333]/10">
+            {/* Phones: compact icon list. Tablet/desktop: the two-column hours + contact block below. */}
+            <ul className="mt-6 space-y-4 border-t border-ink/10 pt-5 text-[15px] leading-snug sm:hidden">
+              <li className="flex items-start gap-2.5">
+                <MapPin size={17} className="mt-[3px] shrink-0 text-teal-text" aria-hidden="true" />
+                <a className="underline decoration-ink/25 underline-offset-4" href={directionsUrl} target="_blank" rel="noopener noreferrer">
+                  {[keepUnitTogether(clinic.address), clinic.city, clinic.province, clinic.postalCode].filter(Boolean).join(', ')}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Clock3 size={17} className="mt-[3px] shrink-0 text-teal-text" aria-hidden="true" />
+                <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
                   {clinic.hours.map((item) => (
-                    <div className="grid min-h-11 grid-cols-[1fr_auto] items-center gap-4 py-2.5" key={item.days}>
-                      <dt className="text-[14px] font-medium text-[#333333]">{item.days}</dt>
-                      <dd className="text-right text-[14px] text-[#333333]">{item.hours}</dd>
+                    <Fragment key={item.days}>
+                      <dt className="whitespace-nowrap font-medium">{shortDayLabels[item.days] ?? item.days}:</dt>
+                      <dd>{formatCompactClinicHours(item.hours)}</dd>
+                    </Fragment>
+                  ))}
+                </dl>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone size={17} className="mt-[3px] shrink-0 text-teal-text" aria-hidden="true" />
+                <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
+                  <dt className="whitespace-nowrap font-medium">Phone:</dt>
+                  <dd><a className="whitespace-nowrap underline decoration-ink/25 underline-offset-4" href={clinicPhoneHref}>{clinic.phone}</a></dd>
+                  {isCentreStreet && (
+                    <>
+                      <dt className="whitespace-nowrap font-medium">Immigration:</dt>
+                      <dd><a className="whitespace-nowrap underline decoration-ink/25 underline-offset-4" href={centreStreetImmigrationPhoneHref}>{centreStreetImmigrationPhone}</a></dd>
+                    </>
+                  )}
+                  {clinic.fax && (
+                    <>
+                      <dt className="whitespace-nowrap font-medium">Fax:</dt>
+                      <dd className="whitespace-nowrap">{clinic.fax}</dd>
+                    </>
+                  )}
+                </dl>
+              </li>
+            </ul>
+
+            {/* Hours only need a narrow column; Contact takes the rest so the street address fits on one line. */}
+            <div className="mt-6 hidden gap-x-12 gap-y-6 border-t border-ink/10 pt-6 text-[15px] leading-relaxed sm:grid sm:grid-cols-[auto_minmax(0,1fr)]">
+              <div id="clinic-hours" className="scroll-mt-24">
+                <h2 className="font-serif text-[22px] font-normal">Clinic hours</h2>
+                <dl className="mt-3 space-y-1.5">
+                  {clinic.hours.map((item) => (
+                    <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3" key={item.days}>
+                      <dt className="font-medium text-ink">{item.days === 'Monday to Friday' ? 'Mon–Fri' : item.days}</dt>
+                      <dd>{formatCompactClinicHours(item.hours)}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
-              <div className="mt-5 border-t border-[#333333]/10 pt-5 lg:mt-0 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-                <h2 className="font-serif text-[24px] font-normal text-[#333333]">Contact</h2>
-                <dl className="mt-3 divide-y divide-[#333333]/10 border-y border-[#333333]/10 text-[14px] leading-5 text-[#333333]">
-                  <div className="grid min-h-11 grid-cols-[72px_1fr] items-center gap-3 py-2.5">
-                    <dt className="font-medium">Phone</dt>
-                    <dd><a className="transition-colors hover:text-[#247F7A]" href={`tel:${clinic.phone.replace(/\D/g, '')}`}>{clinic.phone}</a></dd>
+              <div>
+                <h2 className="font-serif text-[22px] font-normal">Contact</h2>
+                <dl className="mt-3 space-y-1.5">
+                  <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3">
+                    <dt className="font-medium text-ink">Phone</dt>
+                    <dd><a className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={clinicPhoneHref}>{clinic.phone}</a></dd>
                   </div>
+                  {isCentreStreet && (
+                    <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3">
+                      <dt className="font-medium text-ink">Immigration</dt>
+                      <dd><a className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={centreStreetImmigrationPhoneHref}>{centreStreetImmigrationPhone}</a></dd>
+                    </div>
+                  )}
                   {clinic.fax && (
-                    <div className="grid min-h-11 grid-cols-[72px_1fr] items-center gap-3 py-2.5">
-                      <dt className="font-medium">Fax</dt>
+                    <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3">
+                      <dt className="font-medium text-ink">Fax</dt>
                       <dd>{clinic.fax}</dd>
                     </div>
                   )}
-                  <div className="grid grid-cols-[72px_1fr] items-start gap-3 py-2.5">
-                    <dt className="font-medium">Address</dt>
+                  <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3">
+                    <dt className="font-medium text-ink">Address</dt>
                     <dd>
-                      <a className="transition-colors hover:text-[#247F7A]" href={directionsUrl} target="_blank" rel="noopener noreferrer">
-                        {clinic.address}<br />
+                      <a className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={directionsUrl} target="_blank" rel="noopener noreferrer">
+                        {keepUnitTogether(clinic.address)}<br />
                         {[clinic.city, clinic.province, clinic.postalCode].filter(Boolean).join(', ')}
                       </a>
                     </dd>
@@ -205,18 +277,18 @@ export default async function LocationPage({ params }: LocationPageProps) {
         </div>
       </header>
 
-      <SpecialistReferrals clinicSlug={clinic.slug} />
-
-      {clinic.slug === 'griffin-road-medical-clinic' && <GriffinAesthetics />}
-
-      <LocationServicesCarousel services={relatedServices} />
+      <LocationServicesCarousel services={relatedServices} title="Services at this clinic" />
+      <SpecialistReferrals phone={clinic.phone} phoneHref={clinicPhoneHref} />
       <LocationProviders providers={locationProviders} />
       {clinic.slug === 'griffin-road-medical-clinic' && (
-        <ClinicVideo
-          label="Video tour of Zomak Medical Clinic on Griffin Road"
-          poster="/images/locations/griffin-road-hero.jpg"
-          src="/videos/griffin-road-clinic.mp4"
-        />
+        <>
+          <GriffinRoadGallery />
+          <ClinicVideo
+            label="Video tour of Zomak Medical Clinic on Griffin Road"
+            poster={location.heroImageUrl}
+            src="/videos/griffin-road-clinic.mp4"
+          />
+        </>
       )}
       {clinic.slug === 'lewisburg' && (
         <LewisburgVideoTour />
@@ -224,43 +296,23 @@ export default async function LocationPage({ params }: LocationPageProps) {
       {clinic.slug === 'northmount' && (
         <ClinicVideo
           label="Video tour of Zomak Medical Clinic in Northmount"
-          poster="/images/locations/northmount-hero.jpg"
+          poster={location.heroImageUrl}
           src="/videos/northmount-clinic.mp4"
         />
       )}
       {clinic.slug === 'centre-street-north-medical-clinic' && (
-        <section className="bg-white px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-          <div className="mx-auto max-w-[1400px]">
-            <video
-              aria-label="Video tour of Zomak Medical Clinic on Centre Street North"
-              className="aspect-video w-full rounded-[20px] bg-[#333333] object-cover shadow-sm"
-              controls
-              playsInline
-              poster="/images/locations/centre-street-hero.jpg"
-              preload="metadata"
-            >
-              <source src="/videos/centre-street-clinic.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-          </div>
-        </section>
+        <ClinicVideo
+          label="Video tour of Zomak Medical Clinic on Centre Street North"
+          poster={location.heroImageUrl}
+          src="/videos/centre-street-clinic.mp4"
+        />
       )}
       {clinic.slug === 'fairview' && (
-        <section className="bg-white px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-          <div className="mx-auto max-w-[1400px]">
-            <video
-              aria-label="Video tour of Zomak Medical Clinic in Fairview"
-              className="aspect-video w-full rounded-[20px] bg-[#333333] object-cover shadow-sm"
-              controls
-              playsInline
-              poster="/images/locations/fairview-hero.jpg"
-              preload="metadata"
-            >
-              <source src="/videos/fairview-clinic.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-          </div>
-        </section>
+        <ClinicVideo
+          label="Video tour of Zomak Medical Clinic in Fairview"
+          poster="/images/locations/fairview-hero.jpg"
+          src="/videos/fairview-clinic.mp4"
+        />
       )}
       <LocationMapAndFaq
         clinicName={displayClinicName}
@@ -270,38 +322,27 @@ export default async function LocationPage({ params }: LocationPageProps) {
       />
       <LocationCareCta
         clinicName={displayClinicName}
-        directionsHref={directionsUrl}
         phone={clinic.phone}
         walkInStatus={liveWalkIn.status}
-        image={clinic.slug === 'lewisburg' ? '/images/locations/lewisburg-exterior.jpg' : undefined}
-        imageAlt={clinic.slug === 'lewisburg' ? 'Exterior of Zomak Medical Clinic Lewisburg' : undefined}
+        image={(walkInImages[clinic.slug] ?? { src: clinic.heroImageUrl }).src}
+        imageAlt={(walkInImages[clinic.slug] ?? { alt: clinic.heroImageAlt }).alt ?? clinic.heroImageAlt}
+        imagePosition={walkInImages[clinic.slug]?.position}
       />
     </section>
   )
 }
 
-function SpecialistReferrals({ clinicSlug }: { clinicSlug: string }) {
-  const offersPediatricReferrals = clinicSlug === 'northmount' || clinicSlug === 'fairview'
-
+function SpecialistReferrals({ phone, phoneHref }: { phone: string; phoneHref: string }) {
   return (
-    <section id="specialist-referrals" className="scroll-mt-24 border-y border-[#333333]/10 bg-[#EAF7F6] px-5 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-      <div className="mx-auto grid max-w-[1200px] gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-20">
-        <h2 className="max-w-[500px] font-serif text-[32px] font-normal leading-[1.1] text-[#333333] sm:text-[40px] lg:text-[46px]">
-          When a specialist referral is needed
+    <section id="specialist-referrals" className="scroll-mt-24 bg-white px-5 py-12 sm:px-10 lg:px-16 lg:py-16">
+      <div className="mx-auto max-w-[1200px] rounded-2xl bg-teal-soft px-6 py-8 sm:px-10 sm:py-10 lg:flex lg:items-center lg:justify-between lg:gap-16">
+        <h2 className="max-w-[560px] font-serif text-[26px] font-normal leading-[1.2] text-ink sm:text-[32px]">
+          Pediatric care and internal medicine require a referral
         </h2>
-        <div className="max-w-[680px] text-[17px] leading-8 text-[#333333]/75">
-          <p>
-            {offersPediatricReferrals
-              ? 'A referral is required to see pediatrician Dr. Chika Olijo or internal-medicine specialist Dr. Izuchukwu Ezeh.'
-              : 'A referral is required to see internal-medicine specialist Dr. Izuchukwu Ezeh.'}{' '}
-            Any ZOMAK clinic or outside healthcare provider can initiate the referral. Referring providers should fax it to 403-538-6747.
-          </p>
-          <p className="mt-4">
-            After review, the clinic will contact the patient to confirm the appointment location and timing.{' '}
-            {offersPediatricReferrals && 'Dr. Olijo rotates between Northmount and Fairview. '}
-            Dr. Ezeh rotates across all five ZOMAK clinics.
-          </p>
-        </div>
+        <p className="mt-4 max-w-[480px] text-[17px] leading-8 text-ink lg:mt-0">
+          Your doctor can fax the referral to <span className="font-medium">403-538-6747</span>. For more information, call the clinic at{' '}
+          <a href={phoneHref} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:text-teal-text">{phone}</a>.
+        </p>
       </div>
     </section>
   )
@@ -319,7 +360,7 @@ function LocationMapAndFaq({
   mapEmbedUrl: string
 }) {
   return (
-    <section id="location-details" className="scroll-mt-24 border-t border-[#333333]/10 bg-[#F7FAFA] px-5 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+    <section id="location-details" className="scroll-mt-24 border-t border-[#333333]/10 bg-[#F4F6F7] px-5 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
       <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:gap-14">
         <div className="lg:pt-2">
           <h2 className="font-serif text-[34px] font-normal leading-tight text-[#333333] sm:text-[42px]">
@@ -392,83 +433,24 @@ function getUpdatedServiceCardImage(title: string, fallback: string) {
   return updatedImages[title] || fallback
 }
 
-function getProviderLocationKey(locationName: string) {
-  if (locationName.includes('Griffin Road')) return 'Zomak Griffin Road'
-  if (locationName.includes('Centre Street') || locationName.includes('Centre St')) return 'Zomak Centre Street'
-  if (locationName.includes('Northmount')) return 'Zomak Northmount'
-  if (locationName.includes('Fairview')) return 'Zomak Fairview'
-  if (locationName.includes('Lewisburg')) return 'Zomak Lewisburg'
-  return locationName
-}
-
-function filterLocationServices(locationSlug: string, serviceTitles: string[]) {
-  const centreStreetOnly = new Set([
-    'Visa Medical Experts',
-    'Panel Physician Appointments'
-  ])
-  const griffinRoadOnly = new Set([
-    'Botox',
-    'Fillers',
-    'PRP Treatment for Hair and Facials',
-    'Vampire Breast Lift',
-    'Vampire Wing Lift'
-  ])
-
-  return Array.from(new Set(serviceTitles)).filter((title) => {
-    if (centreStreetOnly.has(title)) {
-      return locationSlug === 'centre-street-north-medical-clinic'
-    }
-
-    if (griffinRoadOnly.has(title)) {
-      return locationSlug === 'griffin-road-medical-clinic'
-    }
-
-    return true
-  })
-}
-
-function ClinicVideo({ label, poster, src }: { label: string; poster: string; src: string }) {
-  return (
-    <section className="bg-white px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-      <div className="mx-auto max-w-[1400px]">
-        <video
-          aria-label={label}
-          className="aspect-video w-full rounded-[20px] bg-[#333333] object-cover shadow-sm"
-          controls
-          playsInline
-          poster={poster}
-          preload="metadata"
-        >
-          <source src={src} type="video/mp4" />
-          Your browser does not support embedded video.
-        </video>
-      </div>
-    </section>
-  )
-}
-
 function LewisburgVideoTour() {
   return (
-    <section className="bg-white px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
+    <section className="bg-white py-8 sm:px-10 sm:py-16 lg:px-16 lg:py-24">
       <div className="mx-auto max-w-[1400px]">
-        <div className="mb-8 max-w-[720px] sm:mb-10">
+        <div className="mb-8 max-w-[720px] px-5 sm:mb-10 sm:px-0">
           <h2 className="font-serif text-[32px] font-normal leading-tight text-[#333333] sm:text-[42px]">
             Take a look around our clinic
           </h2>
         </div>
 
         <div className="grid items-stretch gap-6 lg:grid-cols-[0.72fr_1.28fr]">
-          <video
-            aria-label="Video tour of Zomak Medical Clinic Lewisburg"
-            className="mx-auto aspect-[9/16] h-full max-h-[720px] w-full max-w-[405px] rounded-[20px] bg-black object-cover shadow-sm"
-            controls
-            playsInline
-            preload="metadata"
-          >
-            <source src="/videos/lewisburg-tour-2.mp4" type="video/mp4" />
-            Your browser does not support embedded video.
-          </video>
-          <div className="min-h-[360px] overflow-hidden rounded-[20px] bg-[#F3F8F7] lg:min-h-[620px]">
+          <ScrollVideo
+            label="Video tour of Zomak Medical Clinic Lewisburg"
+            className="mx-auto block aspect-[9/16] max-h-[720px] w-full max-w-[405px] bg-ink object-cover sm:rounded-[20px] sm:shadow-sm lg:h-full"
+            poster="/images/locations/lewisburg-reception.jpg"
+            src="/videos/lewisburg-tour-2.mp4"
+          />
+          <div className="mx-5 min-h-[360px] overflow-hidden rounded-[20px] bg-[#F4F6F7] sm:mx-0 lg:min-h-[620px]">
             <img
               src="/images/locations/lewisburg-reception.jpg"
               alt="Waiting area inside Zomak Medical Clinic Lewisburg"
@@ -479,4 +461,9 @@ function LewisburgVideoTour() {
       </div>
     </section>
   )
+}
+
+/** Joins "Unit 220" / "Suite 5" / "#101" with a non-breaking space so the number never wraps away from its label. */
+function keepUnitTogether(address: string) {
+  return address.replace(/\b(Unit|Suite|Bay|#)\s+(?=\S)/gi, '$1 ')
 }

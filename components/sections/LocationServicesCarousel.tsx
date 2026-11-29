@@ -12,7 +12,7 @@ const serviceImages = [
   'https://images.unsplash.com/photo-1504813184591-015556c5c472?auto=format&fit=crop&w=800&q=80'
 ]
 
-export function LocationServicesCarousel({ services }: { services: Service[] }) {
+export function LocationServicesCarousel({ services, title = 'Services we offer' }: { services: (Service & { href?: string })[]; title?: string }) {
   if (!services?.length) return null
 
   const count = services.length
@@ -25,7 +25,7 @@ export function LocationServicesCarousel({ services }: { services: Service[] }) 
         <div className="mb-12 border-b border-[#333333]/10 pb-6">
       
           <h3 className="mt-3 text-[34px] font-normal text-[#2AA7A1] sm:text-4xl">
-            Specific Services
+            {title}
           </h3>
         </div>
 
@@ -33,7 +33,7 @@ export function LocationServicesCarousel({ services }: { services: Service[] }) 
         
         {/* Scenario A: exactly 1 service */}
         {count === 1 && (
-          <Link href={getServiceDetailHref(services[0].slug)} className="group relative block min-h-[560px] overflow-hidden rounded-2xl border border-[#333333]/10 bg-[#333333] shadow-sm sm:min-h-[680px] lg:min-h-[780px]">
+          <Link href={services[0].href ?? getServiceDetailHref(services[0].slug)} className="group relative block min-h-[560px] overflow-hidden rounded-2xl border border-[#333333]/10 bg-[#333333] shadow-sm sm:min-h-[680px] lg:min-h-[780px]">
             <img
               src={services[0].image || serviceImages[0]}
               alt={services[0].title}
@@ -78,7 +78,7 @@ export function LocationServicesCarousel({ services }: { services: Service[] }) 
         {count >= 2 && count <= 3 && (
           <div className={`grid ${count === 2 ? 'gap-6 md:grid-cols-2 lg:gap-8' : 'gap-8 sm:grid-cols-2 lg:grid-cols-3'}`}>
             {services.map((service, index) => (
-              <Link href={getServiceDetailHref(service.slug)}
+              <Link href={service.href ?? getServiceDetailHref(service.slug)}
                 key={`${service.slug}-${service.title}`} 
                 className={`group relative flex flex-col justify-end overflow-hidden rounded-xl border border-[#333333]/5 shadow-sm ${
                   count === 2 ? 'h-[440px] p-5 sm:h-[580px] sm:p-8 lg:h-[640px] lg:p-10' : 'h-[420px] p-5 sm:p-8 lg:h-[540px] lg:p-10'
@@ -89,7 +89,7 @@ export function LocationServicesCarousel({ services }: { services: Service[] }) 
                   alt={service.title}
                   className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent transition-all duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/45 to-transparent transition-all duration-300" />
                 <div className="relative z-10 space-y-4">
                   <h4 className="text-[28px] font-normal leading-tight text-white sm:text-3xl">
                     {getCarouselTitle(service.title)}
@@ -109,10 +109,10 @@ export function LocationServicesCarousel({ services }: { services: Service[] }) 
         {/* Scenario C: 4+ Items (Horizontal Carousel Slider) */}
         {count >= 4 && (
           <div className="relative w-full">
-            <div className="flex gap-8 overflow-x-auto pb-8 scrollbar-thin scrollbar-thumb-neutral-200 scroll-smooth snap-x snap-mandatory">
+            <div className="flex gap-8 overflow-x-auto pb-8 scrollbar-thin scrollbar-thumb-ink/20 scroll-smooth snap-x snap-mandatory">
               {services.map((service, index) => {
                 return (
-                  <Link href={getServiceDetailHref(service.slug)}
+                  <Link href={service.href ?? getServiceDetailHref(service.slug)}
                     key={`${service.slug}-${service.title}`}
                     className="group relative flex h-[400px] w-[82vw] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-xl border border-[#333333]/5 p-5 shadow-sm sm:h-[440px] sm:w-[420px] sm:p-8 lg:h-[500px] lg:w-[480px] lg:p-10"
                   >
@@ -121,7 +121,7 @@ export function LocationServicesCarousel({ services }: { services: Service[] }) 
                       alt={service.title}
                       className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent transition-all duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent transition-all duration-300" />
                     <div className="relative z-10 space-y-4">
                       <h4 className="text-[28px] font-normal leading-tight text-white sm:text-3xl">
                         {getCarouselTitle(service.title)}

@@ -1,6 +1,7 @@
 import { groq } from 'next-sanity'
 
 import { client } from './client'
+import { normaliseDisplayCopy } from './displayCopy'
 import { projectId } from './env'
 import { fallbackWalkInStatus, getBusyness, isUpdatedToday, type LiveWalkInStatus } from '@/lib/walkInStatus'
 
@@ -29,7 +30,7 @@ export async function getEditableWalkInStatus(slug: string): Promise<EditableWal
   if (!configured) return null
 
   try {
-    return await client.fetch(
+    const location = await client.fetch<EditableWalkInStatus | null>(
       groq`*[_type == "location" && slug.current == $slug][0]{
         "slug": slug.current,
         name,
@@ -51,6 +52,7 @@ export async function getEditableWalkInStatus(slug: string): Promise<EditableWal
       { slug },
       { next: { revalidate: 60 } }
     )
+    return normaliseDisplayCopy(location)
   } catch {
     return null
   }
@@ -87,7 +89,7 @@ export async function getLiveWalkInStatus(slug: string, { fresh = false } = {}):
     if (!row?.status || !isUpdatedToday(row.updatedAt)) return fallbackWalkInStatus
 
     return {
-      status: row.status,
+      status: normaliseDisplayCopy(row.status),
       waitTime: row.waitTime || '',
       busyness: getBusyness(row.busyness)?.value,
       updatedAt: row.updatedAt,

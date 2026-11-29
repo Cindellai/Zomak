@@ -16,3 +16,16 @@ export function getServiceDetailHref(slug: string) {
   if (slug === 'visa-medical-experts') return '/visa-medical-calgary'
   return `/services/details/${slug}`
 }
+
+export function getClinicDirectionsHref(location: {
+  address: string
+  city: string
+  province: string
+  postalCode: string
+}) {
+  const query = [location.address, location.city, location.province, location.postalCode]
+    .filter(Boolean)
+    .join(', ')
+
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+}

@@ -5,13 +5,22 @@ const commonLocationServices = [
 ]
 
 export const clinicHours = [
-  { days: 'Monday to Friday', hours: '9:00 a.m. to 6:00 p.m.' },
-  { days: 'Saturday', hours: '10:00 a.m. to 3:00 p.m.' },
+  { days: 'Monday to Friday', hours: '9:00 a.m. to 6:00 p.m.', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
+  { days: 'Saturday', hours: '10:00 a.m. to 3:00 p.m.', dayOfWeek: 'Saturday', opens: '10:00', closes: '15:00' },
   { days: 'Sunday', hours: 'Closed' }
 ] as const
 
-export const clinicHoursSummary = 'Monday to Friday 9:00 a.m. to 6:00 p.m.; Saturday 10:00 a.m. to 3:00 p.m.; Sunday Closed.'
+export const clinicHoursSummary = `${clinicHours.map(({ days, hours }) => `${days} ${hours}`).join('; ')}.`
+/** Per-clinic walk-in wording, so cards don't imply every clinic offers the same thing. */
+export function getWalkInLabel(walkIns: 'accepted' | 'call-ahead') {
+  return walkIns === 'accepted' ? 'Walk-ins accepted, subject to daily capacity' : 'Call ahead to check walk-in availability'
+}
+
 export const walkInCapacityNotice = 'Walk-ins are available, subject to daily capacity and provider availability.'
+
+export function formatCompactClinicHours(hours: string) {
+  return hours.replaceAll(':00 ', ' ').replace(' to ', '–')
+}
 
 const serviceCategories = {
   aesthetics: 'Aesthetics',
@@ -20,7 +29,7 @@ const serviceCategories = {
   womensHealth: "Women's Health",
   mensHealth: "Men's Health",
   pediatrics: 'Pediatric Care',
-  homeCare: 'ZOMAK Home Care'
+  homeCare: 'Zomak Home Care'
 } as const
 
 export const serviceCategoryOrder = [
@@ -54,41 +63,46 @@ export const getServiceCategoryBySlug = (slug: string) =>
 export const locations = [
   {
     name: 'Zomak Medical Clinic - Griffin Road',
+    shortName: 'Griffin Road',
     slug: 'griffin-road-medical-clinic',
-    pageTitle: 'Walk-In and Family Medical Clinic Cochrane | ZOMAK Griffin Road',
+    pageTitle: 'Walk-In Clinic in Cochrane | Zomak Griffin Road',
     metaDescription:
-      'Find family doctors accepting patients, walk-in care and referral-based internal medicine at ZOMAK Griffin Road in Cochrane. Call to confirm availability.',
+      'Walk-in clinic and family doctors in Cochrane at Zomak Griffin Road, with same-day care, medical aesthetics and referral-based internal medicine.',
     h1: 'Walk-In and Family Medical Clinic in Cochrane',
     introduction:
-      'ZOMAK Medical Clinic Griffin Road provides walk-in care, family medicine and same-day medical care in Cochrane. Dr. Abimbola Uwaoluetan (Dr. Bola) is accepting new patients and walk-ins, while Dr. Rose Kalu, Dr. Ijeoma Ofoto and Dr. Anderimam Waquong accept patients on a case-by-case basis. Contact the clinic to confirm availability.',
-    localCareHeading: 'Same-day medical care and family doctors in Cochrane',
+      'Zomak Medical Clinic Griffin Road provides walk-in care, family medicine and same-day medical care in Cochrane. Dr. Abimbola Uwaoluetan is accepting new patients and walk-ins, while Dr. Rose Kalu, Dr. Ijeoma Ofoto and Dr. Anderimam Waquong accept patients on a case-by-case basis. Contact the clinic to confirm availability.',
+    localCareHeading: 'Walk-in clinic and family doctors in Cochrane',
     localCareDescription:
       'Griffin Road combines everyday primary care with selected services available at this location, including medical aesthetics. Internal medicine consultations are arranged by referral, with the appointment location and timing confirmed after review.',
     summary:
-      'Family practice with Dr. Abimbola Uwaoluetan (Dr. Bola), Dr. Rose Kalu, Dr. Ijeoma Ofoto and Dr. Anderimam Waquong.',
+      'Family medicine in Cochrane, plus medical aesthetics and referral-based internal medicine.',
     address: '239 Griffin Rd E #2145',
     city: 'Cochrane',
     province: 'AB',
     postalCode: 'T4C 2B9',
     phone: '403-513-6040',
     email: 'griffinrdmedreception@gmail.com',
-    fax: '403-538-6747',
+    fax: '587-515-2507',
     status: 'Active',
     walkInStatus: 'Call to confirm walk-in availability',
     waitTime: '',
     hours: clinicHours,
-    heroImageUrl: '/images/locations/griffin-road-hero.jpg',
-    heroImageAlt: 'Reception area and branded sign at Zomak Medical Clinic on Griffin Road',
+    heroImageUrl: '/images/locations/griffin-road-photo-storefront-sign.webp',
+    heroImageAlt: 'Griffin Road Med Clinic sign above the entrance in Cochrane',
+    cardImageUrl: '/images/locations/griffin-road-photo-storefront-sign.webp',
+    cardImageAlt: 'Griffin Road Med Clinic storefront in Cochrane',
+    // 'accepted' = a physician here is listed as taking walk-ins; 'call-ahead' = availability not confirmed. Confirm with Zomak.
+    walkIns: 'accepted' as 'accepted' | 'call-ahead',
     faqs: [
       {
         question: 'Is a family doctor accepting new patients at Griffin Road?',
         answer:
-          'Dr. Abimbola Uwaoluetan (Dr. Bola) is accepting new patients and walk-ins. Patient acceptance by Dr. Rose Kalu, Dr. Ijeoma Ofoto and Dr. Anderimam Waquong is assessed by the clinic on a case-by-case basis.'
+          'Dr. Abimbola Uwaoluetan is accepting new patients and walk-ins. Patient acceptance by Dr. Rose Kalu, Dr. Ijeoma Ofoto and Dr. Anderimam Waquong is assessed by the clinic on a case-by-case basis.'
       },
       {
         question: 'Are medical aesthetics available at Griffin Road?',
         answer:
-          'Yes. Griffin Road is the current ZOMAK location for medical aesthetics. Review the Medical Aesthetics section or contact the clinic for consultation and booking information.'
+          'Yes. Griffin Road is the current Zomak location for medical aesthetics. Review the Medical Aesthetics section or contact the clinic for consultation and booking information.'
       },
       {
         question: 'How do I access internal medicine at Griffin Road?',
@@ -100,18 +114,19 @@ export const locations = [
   },
   {
     name: 'Zomak Medical Clinic - Centre St',
+    shortName: 'Centre Street',
     slug: 'centre-street-north-medical-clinic',
-    pageTitle: 'IRCC Panel Physician and Walk-In Clinic Calgary | ZOMAK Centre Street',
+    pageTitle: 'Family Practice and IRCC Exams in Calgary | Zomak Centre Street',
     metaDescription:
-      'Book IRCC examinations and international visa medicals or access family medicine and walk-in care with accepting physicians at ZOMAK Centre Street in North Calgary.',
-    h1: 'Walk-In Clinic, Family Medical Clinic and IRCC Panel Physician in North Calgary',
+      'Zomak Centre Street in north Calgary offers family practice, Canadian immigration medical exams (IRCC), and international visa medicals. Call ahead for walk-in availability.',
+    h1: 'Family practice, immigration and visa medicals at Centre Street',
     introduction:
-      'ZOMAK Medical Clinic Centre Street provides walk-in and family medical care in North Calgary and is the only current ZOMAK location for IRCC panel-physician examinations and international visa medicals. The clinic’s family physicians are accepting new patients. Contact Centre Street to confirm walk-in capacity or book an immigration medical.',
+      'At Zomak’s Centre Street clinic in north Calgary, family doctors see patients for checkups and follow-up visits. If you’re looking for a regular family doctor, several are accepting new patients. You can also book a medical exam with an IRCC panel physician for a Canadian immigration application, or arrange an international visa medical.',
     localCareHeading: 'IRCC panel physician and immigration medical exams in Calgary',
     localCareDescription:
       'Patients can contact Centre Street for family medicine, walk-in availability and immigration-exam preparation. Required laboratory testing and X-rays are completed at partner facilities approximately ten minutes away, not inside the clinic.',
     summary:
-      'North Calgary family practice and walk-in care. Centre Street is the only current ZOMAK location offering IRCC panel-physician services and international visa medicals.',
+      'Family medicine, Canadian immigration exams and international visa medicals in North Calgary.',
     address: '6213 Centre St NW Suite 10',
     city: 'Calgary',
     province: 'AB',
@@ -123,18 +138,23 @@ export const locations = [
     walkInStatus: 'Call to confirm walk-in availability',
     waitTime: '',
     hours: clinicHours,
-    heroImageUrl: '/images/locations/centre-street-hero.jpg',
-    heroImageAlt: 'Exterior of Zomak Medical Clinic on Centre Street North in Calgary',
+    heroImageUrl: '/images/locations/centre-street-reception.webp',
+    heroImageAlt: 'Reception desk and waiting area at Zomak Centre Street',
+    // Consistent, high-resolution reception/waiting-area photo used on clinic cards across the site.
+    cardImageUrl: '/images/locations/zomak-reception-front-desk.jpg',
+    cardImageAlt: 'Front desk team at Zomak Centre Street',
+    // 'accepted' = a physician here is listed as taking walk-ins; 'call-ahead' = availability not confirmed. Confirm with Zomak.
+    walkIns: 'call-ahead' as 'accepted' | 'call-ahead',
     faqs: [
       {
-        question: 'Which ZOMAK clinic provides IRCC and international visa medicals?',
+        question: 'Can I book an immigration or visa medical at Centre Street?',
         answer:
-          'Centre Street is the only current ZOMAK location offering IRCC panel-physician examinations and international visa medicals.'
+          'Yes. You can book a Canadian immigration medical exam with an IRCC panel physician or arrange an international visa medical at Centre Street.'
       },
       {
         question: 'Are Centre Street family physicians accepting new patients?',
         answer:
-          'Yes. The family physicians at Centre Street are listed as accepting new patients. Contact the clinic to confirm registration and appointment availability.'
+          'Some Centre Street family physicians are accepting new patients. Check the physician directory or call the clinic to confirm registration and appointment availability.'
       },
       {
         question: 'Where are laboratory tests and X-rays completed?',
@@ -146,18 +166,19 @@ export const locations = [
   },
   {
     name: 'Zomak Medical Clinic - Lewisburg',
+    shortName: 'Lewisburg',
     slug: 'lewisburg',
-    pageTitle: 'Family Doctors Accepting New Patients in NE and NW Calgary | ZOMAK Lewisburg',
+    pageTitle: 'Family Doctors Accepting New Patients in NE Calgary | Zomak Lewisburg',
     metaDescription:
-      'Meet Dr. Ngozi Ohaka-Ibe and Dr. Yetunde Agbeja, accepting new family-practice patients at ZOMAK Lewisburg. Call for walk-in availability in Northeast and Northwest Calgary.',
-    h1: 'Family Doctors Accepting New Patients and Walk-ins at ZOMAK Lewisburg',
+      'Family doctors accepting new patients and walk-in care at Zomak Lewisburg in northeast Calgary, near Livingston, Lewiston, Keystone Creek and Carrington.',
+    h1: 'Family Doctors Accepting New Patients and Walk-ins at Zomak Lewisburg',
     introduction:
-      'ZOMAK Lewisburg provides family practice and walk-in care for Lewisburg and nearby North Calgary communities. Dr. Ngozi Ohaka-Ibe and Dr. Yetunde Agbeja are accepting new patients. Call the clinic to register or confirm same-day walk-in availability.',
+      'Zomak Medical Clinic Lewisburg is a family practice and walk-in clinic serving Lewisburg, Lewiston, Livingston, Carrington, Ambleton, Keystone Creek and surrounding Northwest and Northeast Calgary communities. Dr. Ngozi Ohaka-Ibe and Dr. Yetunde Agbeja are accepting new patients. Contact the clinic to register or confirm same-day walk-in availability.',
     localCareHeading: 'Family doctors accepting new patients in NE Calgary',
     localCareDescription:
       'Lewisburg patients can register with a family physician, call about same-day walk-in capacity or start a referral through the clinic. The location serves growing communities on both sides of Calgary’s north-central corridor.',
     summary:
-      'Family practice and walk-in care with Dr. Ngozi Ohaka-Ibe and Dr. Yetunde Agbeja. Both physicians are accepting new patients and walk-ins.',
+      'Family medicine in Northeast Calgary, plus referral-based internal medicine.',
     address: '1100 140 Avenue NE, Unit 220',
     city: 'Calgary',
     province: 'AB',
@@ -171,14 +192,19 @@ export const locations = [
     hours: clinicHours,
     heroImageUrl: '/images/locations/lewisburg-hero.jpg',
     heroImageAlt: 'Reception desk and Zomak Medical Clinic logo at Lewisburg',
+    // Consistent, high-resolution reception/waiting-area photo used on clinic cards across the site.
+    cardImageUrl: '/images/locations/lewisburg-reception.jpg',
+    cardImageAlt: 'Bright waiting room at Zomak Lewisburg',
+    // 'accepted' = a physician here is listed as taking walk-ins; 'call-ahead' = availability not confirmed. Confirm with Zomak.
+    walkIns: 'accepted' as 'accepted' | 'call-ahead',
     faqs: [
       {
         question: 'Which Lewisburg family doctors are accepting new patients?',
         answer:
-          'Dr. Ngozi Ohaka-Ibe and Dr. Yetunde Agbeja are accepting new family-practice patients at ZOMAK Lewisburg.'
+          'Dr. Ngozi Ohaka-Ibe and Dr. Yetunde Agbeja are accepting new family-practice patients at Zomak Lewisburg.'
       },
       {
-        question: 'Does ZOMAK Lewisburg accept walk-ins?',
+        question: 'Does Zomak Lewisburg accept walk-ins?',
         answer:
           'Yes, subject to daily capacity and provider availability. Contact the clinic to confirm same-day walk-in availability before travelling.'
       },
@@ -192,18 +218,19 @@ export const locations = [
   },
   {
     name: 'Zomak Medical Clinic - Northmount',
+    shortName: 'Northmount',
     slug: 'northmount',
-    pageTitle: 'Walk-In and Family Medical Clinic NW Calgary | ZOMAK Northmount',
+    pageTitle: 'Walk-In Clinic in Northwest Calgary | Zomak Northmount',
     metaDescription:
-      'Find family medicine, walk-in care and accepting physicians at ZOMAK Northmount in NW Calgary, plus referral-based pediatric and internal medicine consultations.',
+      'Zomak Northmount is a walk-in and family medical clinic in NW Calgary, with family doctors accepting patients and referral-based pediatric and internal medicine care.',
     h1: 'Walk-In and Family Medical Clinic in Northwest Calgary',
     introduction:
-      'ZOMAK Medical Clinic Northmount provides walk-in and family medical care in Northwest Calgary. Dr. Fatima Yerima Bulama and Dr. Kehinde S. King-Kaka are accepting new patients and walk-ins. Referral-based pediatric care is provided by Dr. Chika Olijo, who rotates between Northmount and Fairview, while Dr. Izuchukwu Ezeh rotates across all five ZOMAK locations for internal medicine consultations.',
-    localCareHeading: 'Family doctors and walk-in care in Northwest Calgary',
+      'Zomak Medical Clinic Northmount provides walk-in and family medical care in Northwest Calgary. Dr. Fatima Yerima Bulama and Dr. Kehinde S. King-Kaka are accepting new patients and walk-ins. Referral-based pediatric care is provided by Dr. Chika Olijo, who rotates between Northmount and Fairview, while Dr. Izuchukwu Ezeh rotates across all five Zomak locations for internal medicine consultations.',
+    localCareHeading: 'Walk-in clinic and family doctors in NW Calgary',
     localCareDescription:
       'Northmount supports ongoing family medicine and same-day concerns, subject to daily capacity. Pediatric and internal medicine consultations require referrals, and specialist appointment details are confirmed after review.',
     summary:
-      'Family practice with Dr. Fatima Yerima Bulama and Dr. Kehinde S. King-Kaka. Dr. Izuchukwu Ezeh provides referral-only internal medicine while rotating across all five ZOMAK clinics.',
+      'Family medicine in Northwest Calgary, plus referral-based pediatric care and internal medicine.',
     address: '555 Northmount Dr NW',
     city: 'Calgary',
     province: 'AB',
@@ -215,8 +242,13 @@ export const locations = [
     walkInStatus: 'Call to confirm walk-in availability',
     waitTime: '',
     hours: clinicHours,
-    heroImageUrl: '/images/locations/northmount-hero.jpg',
-    heroImageAlt: 'Prescription counter at Zomak Medical Clinic in Northmount',
+    heroImageUrl: '/images/locations/northmount-waiting-room.jpg',
+    heroImageAlt: 'Bright waiting room with red chairs and large front windows at Zomak Northmount',
+    // Consistent, high-resolution reception/waiting-area photo used on clinic cards across the site.
+    cardImageUrl: '/images/locations/northmount-waiting-room.jpg',
+    cardImageAlt: 'Waiting room with red chairs at Zomak Northmount',
+    // 'accepted' = a physician here is listed as taking walk-ins; 'call-ahead' = availability not confirmed. Confirm with Zomak.
+    walkIns: 'accepted' as 'accepted' | 'call-ahead',
     faqs: [
       {
         question: 'Which Northmount family doctors are accepting new patients?',
@@ -226,7 +258,7 @@ export const locations = [
       {
         question: 'How is pediatric care arranged at Northmount?',
         answer:
-          'Pediatric care with Dr. Chika Olijo is available by referral. Dr. Olijo rotates between Northmount and Fairview, and referrals may be initiated through any ZOMAK clinic.'
+          'Pediatric care with Dr. Chika Olijo is available by referral. Dr. Olijo rotates between Northmount and Fairview, and referrals may be initiated through any Zomak clinic.'
       },
       {
         question: 'Is internal medicine available as a walk-in service?',
@@ -238,41 +270,47 @@ export const locations = [
   },
   {
     name: 'Zomak Medical Clinic - Fairview',
+    shortName: 'Fairview',
     slug: 'fairview',
-    pageTitle: 'Walk-In and Family Medical Clinic SE Calgary | ZOMAK Fairview',
+    pageTitle: 'Walk-In Clinic in Southeast Calgary | Zomak Fairview',
     metaDescription:
-      'Visit ZOMAK Fairview for family medicine and walk-in care in SE Calgary with Dr. Oloko Abdulmujeeb Olugbenga, plus referral-based pediatric care with Dr. Chika Olijo.',
+      'Walk-in clinic and family doctors accepting new patients in SE Calgary at Zomak Fairview, near Chinook, Haysboro and Acadia, plus referral-based pediatric care.',
     h1: 'Walk-In and Family Medical Clinic in Southeast Calgary',
     introduction:
-      'ZOMAK Medical Clinic Fairview provides walk-in and family medical care in Southeast Calgary near Chinook, Haysboro and Acadia. Dr. Oloko Abdulmujeeb Olugbenga is accepting new family-practice patients. Referral-based pediatric care is provided by Dr. Chika Olijo, who rotates between Fairview and Northmount, and internal medicine consultations with Dr. Izuchukwu Ezeh are arranged after referral review.',
-    localCareHeading: 'Family doctors accepting new patients in Southeast Calgary',
+      'Zomak Medical Clinic Fairview provides walk-in and family medical care in Southeast Calgary near Chinook, Haysboro and Acadia. Dr. Oloko Abdulmujeeb Olugbenga is accepting new family-practice patients. Dr. Chika Olijo also rotates through Fairview for referral-based pediatric care. Internal medicine consultations with Dr. Izuchukwu Ezeh are arranged after referral review.',
+    localCareHeading: 'Walk-in clinic and family doctors in SE Calgary',
     localCareDescription:
       'Fairview offers ongoing family medicine and walk-in access for nearby Southeast Calgary communities. Call the clinic to confirm current walk-in capacity, family-doctor registration or the next step for a specialist referral.',
     summary:
-      'Family practice with Dr. Oloko Abdulmujeeb Olugbenga, plus referral-only pediatric care from Dr. Chika Olijo, who rotates between Fairview and Northmount.',
+      'Family medicine in Southeast Calgary, plus referral-based pediatric care and internal medicine.',
     address: '7640 Fairmount Dr SE',
     city: 'Calgary',
     province: 'AB',
     postalCode: 'T2H 0X9',
     phone: '403-251-2690',
     email: 'dmmc.calgary1@gmail.com',
-    fax: '403-538-6747',
+    fax: '403-251-2695',
     status: 'Active',
     walkInStatus: 'Call to confirm walk-in availability',
     waitTime: '',
     hours: clinicHours,
     heroImageUrl: '/images/locations/fairview-hero.jpg',
     heroImageAlt: 'Reception desk and branded sign at Zomak Medical Clinic in Fairview',
+    // Consistent, high-resolution reception/waiting-area photo used on clinic cards across the site.
+    cardImageUrl: '/images/locations/fairview-hero.jpg',
+    cardImageAlt: 'Reception desk and Zomak sign at Fairview',
+    // 'accepted' = a physician here is listed as taking walk-ins; 'call-ahead' = availability not confirmed. Confirm with Zomak.
+    walkIns: 'call-ahead' as 'accepted' | 'call-ahead',
     faqs: [
       {
         question: 'Is a Fairview family doctor accepting new patients?',
         answer:
-          'Yes. Dr. Oloko Abdulmujeeb Olugbenga is accepting new family-practice patients at ZOMAK Fairview.'
+          'Yes. Dr. Oloko Abdulmujeeb Olugbenga is accepting new family-practice patients at Zomak Fairview.'
       },
       {
         question: 'Does Dr. Chika Olijo provide pediatric care at Fairview?',
         answer:
-          'Yes, by referral. Dr. Olijo rotates between Fairview and Northmount, and pediatric referrals may be initiated through any ZOMAK clinic location.'
+          'Yes, by referral. Dr. Olijo rotates between Fairview and Northmount, and pediatric referrals may be initiated through any Zomak clinic location.'
       },
       {
         question: 'Can I walk in for an internal medicine consultation?',
@@ -294,7 +332,7 @@ export const services = [
     summary:
       'Specializing in visa medical exams, we help patients prepare required health documentation efficiently and accurately.',
     details:
-      'ZOMAK completes the clinical examination and documentation at Centre Street. Required laboratory testing and X-rays are completed at partner facilities approximately ten minutes away.',
+      'Zomak completes the clinical examination and documentation at Centre Street. Required laboratory testing and X-rays are completed at partner facilities approximately ten minutes away.',
     bestFor: ['Immigration medical forms', 'Work or school requirements', 'Travel documentation'],
     whatToBring: ['Government-issued photo ID', 'Required forms or case documents', 'Medication list and relevant medical records'],
     visitFlow: ['Document review and intake', 'Provider assessment', 'Partner-facility testing and follow-up instructions'],
@@ -326,7 +364,7 @@ export const services = [
     slug: 'medical-piercings',
     category: 'Centre St Services',
     image:
-      'https://images.unsplash.com/photo-1684439673105-63d343532f0b?auto=format&fit=crop&w=1600&q=85',
+      '/images/services/medical-piercing-hero.jpg', // Unsplash photo-1671644730555-916aa8d8157f (Ruan Richard Rodrigues), Unsplash License
     summary:
       'Medical piercing services performed by trained professionals in a clean clinical environment.',
     details:
@@ -369,7 +407,7 @@ export const services = [
       'Specialist care for children and families focused on growth, development, symptoms and follow-up.',
     bestFor: ['Newborn & infant care', 'ADHD assessment & management', 'Autism spectrum assessment and support', 'Growth & development support', 'Acute and chronic illness management for infants, children and adolescents'],
     whatToBring: ['Health card or ID', 'Medication and allergy list', 'Vaccine records or previous visit notes'],
-    visitFlow: ['Family intake and concern review', 'Provider assessment', 'Care plan, follow-up, or referral guidance'],
+    visitFlow: ['A healthcare provider sends a referral for review', 'Pediatric assessment', 'Care plan and follow-up'],
     faq: [
       {
         question: 'What should parents prepare?',
@@ -495,11 +533,11 @@ export const services = [
     image:
       'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1600&q=85',
     summary:
-      "Driver's medical exams for patients who need health documentation for licensing or driving requirements.",
+      'Find a Zomak clinic for a driver’s medical exam. See what to bring and call the clinic to ask about appointments and fees.',
     details:
       'Assessment and documentation support for personal, commercial, or regulatory driver medical requirements.',
-    bestFor: ['Commercial driver medicals', 'License renewal requirements', 'Employer or regulatory forms'],
-    whatToBring: ['Driver medical form', 'Photo ID or license', 'Glasses, medication list, and relevant medical records'],
+    bestFor: ['Commercial driver medicals', 'Licence renewal requirements', 'Employer or regulatory forms'],
+    whatToBring: ['Driver medical form', 'Photo ID or driver’s licence', 'Glasses, medication list, and relevant medical records'],
     visitFlow: ['Form and history review', 'Provider assessment', 'Completed documentation or follow-up instructions'],
     faq: [
       {
@@ -534,7 +572,7 @@ export const services = [
     bestFor: ['Preventive health & screening', 'Diagnosis and treatment of common illnesses', 'Management of chronic conditions', 'Children’s routine health visits', 'Mental health assessment, treatment and support', 'Minor skin procedures', 'Medication review and management', 'Driver’s Medicals'],
     whatToBring: ['Health card or ID', 'Medication list', 'Relevant records or forms'],
     visitFlow: ['Check in', 'Provider assessment', 'Treatment, prescription or follow-up plan'],
-    faq: [{ question: 'Are walk-ins accepted?', answer: 'Yes. Live availability varies by clinic and is shown on each clinic page.' }]
+    faq: [{ question: 'Are walk-ins accepted?', answer: 'Yes, subject to daily capacity and provider availability. Call your preferred clinic before travelling.' }]
   },
   {
     title: 'Internal Medicine Specialist Care',
@@ -577,7 +615,7 @@ export const services = [
           'Yes. The clinic team will explain preparation, aftercare, and any follow-up recommendations.'
       },
       {
-        question: 'Is this available at all ZOMAK locations?',
+        question: 'Is this available at all Zomak locations?',
         answer:
           'No. This service is listed for Zomak Revitalize Medical Clinic.'
       }
@@ -863,7 +901,7 @@ export const services = [
       {
         question: 'Where is this service offered?',
         answer:
-          'Respite Care is available through the new ZOMAK Home Care service line.'
+          'Respite Care is available through the new Zomak Home Care service line.'
       }
     ]
   },
@@ -898,7 +936,7 @@ export const services = [
       {
         question: 'Where is this service offered?',
         answer:
-          'Elderly Care is available through the new ZOMAK Home Care service line.'
+          'Elderly Care is available through the new Zomak Home Care service line.'
       }
     ]
   },
@@ -910,7 +948,7 @@ export const services = [
     summary:
       'Approved-provider support for Alberta Health Services’ Client-Directed Home Care Invoicing program.',
     details:
-      'The new ZOMAK Home Care service line is recognized as an approved provider under Alberta Health Services’ Client-Directed Home Care Invoicing program.',
+      'The new Zomak Home Care service line is recognized as an approved provider under Alberta Health Services’ Client-Directed Home Care Invoicing program.',
     bestFor: ['AHS CDHCI program clients', 'Client-directed home care support', 'Families coordinating approved provider services'],
     whatToBring: ['Program approval details', 'Client care requirements', 'Contact and invoicing information'],
     visitFlow: ['Program eligibility review', 'Care and invoicing coordination', 'Approved provider support'],
@@ -921,9 +959,9 @@ export const services = [
           'CDHCI refers to Alberta Health Services’ Client-Directed Home Care Invoicing program.'
       },
       {
-        question: 'Is ZOMAK Home Care an approved provider?',
+        question: 'Is Zomak Home Care an approved provider?',
         answer:
-          'Yes. ZOMAK Home Care is described as an approved provider under the AHS CDHCI program.'
+          'Yes. Zomak Home Care is described as an approved provider under the AHS CDHCI program.'
       },
       {
         question: 'What should clients prepare?',
@@ -933,7 +971,7 @@ export const services = [
       {
         question: 'Where is this service offered?',
         answer:
-          'This program support is available through the new ZOMAK Home Care service line.'
+          'This program support is available through the new Zomak Home Care service line.'
       }
     ]
   },
@@ -968,7 +1006,7 @@ export const services = [
       {
         question: 'Where is this service offered?',
         answer:
-          'Personal Care is available through the new ZOMAK Home Care service line.'
+          'Personal Care is available through the new Zomak Home Care service line.'
       }
     ]
   },
@@ -1011,21 +1049,6 @@ export const services = [
     whatToBring: ['Valid government-issued identification or passport', 'Immigration medical form or IME/UMI number, if issued', 'Eyeglasses or contact lenses', 'Medication list and relevant medical records'],
     visitFlow: ['Confirm requirements with Centre St', 'Document review and examination', 'Partner-facility testing and submission instructions'],
     faq: [{ question: 'Where are panel physician appointments offered?', answer: 'Only at Zomak Medical Clinic - Centre St. Call the dedicated immigration line at 587-586-6999 or use the Centre Street IRCC booking portal.' }]
-  }
-]
-
-export const stats = [
-  { value: '7', label: 'clinic and care locations' },
-  { value: '12k', label: 'patients prepared for future app workflows' },
-  { value: '1', label: 'unified ZOMAK digital platform' }
-]
-
-export const testimonials = [
-  {
-    patientName: 'Patient review',
-    quote:
-      'The new site should make it easy for patients to choose a location, call, book, and get directions without confusion.',
-    rating: 5
   }
 ]
 

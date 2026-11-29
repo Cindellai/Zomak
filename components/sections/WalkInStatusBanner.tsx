@@ -10,7 +10,8 @@ type WalkInStatusBannerProps = {
   href: string
   actionLabel: string
   phone?: string
-  topClassName?: string
+  positionClassName?: string
+  colorClassName?: string
 }
 
 export function WalkInStatusBanner({
@@ -21,7 +22,8 @@ export function WalkInStatusBanner({
   href,
   actionLabel,
   phone,
-  topClassName = 'top-16'
+  positionClassName = 'sticky top-16 z-40',
+  colorClassName = 'bg-teal text-ink-dark'
 }: WalkInStatusBannerProps) {
   const level = getBusyness(busyness)
   const dot = level && (
@@ -32,7 +34,7 @@ export function WalkInStatusBanner({
   )
 
   return (
-    <aside className={`sticky ${topClassName} z-40 bg-[#2AA7A1] px-3 py-2 text-[13px] font-medium text-white shadow-md sm:px-5 sm:py-3 sm:text-center sm:text-sm`} aria-label="Walk-in availability">
+    <aside className={`${positionClassName} ${colorClassName} px-3 py-1 text-[12.5px] font-medium shadow-sm sm:px-5 sm:py-1.5 sm:text-center sm:text-[13px]`} aria-label="Walk-in availability">
       <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 sm:hidden" aria-live="polite">
         {dot}
         {level && <span className="sr-only">{level.title}.</span>}
@@ -43,6 +45,7 @@ export function WalkInStatusBanner({
             <span>Wait: {waitTime}</span>
           </>
         )}
+        <Link href={href} className="inline-flex min-h-6 items-center text-inherit underline underline-offset-2">{actionLabel}</Link>
       </div>
       <div className="mx-auto hidden max-w-[1400px] flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:flex">
         {level && (
@@ -58,15 +61,15 @@ export function WalkInStatusBanner({
             <span>Estimated wait: {waitTime}</span>
           </>
         )}
-        {updatedLabel && <span className="text-white/75">({updatedLabel})</span>}
+        {updatedLabel && <span className="opacity-75">({updatedLabel})</span>}
         {phone && (
           <>
             <span aria-hidden="true">·</span>
-            <a href={`tel:${phone.replaceAll(' ', '')}`} className="text-white underline decoration-white/60 underline-offset-2">Call {phone}</a>
+            <a href={`tel:${phone.replaceAll(' ', '')}`} className="text-inherit underline underline-offset-2">Call {phone}</a>
           </>
         )}
         <span aria-hidden="true">·</span>
-        <Link href={href} className="text-white underline decoration-white/60 underline-offset-2">{actionLabel}</Link>
+        <Link href={href} className="text-inherit underline underline-offset-2">{actionLabel}</Link>
       </div>
     </aside>
   )
