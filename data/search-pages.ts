@@ -1,3 +1,5 @@
+import { centreStreetIrccBookingInstructions, centreStreetIrccBookingUrl, centreStreetIrccStatusTiming } from './visa-medicals'
+
 export type SearchLandingPageConfig = {
   slug: string
   title: string
@@ -18,13 +20,13 @@ export type SearchLandingPageConfig = {
 export const searchLandingPages: SearchLandingPageConfig[] = [
   {
     slug: 'walk-in-clinic-calgary',
-    title: 'Walk-In Clinic Calgary and Same-Day Doctors | ZOMAK',
+    title: 'Walk-In Clinics in Calgary | Hours and Availability | Zomak',
     description:
-      'Find walk-in clinics in Calgary at four ZOMAK locations. Review clinic hours, phone numbers and current call-to-confirm availability before your visit.',
+      'Compare four Zomak clinics in Calgary. Check walk-in availability, clinic hours, phone numbers and directions before you leave.',
     eyebrow: 'Walk-in care in Calgary',
     h1: 'Walk-In Clinics in Calgary',
     introduction:
-      'Choose from four ZOMAK walk-in clinics in Calgary for same-day medical concerns. Walk-ins are subject to daily capacity and provider availability, so contact your preferred clinic before travelling.',
+      'Looking for walk-in care in Calgary? Check which Zomak clinics take walk-ins and which ask you to call first. Availability can change throughout the day.',
     locationSlugs: [
       'centre-street-north-medical-clinic',
       'lewisburg',
@@ -33,7 +35,7 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
     ],
     locationHeading: 'Choose a Calgary walk-in clinic',
     locationIntroduction:
-      'Each clinic page includes its direct phone number, confirmed hours, address, physician roster and directions.',
+      'Compare walk-in availability below. Select a clinic for its hours, or call the clinic before heading out.',
     primaryAction: { label: 'Choose a Calgary clinic', href: '#calgary-clinics' },
     secondaryAction: { label: 'View all locations', href: '/locations' },
     details: [
@@ -52,14 +54,14 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
     ],
     faqs: [
       {
-        question: 'Which ZOMAK clinics offer walk-in care in Calgary?',
+        question: 'Which Zomak clinics offer walk-in care in Calgary?',
         answer:
-          'ZOMAK Centre Street, Lewisburg, Northmount and Fairview offer walk-in access subject to daily capacity and provider availability.'
+          'Lewisburg and Northmount accept walk-ins when capacity allows. Call Centre Street or Fairview to check walk-in availability before visiting.'
       },
       {
         question: 'Can I confirm a same-day doctor before travelling?',
         answer:
-          'Yes. Call the clinic directly to confirm current walk-in capacity. The website does not display a live wait time until the live system is operational.'
+          'Call the clinic before you leave. The reception team can tell you whether they are still accepting walk-ins that day.'
       },
       {
         question: 'Are pediatric and internal medicine visits available as walk-ins?',
@@ -70,24 +72,24 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
   },
   {
     slug: 'family-doctors-accepting-new-patients-calgary',
-    title: 'Family Doctors Accepting New Patients in Calgary | ZOMAK',
+    title: 'Family Doctors Accepting New Patients in Calgary | Zomak',
     description:
-      'Find ZOMAK family doctors accepting new patients in Calgary. Review current physicians and contact the appropriate clinic to confirm registration.',
+      'Find Zomak family doctors accepting new patients in Calgary. Review current physicians and contact the appropriate clinic to confirm registration.',
     eyebrow: 'Family medicine in Calgary',
     h1: 'Family Doctors Accepting New Patients in Calgary',
     introduction:
-      'Review ZOMAK family physicians currently listed as accepting new patients in Calgary. Registration and appointment availability must be confirmed directly with the physician’s clinic.',
+      'Looking for a regular family doctor? See which Zomak doctors in Calgary are listed as accepting new patients, then call their clinic to ask how to register.',
     locationSlugs: [
       'centre-street-north-medical-clinic',
       'lewisburg',
       'northmount',
       'fairview'
     ],
-    locationHeading: 'Calgary clinics registering family-medicine patients',
+    locationHeading: 'Calgary clinics with family doctors',
     locationIntroduction:
       'Choose a clinic to review its physicians, contact details, hours and registration options.',
-    primaryAction: { label: 'See accepting physicians', href: '#accepting-family-doctors' },
-    secondaryAction: { label: 'All family-doctor options', href: '/doctors?filter=accepting-new-patients#provider-directory' },
+    primaryAction: { label: 'See doctors accepting patients', href: '#accepting-family-doctors' },
+    secondaryAction: { label: 'Filter by clinic', href: '/doctors?filter=accepting-new-patients#provider-directory' },
     acceptingDoctorLocations: [
       'Zomak Centre Street',
       'Zomak Lewisburg',
@@ -110,7 +112,7 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
     ],
     faqs: [
       {
-        question: 'How do I register with a ZOMAK family doctor in Calgary?',
+        question: 'How do I register with a Zomak family doctor in Calgary?',
         answer:
           'Choose an accepting physician and contact that physician’s clinic. The clinic will confirm whether registration remains available and explain the next step.'
       },
@@ -120,28 +122,28 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
           'No. The status indicates that registration is available, but appointment timing must be confirmed with the clinic.'
       },
       {
-        question: 'Where can I find a ZOMAK family doctor in Cochrane?',
+        question: 'Where can I find a Zomak family doctor in Cochrane?',
         answer:
-          'Use the dedicated Cochrane family-doctor page for current accepting physicians at ZOMAK Griffin Road.'
+          'Use the dedicated Cochrane family-doctor page for current accepting physicians at Zomak Griffin Road.'
       }
     ]
   },
   {
     slug: 'medical-clinic-calgary',
-    title: 'Medical Clinics in Calgary | ZOMAK Medical',
+    title: 'Medical Clinics in Calgary | Zomak Medical',
     description:
-      'Explore four ZOMAK medical clinics in Calgary for family medicine, walk-in access and selected referral-based services. Compare locations and contact details.',
+      'Explore four Zomak medical clinics in Calgary for family medicine, walk-in access and selected referral-based services. Compare locations and contact details.',
     eyebrow: 'Four Calgary locations',
     h1: 'Medical Clinics Across Calgary',
     introduction:
-      'Find the ZOMAK medical clinic that fits your location and care needs. Compare four Calgary clinics for family medicine, walk-in access and selected referral-based services.',
+      'Find the Zomak medical clinic that fits your location and care needs. Compare four Calgary clinics for family medicine, walk-in access and selected referral-based services.',
     locationSlugs: [
       'centre-street-north-medical-clinic',
       'lewisburg',
       'northmount',
       'fairview'
     ],
-    locationHeading: 'Find a ZOMAK medical clinic in Calgary',
+    locationHeading: 'Find a Zomak medical clinic in Calgary',
     locationIntroduction:
       'Open a clinic page for its current physicians, patient status, services, address, hours and direct booking actions.',
     primaryAction: { label: 'Compare Calgary clinics', href: '#calgary-clinics' },
@@ -157,21 +159,21 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
       },
       {
         heading: 'Immigration medicals',
-        body: 'Centre Street is the only current ZOMAK location for IRCC panel-physician services and international visa medicals.',
+        body: 'Centre Street is the only current Zomak location for IRCC panel-physician services and international visa medicals.',
         href: '/immigration-medical-exam-calgary',
         linkLabel: 'Review immigration medicals'
       }
     ],
     faqs: [
       {
-        question: 'How many ZOMAK medical clinics are in Calgary?',
+        question: 'How many Zomak medical clinics are in Calgary?',
         answer:
-          'ZOMAK has four Calgary clinics: Centre Street, Lewisburg, Northmount and Fairview. Griffin Road is located in Cochrane.'
+          'Zomak has four Calgary clinics: Centre Street, Lewisburg, Northmount and Fairview. Griffin Road is located in Cochrane.'
       },
       {
         question: 'Which Calgary clinic offers immigration and visa medicals?',
         answer:
-          'Centre Street is the only current ZOMAK location offering IRCC panel-physician examinations and international visa medicals.'
+          'Centre Street is the only current Zomak location offering IRCC panel-physician examinations and international visa medicals.'
       },
       {
         question: 'How do I choose a clinic?',
@@ -182,18 +184,17 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
   },
   {
     slug: 'immigration-medical-exam-calgary',
-    title: 'IRCC Immigration Medical Exam Calgary | ZOMAK Medical',
+    title: 'IRCC Immigration Medical Exam Calgary | Zomak Medical',
     description:
-      'Book an IRCC immigration medical exam in Calgary at ZOMAK Centre Street. Review required documents, offsite partner testing and clinic contact details.',
+      'Book an IRCC immigration medical exam in Calgary at Zomak Centre Street. Review required documents, offsite partner testing and clinic contact details.',
     eyebrow: 'Canadian immigration medical exams',
     h1: 'IRCC Medical Exams in Calgary',
     introduction:
-      'ZOMAK Centre Street is the only current ZOMAK location for official Canadian IRCC Immigration Medical Examinations. These examinations are separate from medical requirements imposed by other countries. Review the requirements below before using the Centre Street booking portal.',
+      'Zomak Centre Street is the only current Zomak location for official Canadian IRCC Immigration Medical Examinations. These examinations are separate from medical requirements imposed by other countries. Review the requirements below before using the Centre Street booking portal.',
     locationSlugs: ['centre-street-north-medical-clinic'],
-    locationHeading: 'Book your exam at ZOMAK Centre Street',
-    locationIntroduction:
-      'The Centre Street team confirms appointment availability, required identification and the documents connected to your IRCC instructions.',
-    primaryAction: { label: 'Book at Centre Street', href: 'https://booking.csnmc.ca/' },
+    locationHeading: 'Book your exam at Zomak Centre Street',
+    locationIntroduction: centreStreetIrccBookingInstructions,
+    primaryAction: { label: 'Book an IRCC medical', href: centreStreetIrccBookingUrl },
     secondaryAction: { label: 'IRCC panel-physician information', href: '/ircc-panel-physician-calgary' },
     details: [
       {
@@ -206,16 +207,16 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
       },
       {
         heading: 'After your medical exam',
-        body: 'Complete any required partner-facility testing within the timeframe Centre Street provides. Results are reviewed and the medical information is submitted through eMedical. The clinic contacts you if repeat testing or follow-up is required; IRCC makes the final decision. Medical requirements set by other countries use a separate service.',
+        body: `Complete any required partner-facility testing within the timeframe Centre Street provides. The clinic reviews your results, submits them through eMedical and contacts you if you need follow-up. ${centreStreetIrccStatusTiming}`,
         href: '/visa-medical-calgary',
         linkLabel: 'Review international visa medicals'
       }
     ],
     faqs: [
       {
-        question: 'Where can I complete an IRCC immigration medical exam with ZOMAK?',
+        question: 'Where can I complete an IRCC immigration medical exam with Zomak?',
         answer:
-          'ZOMAK Centre Street is the only current ZOMAK location for IRCC panel-physician examinations.'
+          'Zomak Centre Street is the only current Zomak location for IRCC panel-physician examinations.'
       },
       {
         question: 'Where are the laboratory tests and X-rays completed?',
@@ -236,15 +237,15 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
   },
   {
     slug: 'walk-in-clinic-cochrane',
-    title: 'Walk-In Clinic Cochrane and Same-Day Doctor | ZOMAK',
+    title: 'Walk-In Clinic Cochrane and Same-Day Doctor | Zomak',
     description:
-      'Contact ZOMAK Griffin Road for walk-in care and same-day medical concerns in Cochrane. Review hours, directions and call-to-confirm availability.',
+      'Contact Zomak Griffin Road for walk-in care and same-day medical concerns in Cochrane. Review hours, directions and call-to-confirm availability.',
     eyebrow: 'Walk-in care in Cochrane',
     h1: 'Walk-In Clinic in Cochrane',
     introduction:
-      'ZOMAK Griffin Road provides walk-in and family medical care in Cochrane. Walk-ins are subject to daily capacity and provider availability, so call the clinic to confirm before travelling.',
+      'Zomak Griffin Road provides walk-in and family medical care in Cochrane. Walk-ins are subject to daily capacity and provider availability, so call the clinic to confirm before travelling.',
     locationSlugs: ['griffin-road-medical-clinic'],
-    locationHeading: 'Visit ZOMAK Griffin Road',
+    locationHeading: 'Visit Zomak Griffin Road',
     locationIntroduction:
       'Review the clinic address, direct phone number, confirmed hours, physician roster and directions.',
     primaryAction: { label: 'Call Griffin Road', href: 'tel:4035136040' },
@@ -256,7 +257,7 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
       },
       {
         heading: 'Family medicine',
-        body: 'Dr. Abimbola Uwaoluetan (Dr. Bola) is accepting new patients and walk-ins at Griffin Road.'
+        body: 'Dr. Abimbola Uwaoluetan is accepting new patients and walk-ins at Griffin Road.'
       },
       {
         heading: 'Referral-only internal medicine',
@@ -265,9 +266,9 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
     ],
     faqs: [
       {
-        question: 'Does ZOMAK offer walk-in care in Cochrane?',
+        question: 'Does Zomak offer walk-in care in Cochrane?',
         answer:
-          'Yes. ZOMAK Griffin Road offers walk-in access subject to daily capacity and provider availability.'
+          'Yes. Zomak Griffin Road offers walk-in access subject to daily capacity and provider availability.'
       },
       {
         question: 'Can I call before travelling to the clinic?',
@@ -283,24 +284,24 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
   },
   {
     slug: 'family-doctors-accepting-new-patients-cochrane',
-    title: 'Family Doctors Accepting New Patients in Cochrane | ZOMAK',
+    title: 'Family Doctors Accepting New Patients in Cochrane | Zomak',
     description:
-      'Find a ZOMAK family doctor accepting new patients in Cochrane. Review the current physician and contact Griffin Road to confirm registration.',
+      'Find a Zomak family doctor accepting new patients in Cochrane. Review the current physician and contact Griffin Road to confirm registration.',
     eyebrow: 'Family medicine in Cochrane',
     h1: 'Family Doctors Accepting New Patients in Cochrane',
     introduction:
-      'Review the ZOMAK Griffin Road physician currently listed as accepting new patients in Cochrane. Contact the clinic directly to confirm registration and appointment availability.',
+      'Looking for a family doctor in Cochrane? See who is listed as accepting new patients at Zomak Griffin Road, then call the clinic to ask how to register.',
     locationSlugs: ['griffin-road-medical-clinic'],
-    locationHeading: 'Register through ZOMAK Griffin Road',
+    locationHeading: 'Register through Zomak Griffin Road',
     locationIntroduction:
       'The clinic can confirm whether registration remains available and explain the next step.',
-    primaryAction: { label: 'See accepting physician', href: '#accepting-family-doctors' },
+    primaryAction: { label: 'See doctors accepting patients', href: '#accepting-family-doctors' },
     secondaryAction: { label: 'Call Griffin Road', href: 'tel:4035136040' },
     acceptingDoctorLocations: ['Zomak Griffin Road'],
     details: [
       {
         heading: 'Current accepting physician',
-        body: 'Dr. Abimbola Uwaoluetan (Dr. Bola) is currently listed as accepting new patients and walk-ins at Griffin Road.'
+        body: 'Dr. Abimbola Uwaoluetan is currently listed as accepting new patients and walk-ins at Griffin Road.'
       },
       {
         heading: 'Confirm directly with the clinic',
@@ -313,14 +314,14 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
     ],
     faqs: [
       {
-        question: 'Which ZOMAK family doctor is accepting new patients in Cochrane?',
+        question: 'Which Zomak family doctor is accepting new patients in Cochrane?',
         answer:
-          'Dr. Abimbola Uwaoluetan (Dr. Bola) is currently listed as accepting new patients and walk-ins at ZOMAK Griffin Road.'
+          'Dr. Abimbola Uwaoluetan is currently listed as accepting new patients and walk-ins at Zomak Griffin Road.'
       },
       {
         question: 'How do I confirm registration?',
         answer:
-          'Call ZOMAK Griffin Road at 403-513-6040. The clinic will confirm current registration and appointment availability.'
+          'Call Zomak Griffin Road at 403-513-6040. The clinic will confirm current registration and appointment availability.'
       },
       {
         question: 'Are all Griffin Road physicians accepting new patients?',

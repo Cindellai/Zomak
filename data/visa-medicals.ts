@@ -4,7 +4,6 @@ export type VisaMedicalCountry = {
   tests: string[]
   preparation: string[]
   during: string
-  results: string
 }
 
 export const offsiteTestingNotice =
@@ -15,8 +14,17 @@ export const centreStreetImmigrationPhoneHref = 'tel:5875866999'
 export const centreStreetIrccBookingUrl = 'https://booking.csnmc.ca/'
 export const centreStreetIrccDetailsUrl = 'https://csnmc.ca/panel-physicians/'
 
+export const centreStreetIrccBookingInstructions =
+  'Use the online portal for Canadian IRCC medical exams. Book one appointment per person, including each family member. Call the immigration desk if you need an interpreter or help booking.'
+
+export const centreStreetIrccStatusTiming =
+  'Centre Street recommends checking with the immigration desk seven business days after your exam for a status update. IRCC sets its own application processing times.'
+
+export const centreStreetVisaResultsTiming =
+  'Ask the immigration desk when to expect your results or completed forms. Timing depends on your visa requirements, testing and any follow-up.'
+
 const visaMedicalVisitFlow =
-  `Your ZOMAK appointment covers the clinical examination and document review. ${offsiteTestingNotice}`
+  `Your Zomak appointment covers the clinical examination and document review. ${offsiteTestingNotice}`
 
 export const visaMedicalCountries: VisaMedicalCountry[] = [
   {
@@ -29,8 +37,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring one passport-sized photograph.',
       'Stay hydrated before the appointment.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are available within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Antigua',
@@ -42,8 +49,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring one passport-sized photograph.',
       'Drink enough fluids before blood collection.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Bahrain',
@@ -60,8 +66,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Barbados',
@@ -74,8 +79,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Arrive with a full bladder for the urine test.',
       'Hepatitis A and typhoid vaccines may be recommended for travellers.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Brunei',
@@ -93,8 +97,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring two passport-sized photographs.',
       'Hold urine for up to 4 hours before the urine test if possible.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Cayman Islands',
@@ -106,8 +109,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring one passport-sized photograph.',
       'Take enough fluids before the appointment.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'China',
@@ -122,8 +124,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport or driver’s license.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'United Arab Emirates',
@@ -138,8 +139,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport or driver’s license.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Fiji Islands',
@@ -154,8 +154,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport or driver’s license.',
       'Bring two passport-sized photographs.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Greece',
@@ -171,8 +170,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Indonesia',
@@ -183,8 +181,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Kuwait',
@@ -195,8 +192,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Malaysia',
@@ -211,8 +207,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Oman',
@@ -228,8 +223,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport or driver’s license.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Papua New Guinea',
@@ -237,8 +231,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Work visas for Papua New Guinea may require a medical visa test; vacationers may not require medicals.',
     tests: ['Urine test', 'HIV blood test', 'Chest X-ray'],
     preparation: ['Bring your passport.'],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Philippines',
@@ -257,8 +250,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring one passport-sized photograph.',
       'Stay well hydrated before blood collection.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Qatar',
@@ -269,8 +261,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your passport.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Saudi Arabia',
@@ -286,8 +277,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your original passport or driver’s license.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Seychelles',
@@ -302,8 +292,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your original passport or driver’s license.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'South Africa',
@@ -314,8 +303,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring your original passport or driver’s license.',
       'Bring one passport-sized photograph.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'St. Kitts & Nevis',
@@ -327,8 +315,7 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Bring one passport-sized photograph.',
       'Hepatitis A and typhoid vaccinations may be recommended before travel.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   },
   {
     country: 'Vietnam',
@@ -346,7 +333,6 @@ export const visaMedicalCountries: VisaMedicalCountry[] = [
       'Drink enough fluids for urinalysis.',
       'Fast for at least 6 hours before fasting glucose testing.'
     ],
-    during: visaMedicalVisitFlow,
-    results: 'Most results are ready within 3 days.'
+    during: visaMedicalVisitFlow
   }
 ]

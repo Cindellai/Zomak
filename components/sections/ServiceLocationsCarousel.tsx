@@ -1,9 +1,11 @@
 'use client'
 
 import Link from 'next/link'
+import { getClinicDirectionsHref } from '@/lib/routes'
 import { ArrowLeft, ArrowRight, MapPin, Phone } from 'lucide-react'
 import { useRef } from 'react'
 import type { Location } from '@/data/site'
+import { ClinicCardPhoto } from '@/components/ui/ClinicCardPhoto'
 
 export function ServiceLocationsCarousel({ locations }: { locations: Location[] }) {
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -62,27 +64,21 @@ export function ServiceLocationsCarousel({ locations }: { locations: Location[] 
               className="group flex min-h-[455px] w-[335px] shrink-0 snap-start flex-col rounded-[16px] bg-white p-3 text-ink no-underline shadow-[0_12px_34px_rgba(10,32,38,0.06)] ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(10,32,38,0.1)]"
               key={location.slug}
             >
-              <div className="relative aspect-[1.45/1] overflow-hidden rounded-[12px] bg-cloud">
-                <img
-                  src={location.heroImageUrl}
-                  alt={location.heroImageAlt || location.name}
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                />
-              </div>
+              <ClinicCardPhoto location={location} sizes="311px" className="rounded-[12px]" />
 
               <div className="flex flex-1 flex-col px-2 pb-1 pt-5">
                 <h3 className="text-[24px] font-normal leading-tight text-ink">
-                  {location.name.replace('ZOMAK ', '').replace('Zomak ', '')}
+                  {location.name.replace(/^Zomak\s+/i, '')}
                 </h3>
-                <p className="mt-3 line-clamp-2 text-[14px] leading-5 text-ink/55">
+                <a className="mt-3 line-clamp-2 text-[14px] leading-5 text-ink underline decoration-ink/30 underline-offset-4 hover:text-teal-text" href={getClinicDirectionsHref(location)} target="_blank" rel="noopener noreferrer">
                   {location.address}
                   <br />
                   {[location.city, location.province, location.postalCode]
                     .filter(Boolean)
                     .join(', ')}
-                </p>
+                </a>
 
-                <p className="mt-3 text-xs text-ink/55">Fax {location.fax}</p>
+                <p className="mt-3 text-xs text-ink">Fax {location.fax}</p>
 
                 <div className="mt-auto grid grid-cols-2 gap-2 border-t border-ink/8 pt-4 text-[13px] font-medium">
                   <a className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink px-3 py-2.5 text-white no-underline transition hover:bg-teal" href={`tel:${location.phone.replace(/\D/g, '')}`}>

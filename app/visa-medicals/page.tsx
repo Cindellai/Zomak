@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, ReactNode } from 'react'
+import { ImmigrationCancellationPolicy } from '@/components/sections/ImmigrationCancellationPolicy'
+import { getClinicDirectionsHref } from '@/lib/routes'
 import Link from 'next/link'
 import {
   ArrowUpRight,
@@ -8,7 +10,6 @@ import {
   CircleCheck,
   ClipboardList,
   DollarSign,
-  ExternalLink,
   FileText,
   Phone,
   Search
@@ -18,6 +19,7 @@ import { locations } from '@/data/site'
 import {
   centreStreetImmigrationPhone,
   centreStreetImmigrationPhoneHref,
+  centreStreetVisaResultsTiming,
   offsiteTestingNotice,
   visaMedicalCountries
 } from '@/data/visa-medicals'
@@ -77,6 +79,7 @@ export default function VisaMedicalsPage() {
           </div>
         </div>
       </header>
+      <ImmigrationCancellationPolicy />
 
       {/* Main Container ensuring perfectly aligned horizontal bounds */}
       <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
@@ -99,12 +102,12 @@ export default function VisaMedicalsPage() {
             <p
               className="mx-auto max-w-2xl text-[16px] font-normal leading-8 text-[#333333]/70 sm:text-xl"
             >
-              International visa medicals follow the requirements of the destination country and are separate from Canadian IRCC Immigration Medical Examinations. Both services are available only at ZOMAK Centre Street. {offsiteTestingNotice}
+              Zomak Centre Street offers family practice, Canadian IRCC exams and international visa medicals. For an international visa medical, the documents and tests depend on your destination country and visa category. {offsiteTestingNotice}
             </p>
 
             <div className="flex flex-col justify-center gap-3 sm:flex-row">
-              <a className="inline-flex items-center justify-center gap-2 rounded-full bg-[#333333] px-6 py-3 text-sm text-white no-underline transition hover:bg-[#2AA7A1]" href={centreStreetImmigrationPhoneHref}>
-                <Phone size={15} /> Call Centre Street
+              <a className="inline-flex items-center justify-center gap-2 rounded-full bg-[#333333] px-6 py-3 text-sm text-white no-underline transition hover:bg-teal hover:text-ink-dark" href={centreStreetImmigrationPhoneHref}>
+                <Phone size={15} /> Visa medical booking {centreStreetImmigrationPhone}
               </a>
               <Link className="inline-flex items-center justify-center gap-2 rounded-full border border-[#333333]/20 px-6 py-3 text-sm text-[#333333] no-underline transition hover:border-[#2AA7A1] hover:text-[#247F7A]" href="/immigration-medical-exam-calgary">
                 Canadian IRCC examinations
@@ -172,28 +175,22 @@ export default function VisaMedicalsPage() {
                 International visa medicals at Centre Street
               </h2>
               <p className="mt-6 max-w-[620px] text-[17px] leading-8 text-[#333333]/70">
-                Tell the clinic your destination country and visa category when booking. The team will confirm the required documents, preparation, current fees and appointment availability.
+                Call the immigration desk to book an international visa medical. Tell the team your destination country and visa category so they can confirm the documents, tests and preparation you’ll need. Ask about current fees and when to expect your results or completed forms.
               </p>
 
               <div className="mt-9 border-y border-[#333333]/15">
                 <div className="grid gap-1 border-b border-[#333333]/15 py-5 sm:grid-cols-[130px_1fr] sm:gap-5">
-                  <p className="font-medium">Clinic</p>
-                  <p className="text-[#333333]/68">ZOMAK Centre Street</p>
-                </div>
-                <div className="grid gap-1 border-b border-[#333333]/15 py-5 sm:grid-cols-[130px_1fr] sm:gap-5">
                   <p className="font-medium">Address</p>
-                  <p className="text-[#333333]/68">{formatLocationAddress(centreStreet)}</p>
+                  <a className="text-[#333333]/68 underline decoration-[#333333]/20 underline-offset-4 hover:text-[#247F7A]" href={getClinicDirectionsHref(centreStreet)} target="_blank" rel="noopener noreferrer">{formatLocationAddress(centreStreet)}<ArrowUpRight size={13} className="ml-1 inline-block align-[-0.1em]" aria-hidden="true" /></a>
                 </div>
                 <div className="grid gap-1 py-5 sm:grid-cols-[130px_1fr] sm:gap-5">
-                  <p className="font-medium">Phone</p>
+                  <p className="font-medium">Immigration desk</p>
                   <a className="text-[#333333]/68 underline decoration-[#333333]/20 underline-offset-4 hover:text-[#247F7A]" href={centreStreetImmigrationPhoneHref}>{centreStreetImmigrationPhone}</a>
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#333333] px-6 py-3 text-sm font-medium text-white no-underline transition hover:bg-[#2AA7A1]" href={centreStreetImmigrationPhoneHref}><Phone size={15} />Call Centre Street</a>
-                <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#333333]/20 px-6 py-3 text-sm font-medium text-[#333333] no-underline transition hover:border-[#2AA7A1] hover:text-[#247F7A]" href="https://csnmc.ca/visa-medicals/" rel="noopener noreferrer" target="_blank">Visa-medical information <ExternalLink size={14} /></a>
-                <Link className="inline-flex min-h-12 items-center justify-center gap-2 px-3 py-3 text-sm font-medium text-[#333333] no-underline hover:text-[#247F7A]" href={`/locations/${centreStreet.slug}`}>View clinic <ArrowUpRight size={14} /></Link>
+              <div className="mt-8 flex flex-col sm:flex-row">
+                <a className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#333333] px-6 py-3 text-sm font-medium text-white no-underline transition hover:bg-teal hover:text-ink-dark" href={centreStreetImmigrationPhoneHref}><Phone size={15} aria-hidden="true" />Book Now</a>
               </div>
             </div>
           </div>
@@ -240,7 +237,7 @@ export default function VisaMedicalsPage() {
                     <h2 className="min-w-0 text-xl font-normal text-[#333333] sm:text-2xl">
                       {entry.country}
                     </h2>
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#BFEAE7]/30 text-[#2AA7A1] transition-transform duration-300 group-open:rotate-180 group-hover:bg-[#2AA7A1] group-hover:text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#BFEAE7]/30 text-[#2AA7A1] transition-transform duration-300 group-open:rotate-180 group-hover:bg-teal group-hover:text-ink-dark">
                       <ChevronDown size={18} />
                     </div>
                   </summary>
@@ -302,7 +299,7 @@ export default function VisaMedicalsPage() {
                           Results Timeline
                         </h4>
                         <p className="text-sm text-[#333333]/80 font-light leading-relaxed">
-                          {entry.results}
+                          {centreStreetVisaResultsTiming}
                         </p>
                       </div>
                     </div>

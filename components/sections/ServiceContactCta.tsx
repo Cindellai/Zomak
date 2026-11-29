@@ -16,7 +16,7 @@ export function ServiceContactCta({
   imagePosition
 }: ServiceContactCtaProps) {
   return (
-    <section className="relative left-1/2 right-1/2 -mx-[50vw] flex h-[520px] w-screen items-center justify-center overflow-hidden bg-neutral-100 sm:h-[620px] lg:h-[720px]">
+    <section className="relative left-1/2 right-1/2 -mx-[50vw] flex h-[520px] w-screen items-center justify-center overflow-hidden bg-cloud sm:h-[620px] lg:h-[720px]">
       
       {/* Editorial Background Image */}
       <div className="absolute inset-0 z-0">
@@ -27,7 +27,7 @@ export function ServiceContactCta({
           style={imagePosition ? { objectPosition: imagePosition } : undefined}
         />
         {/* Soft, centered overlay for natural legibility */}
-        <div className="absolute inset-0 bg-black/35" />
+        <div className="absolute inset-0 bg-ink/35" />
       </div>
 
       {/* Perfectly Centered Content Container */}
@@ -49,7 +49,7 @@ export function ServiceContactCta({
           <div className="pt-2">
             <Link 
               href={href} 
-              className="inline-flex items-center justify-center rounded-lg bg-white px-8 py-4 text-xs font-normal text-[#333333] transition-all duration-300 hover:bg-[#2AA7A1] hover:text-white"
+              className="inline-flex items-center justify-center rounded-lg bg-white px-8 py-4 text-xs font-normal text-[#333333] transition-all duration-300 hover:bg-teal hover:text-ink-dark"
             >
               {label} &nbsp;&nbsp;&rarr;
             </Link>
