@@ -1,3 +1,5 @@
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
@@ -37,4 +39,8 @@ const nextConfig = {
   }
 }
 
-export default nextConfig
+export default function config(phase) {
+  return phase === PHASE_DEVELOPMENT_SERVER
+    ? { ...nextConfig, distDir: '.next-dev' }
+    : nextConfig
+}

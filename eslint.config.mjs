@@ -10,6 +10,7 @@ const compat = new FlatCompat({ baseDirectory: currentDirectory })
 const config = [
   globalIgnores([
     '.next/**',
+    '.next-dev/**',
     'node_modules/**',
     'public/**',
     'sanity/**',

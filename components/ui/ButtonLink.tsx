@@ -9,9 +9,9 @@ type ButtonLinkProps = {
 
 export function ButtonLink({ href, children, variant = 'primary' }: ButtonLinkProps) {
   const styles = {
-    primary: 'bg-coral text-white hover:bg-[#2AA7A1]',
-    secondary: 'bg-pine text-white hover:bg-[#333333]',
-    ghost: 'border border-pine/20 bg-white text-pine hover:border-pine/40'
+    primary: 'bg-teal text-white hover:bg-teal hover:text-ink-dark',
+    secondary: 'bg-ink text-white hover:bg-[#333333]',
+    ghost: 'border border-ink/20 bg-white text-ink hover:border-ink/40'
   }
 
   return (
