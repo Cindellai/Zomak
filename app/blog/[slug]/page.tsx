@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: BlogPageProps) {
     return {}
   }
 
-  return pageMetadata({ pathname: `/blog/${article.slug}`, title: `${article.title} | ZOMAK Medical`, description: article.summary, image: article.image })
+  return pageMetadata({ pathname: `/blog/${article.slug}`, title: `${article.title} | Zomak Medical`, description: article.summary, image: article.image })
 }
 
 export default async function BlogPage({ params }: BlogPageProps) {
@@ -46,8 +46,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
         description: article.summary,
         image: article.image,
         datePublished: new Date(article.date).toISOString(),
-        author: { '@type': 'Organization', name: 'ZOMAK Medical', url: absoluteUrl('/') },
-        publisher: { '@type': 'MedicalOrganization', name: 'ZOMAK Medical', url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/images/home-zomak-logo.jpg') } },
+        author: { '@type': 'Organization', name: 'Zomak Medical', url: absoluteUrl('/') },
+        publisher: { '@type': 'MedicalOrganization', name: 'Zomak Medical', url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/images/home-zomak-logo.jpg') } },
         mainEntityOfPage: absoluteUrl(`/blog/${article.slug}`)
       }} />
       {/* 1. Immersive Full-Bleed Top Banner Layer */}
@@ -92,7 +92,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
             </div>
             <div className="text-left">
               <p className="text-[14px] font-normal leading-tight text-[#333333]">
-                ZOMAK Medical
+                Zomak Medical
               </p>
               <p className="mt-1 text-[12px] font-medium leading-tight text-[#333333]/45">
                 {article.date} / {article.readTime}
@@ -120,7 +120,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
           <div className="mt-12 border-t border-[#333333]/20 pt-8">
               <Link
                 href="/contact"
-                className="inline-flex rounded-xl bg-[#333333] px-6 py-3.5 text-[14px] font-normal text-white no-underline transition hover:bg-[#2AA7A1]"
+                className="inline-flex rounded-xl bg-[#333333] px-6 py-3.5 text-[14px] font-normal text-white no-underline transition hover:bg-teal hover:text-ink-dark"
               >
                 Contact
               </Link>

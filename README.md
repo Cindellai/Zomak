@@ -18,6 +18,8 @@ Unified multi-location medical website for ZOMAK Medical.
 4. Run `npm run dev`.
 5. Visit `http://localhost:3000` for the site and `http://localhost:3000/studio` for Sanity Studio.
 
+Development writes to `.next-dev`. Production builds and previews use `.next`.
+
 ## Project Shape
 
 - `app/` contains public routes, Sanity Studio, and API routes.
@@ -30,8 +32,8 @@ Unified multi-location medical website for ZOMAK Medical.
 
 Open `/studio` and sign in with an invited Sanity account.
 
-- **Homepage & Site Settings** controls the homepage hero, walk-in section, About section, global contact details, and default metadata.
-- **Clinic Locations** controls each clinic’s name, summary, address, contact details, hero image, clinic statement, services, walk-in status, and estimated wait.
+- **Homepage & Site Settings** controls editable section copy, global contact details, and default metadata. The homepage hero, walk-in photo and walk-in link are set in the website code.
+- **Clinic Locations** controls each clinic’s name, summary, address, contact details, hero image, clinic statement, services, walk-in status, and estimated wait. The Centre Street, Griffin Road and Northmount pages use the tour photos in `data/site.ts`.
 - **Services**, **Providers**, **Testimonials**, and **Articles** contain their corresponding reusable website content.
 
 Publish a document after editing. CMS-connected pages refresh published content within approximately 60 seconds. Empty CMS fields safely fall back to the website’s existing content while the initial migration is completed.

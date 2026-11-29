@@ -25,7 +25,7 @@ export const articles = [
     image:
       'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=85',
     summary:
-      'A simple guide to comparing ZOMAK locations for family care, testing, and medical services.',
+      'A simple guide to comparing Zomak locations for family care, testing, and medical services.',
     body: [
       'The right clinic location often depends on the type of care you need, how soon you need it, and which services are available closest to you. A location that is convenient for a quick form may not be the best choice for ongoing family care, and a service that is available at one clinic may require a different schedule at another.',
       'Start with the reason for the visit. Medical exams, pediatric care, testing, women’s health visits, and routine follow-up care can all have different preparation needs. If your visit is time-sensitive, confirm availability before making travel plans.',

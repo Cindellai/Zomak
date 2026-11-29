@@ -37,7 +37,7 @@ export function pageMetadata({
     ...canonicalMetadata(pathname),
     openGraph: {
       type: 'website' as const,
-      siteName: 'ZOMAK Medical',
+      siteName: 'Zomak Medical',
       title,
       description,
       url: pathname,
