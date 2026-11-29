@@ -1,11 +1,8 @@
 import Link from 'next/link'
 
-import { getBusyness } from '@/lib/walkInStatus'
-
 type WalkInStatusBannerProps = {
   status: string
   waitTime?: string
-  busyness?: string
   updatedLabel?: string
   href: string
   actionLabel: string
@@ -17,7 +14,6 @@ type WalkInStatusBannerProps = {
 export function WalkInStatusBanner({
   status,
   waitTime,
-  busyness,
   updatedLabel,
   href,
   actionLabel,
@@ -25,51 +21,24 @@ export function WalkInStatusBanner({
   positionClassName = 'sticky top-16 z-40',
   colorClassName = 'bg-teal text-ink-dark'
 }: WalkInStatusBannerProps) {
-  const level = getBusyness(busyness)
-  const dot = level && (
-    <span className="relative flex size-2.5 shrink-0" aria-hidden="true">
-      <span className={`absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:animate-none ${level.dotClassName}`} />
-      <span className={`relative inline-flex size-2.5 rounded-full ring-1 ring-white/70 ${level.dotClassName}`} />
-    </span>
-  )
-
   return (
     <aside className={`${positionClassName} ${colorClassName} px-3 py-1 text-[12.5px] font-medium shadow-sm sm:px-5 sm:py-1.5 sm:text-center sm:text-[13px]`} aria-label="Walk-in availability">
-      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 sm:hidden" aria-live="polite">
-        {dot}
-        {level && <span className="sr-only">{level.title}.</span>}
-        <span>{status}</span>
-        {waitTime && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>Wait: {waitTime}</span>
-          </>
-        )}
-        <Link href={href} className="inline-flex min-h-6 items-center text-inherit underline underline-offset-2">{actionLabel}</Link>
-      </div>
-      <div className="mx-auto hidden max-w-[1400px] flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:flex">
-        {level && (
-          <>
-            <span className="inline-flex items-center gap-2">{dot}{level.title}</span>
-            <span aria-hidden="true">·</span>
-          </>
-        )}
-        <span>{status}</span>
-        {waitTime && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>Estimated wait: {waitTime}</span>
-          </>
-        )}
-        {updatedLabel && <span className="opacity-75">({updatedLabel})</span>}
-        {phone && (
-          <>
-            <span aria-hidden="true">·</span>
-            <a href={`tel:${phone.replaceAll(' ', '')}`} className="text-inherit underline underline-offset-2">Call {phone}</a>
-          </>
-        )}
-        <span aria-hidden="true">·</span>
-        <Link href={href} className="text-inherit underline underline-offset-2">{actionLabel}</Link>
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-center gap-x-4 gap-y-0.5 text-center sm:gap-x-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-2" aria-live="polite">
+          <span className="font-semibold">{status}</span>
+          {waitTime && (
+            <span className="whitespace-nowrap">
+              <span className="mr-2" aria-hidden="true">·</span>Est. wait: {waitTime}
+            </span>
+          )}
+        </div>
+        {updatedLabel && <span className="hidden text-xs md:inline">{updatedLabel}</span>}
+        <div className="flex items-center gap-3">
+          {phone && (
+            <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} aria-label={`Call the clinic at ${phone}`} className="inline-flex min-h-6 items-center whitespace-nowrap underline underline-offset-2">Call clinic</a>
+          )}
+          <Link href={href} className="inline-flex min-h-6 items-center whitespace-nowrap underline underline-offset-2">{actionLabel}</Link>
+        </div>
       </div>
     </aside>
   )

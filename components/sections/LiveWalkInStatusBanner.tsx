@@ -62,7 +62,6 @@ export function LiveWalkInStatusBanner({ slug, initial, ...bannerProps }: LiveWa
       {...bannerProps}
       status={status.status}
       waitTime={status.waitTime}
-      busyness={status.live ? status.busyness : undefined}
       updatedLabel={status.live && now ? formatUpdatedAgo(status.updatedAt, now) : ''}
     />
   )
