@@ -38,6 +38,8 @@ Open `/studio` and sign in with an invited Sanity account.
 
 Publish a document after editing. CMS-connected pages refresh published content within approximately 60 seconds. Empty CMS fields safely fall back to the website’s existing content while the initial migration is completed.
 
+To enable live wait times, set `NEXT_PUBLIC_LIVE_WAIT_TIMES_ENABLED=true` and add a read-only Sanity token as `SANITY_API_READ_TOKEN` in the website's server environment, then redeploy. The token is required for Studio’s dotted walk-in status document IDs. In **Walk-in Status Updates**, link the status to a published clinic with the same slug as its website page, then publish the status. The clinic page polls about every 30 seconds.
+
 ## Production search setup
 
 Preview and staging deployments are intentionally excluded from search engines. For the final production deployment only:

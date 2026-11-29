@@ -1,3 +1,5 @@
+import 'server-only'
+
 import { groq } from 'next-sanity'
 
 import { client } from './client'
@@ -58,7 +60,9 @@ export async function getEditableWalkInStatus(slug: string): Promise<EditableWal
   }
 }
 
-const liveClient = client.withConfig({ useCdn: false })
+const readToken = process.env.SANITY_API_READ_TOKEN
+// The Studio's dotted status document IDs require an authenticated query.
+const liveClient = client.withConfig({ useCdn: false, token: readToken })
 
 type LiveWalkInStatusRow = {
   status?: string
