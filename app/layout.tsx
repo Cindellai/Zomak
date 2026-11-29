@@ -4,25 +4,28 @@ import type { ReactNode } from 'react'
 import { Footer } from '@/components/layout/Footer'
 import Navbar from '@/components/layout/Navbar'
 import { SiteChrome } from '@/components/layout/SiteChrome'
+import { WalkInStatusBanner } from '@/components/sections/WalkInStatusBanner'
 import { InteractionAnalytics } from '@/components/analytics/InteractionAnalytics'
+import { clinicOptions } from '@/lib/clinicNavigation'
 import { getSiteUrl, isProductionIndexingEnabled } from '@/lib/seo'
 import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: 'ZOMAK Medical | Multi-Location Clinics in Alberta',
+  title: 'Zomak Medical | Multi-Location Clinics in Alberta',
+  icons: { icon: '/images/zomak-logo-transparent.png' },
   description:
-    'A unified ZOMAK Medical platform for clinic locations, booking, directions, and priority healthcare services.',
+    'A unified Zomak Medical platform for clinic locations, booking, directions, and priority healthcare services.',
   openGraph: {
-    type: 'website', siteName: 'ZOMAK Medical',
-    title: 'ZOMAK Medical | Multi-Location Clinics in Alberta',
-    description: 'Find ZOMAK clinics, physicians, walk-in care and selected specialist services across Calgary and Cochrane.',
+    type: 'website', siteName: 'Zomak Medical',
+    title: 'Zomak Medical | Multi-Location Clinics in Alberta',
+    description: 'Find Zomak clinics, physicians, walk-in care and selected specialist services across Calgary and Cochrane.',
     url: '/'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ZOMAK Medical | Multi-Location Clinics in Alberta',
-    description: 'Find ZOMAK clinics, physicians, walk-in care and selected specialist services across Calgary and Cochrane.'
+    title: 'Zomak Medical | Multi-Location Clinics in Alberta',
+    description: 'Find Zomak clinics, physicians, walk-in care and selected specialist services across Calgary and Cochrane.'
   },
   robots: isProductionIndexingEnabled()
     ? { index: true, follow: true }
@@ -35,11 +38,25 @@ export default async function RootLayout({
   children: ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-CA">
       <body>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:text-ink">Skip to main content</a>
         <InteractionAnalytics />
-        <SiteChrome><Navbar /></SiteChrome>
-        <main>{children}</main>
+        <SiteChrome>
+          <Navbar
+            clinics={clinicOptions}
+            homeBanner={
+              <WalkInStatusBanner
+                status="Walk-ins subject to daily capacity"
+                href="/locations#walk-in-information"
+                actionLabel="Walk-in clinics"
+                colorClassName="bg-teal text-ink-dark"
+                positionClassName="relative lg:leading-5"
+              />
+            }
+          />
+        </SiteChrome>
+        <main id="main-content" tabIndex={-1} className="scroll-mt-24">{children}</main>
         <SiteChrome><Footer /></SiteChrome>
       </body>
     </html>

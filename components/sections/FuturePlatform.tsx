@@ -33,7 +33,7 @@ export function FuturePlatform() {
 
               return (
                 <div className="rounded-md bg-white p-5" key={item.title}>
-                  <Icon className="text-coral" size={24} />
+                  <Icon className="text-teal-text" size={24} />
                   <h3 className="mt-4 font-normal text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-ink/65">{item.body}</p>
                 </div>

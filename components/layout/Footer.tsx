@@ -17,19 +17,19 @@ const resourceLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-black text-white">
+    <footer className="bg-ink-dark text-white">
       <div className="mx-auto max-w-[1400px] overflow-hidden px-5 py-10 sm:px-10 lg:px-16 lg:py-14">
         <div className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
           <p
             className="max-w-[620px] text-[22px] font-normal leading-tight text-white sm:text-[30px] md:text-[22px]"
             style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
           >
-            Coordinated healthcare across ZOMAK Medical clinics.
+            Coordinated healthcare across Zomak Medical clinics.
           </p>
 
           <Link
             href="/locations#choose-clinic"
-            className="inline-flex h-11 w-full items-center justify-center rounded-md bg-white px-6 text-[13px] font-normal text-[#333333] no-underline transition hover:bg-[#BFEAE7] sm:w-fit"
+            className="inline-flex h-11 w-full items-center justify-center rounded-md bg-white px-6 text-[13px] font-normal text-ink no-underline transition hover:bg-mint sm:w-fit"
           >
             Choose a Clinic
           </Link>
@@ -47,7 +47,7 @@ export function Footer() {
             </Link>
 
             <p className="max-w-[260px] text-[12px] leading-[1.55] text-white/80">
-              Copyright © 2026 ZOMAK Medical.
+              Copyright © 2026 Zomak Medical.
               <br />
               All rights reserved.
             </p>
@@ -92,7 +92,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-10 border-t border-white/20 pt-7 text-[12px] leading-6 text-white/70">
-          <p>ZOMAK does not provide emergency care through this website. If you have a medical emergency, call 911 or go to the nearest emergency department.</p>
+          <p>Zomak does not provide emergency care through this website. If you have a medical emergency, call 911 or go to the nearest emergency department.</p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
             <FooterLink href="/privacy">Privacy</FooterLink>
             <FooterLink href="/accessibility">Accessibility</FooterLink>
@@ -113,7 +113,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <p className="text-xs font-normal text-[#BFEAE7]">
+      <p className="text-xs font-normal text-mint">
         {title}
       </p>
       <div className="mt-4 grid gap-3 text-[14px] leading-snug text-white sm:text-[13px]">
@@ -133,7 +133,7 @@ function FooterLink({
   return (
     <Link
       href={href}
-      className="w-fit max-w-full break-words text-white/82 no-underline transition hover:text-white"
+      className="w-fit max-w-full break-words text-white/80 no-underline transition hover:text-white"
     >
       {children}
     </Link>

@@ -1,41 +1,17 @@
 import { groq } from 'next-sanity'
 
 import { client } from './client'
+import { normaliseDisplayCopy } from './displayCopy'
 import { projectId } from './env'
 
 export type HomepageContent = {
   serviceCards?: Array<{ title?: string; slug?: string; category?: string; summary?: string; imageUrl?: string; imageAlt?: string }>
   testimonials?: Array<{ category?: string; headline?: string; quote?: string; source?: string; rating?: number; googleProfileUrl?: string; locationName?: string }>
-  hero?: {
-    title?: string
-    accentTitle?: string
-    description?: string
-    imageUrl?: string
-    imageAlt?: string
-    primaryLabel?: string
-    primaryHref?: string
-    secondaryLabel?: string
-    secondaryHref?: string
-  }
-  walkIns?: {
-    title?: string
-    firstParagraph?: string
-    secondParagraph?: string
-    imageUrl?: string
-    imageAlt?: string
-    buttonLabel?: string
-    buttonHref?: string
-  }
   about?: {
     eyebrow?: string
     statement?: string
-    leftImageUrl?: string
-    leftImageAlt?: string
-    rightImageUrl?: string
-    rightImageAlt?: string
     buttonLabel?: string
     buttonHref?: string
-    stats?: Array<{ value?: string; label?: string }>
   }
   services?: {
     heading?: string
@@ -59,7 +35,7 @@ export type HomepageContent = {
   }
   aesthetics?: { eyebrow?: string; heading?: string; description?: string; imageUrl?: string; imageAlt?: string; buttonLabel?: string; buttonHref?: string }
   locations?: { heading?: string; description?: string; imageUrl?: string; imageAlt?: string }
-  reviews?: { headingNumber?: string; headingAccent?: string; description?: string }
+  reviews?: { headingAccent?: string; description?: string }
   faq?: { heading?: string; items?: Array<{ question?: string; answer?: string }> }
   finalCta?: { heading?: string; imageUrl?: string; imageAlt?: string; buttonLabel?: string; buttonHref?: string }
 }
@@ -68,7 +44,7 @@ export async function getHomepageContent(): Promise<HomepageContent | null> {
   if (projectId === 'replace-me') return null
 
   try {
-    return await client.fetch(
+    const content = await client.fetch<HomepageContent | null>(
       groq`*[_type == "siteSettings"][0]{
         "serviceCards": *[_type == "service" && featuredOnHomepage == true] | order(title asc){
           title, "slug": slug.current, category, summary, "imageUrl": image.asset->url, imageAlt
@@ -76,36 +52,11 @@ export async function getHomepageContent(): Promise<HomepageContent | null> {
         "testimonials": *[_type == "testimonial" && featuredOnHomepage != false && verifiedForPublication == true && defined(googleProfileUrl)] | order(_createdAt asc)[0...8]{
           category, headline, quote, source, rating, googleProfileUrl, "locationName": location->name
         },
-        "hero": homeHero{
-          title,
-          accentTitle,
-          description,
-          "imageUrl": image.asset->url,
-          imageAlt,
-          primaryLabel,
-          primaryHref,
-          secondaryLabel,
-          secondaryHref
-        },
-        "walkIns": homeWalkIns{
-          title,
-          firstParagraph,
-          secondParagraph,
-          "imageUrl": image.asset->url,
-          imageAlt,
-          buttonLabel,
-          buttonHref
-        },
         "about": homeAbout{
           eyebrow,
           statement,
-          "leftImageUrl": leftImage.asset->url,
-          leftImageAlt,
-          "rightImageUrl": rightImage.asset->url,
-          rightImageAlt,
           buttonLabel,
-          buttonHref,
-          stats[]{value, label}
+          buttonHref
         },
         "services": homeServices{
           heading,
@@ -130,7 +81,7 @@ export async function getHomepageContent(): Promise<HomepageContent | null> {
           eyebrow, heading, description, "imageUrl": image.asset->url, imageAlt, buttonLabel, buttonHref
         },
         "locations": homeLocations{heading, description, "imageUrl": image.asset->url, imageAlt},
-        "reviews": homeReviews{headingNumber, headingAccent, description},
+        "reviews": homeReviews{headingAccent, description},
         "faq": homeFaq{heading, items[]{question, answer}},
         "finalCta": homeFinalCta{
           heading, "imageUrl": image.asset->url, imageAlt, buttonLabel, buttonHref
@@ -139,6 +90,7 @@ export async function getHomepageContent(): Promise<HomepageContent | null> {
       {},
       { next: { revalidate: 60 } }
     )
+    return normaliseDisplayCopy(content)
   } catch {
     return null
   }

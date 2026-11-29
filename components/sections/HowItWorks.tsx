@@ -66,10 +66,10 @@ export function HowItWorks({ content }: { content?: HomepageContent['howItWorks'
         
         {/* Sleek Minimal Header */}
         <div className="mx-auto max-w-[760px] text-center mb-16">
-          <h2 className="text-[38px] font-normal leading-[1.2] tracking-tight text-neutral-900 sm:text-[50px] lg:text-[58px] font-serif">
-            {content?.heading || 'How it'} <span className="text-[#2AA7A1] italic font-serif font-light">{content?.accent || 'Works'}</span>
+          <h2 className="text-[38px] font-normal leading-[1.2] tracking-tight text-ink sm:text-[50px] lg:text-[58px] font-serif">
+            {content?.heading || 'How it'} <span className="text-teal-text italic font-serif font-light">{content?.accent || 'Works'}</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-[480px] text-[18px] font-normal leading-relaxed text-neutral-400">
+          <p className="mx-auto mt-4 max-w-[480px] text-[18px] font-normal leading-relaxed text-ink/75">
             {content?.description || 'Getting the right care is easier than ever. Just follow these simple steps.'}
           </p>
         </div>
@@ -80,7 +80,7 @@ export function HowItWorks({ content }: { content?: HomepageContent['howItWorks'
             <Link
               key={step.title}
               href={step.href}
-              className="group flex flex-col no-underline text-neutral-900"
+              className="group flex flex-col no-underline text-ink"
             >
               
               {/* Image Frame with Liquid Chrome Badge */}
@@ -94,25 +94,25 @@ export function HowItWorks({ content }: { content?: HomepageContent['howItWorks'
 
                 {/* Liquid Metal Refractive Badge */}
                 <div className="absolute left-5 top-5 z-20 flex size-10 items-center justify-center rounded-full bg-white/80 backdrop-blur-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-white/40">
-                  <span className="bg-gradient-to-br from-neutral-900 via-neutral-400 to-neutral-700 bg-clip-text text-xs font-normal text-transparent group-hover:from-neutral-700 group-hover:via-neutral-300 group-hover:to-neutral-900">
+                  <span className="bg-gradient-to-br from-ink-dark via-teal-text to-ink bg-clip-text text-xs font-normal text-transparent group-hover:from-ink group-hover:via-teal-text group-hover:to-ink-dark">
                     {step.number}
                   </span>
                 </div>
               </div>
 
               {/* Connected Text Panel block with your layout style */}
-              <div className="relative -mt-8 flex flex-col flex-1 rounded-b-[24px] bg-[#BFEAE7]/35 border border-[#BFEAE7]/50 p-6 pt-12 transition-all duration-300 group-hover:bg-[#BFEAE7]/50">
+              <div className="relative -mt-8 flex flex-col flex-1 rounded-b-[24px] bg-mint/35 border border-mint/50 p-6 pt-12 transition-all duration-300 group-hover:bg-mint/50">
                 
-                <h3 className="text-[22px] font-medium leading-snug tracking-tight text-neutral-800">
+                <h3 className="text-[22px] font-medium leading-snug tracking-tight text-ink">
                   {step.title}
                 </h3>
 
-                <p className="mt-3 text-[14px] font-light leading-relaxed text-neutral-600 flex-1">
+                <p className="mt-3 text-[14px] font-light leading-relaxed text-ink/80 flex-1">
                   {step.description}
                 </p>
 
                 {/* Sleek CTA Border Trigger */}
-                <div className="mt-6 pt-4 border-t border-neutral-900/5 inline-flex w-fit items-center gap-1.5 text-[13px] font-normal text-neutral-800">
+                <div className="mt-6 pt-4 border-t border-ink/5 inline-flex w-fit items-center gap-1.5 text-[13px] font-normal text-ink">
                   <span>{step.cta}</span>
                   <ArrowUpRight
                     size={14}

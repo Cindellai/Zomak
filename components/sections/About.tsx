@@ -5,33 +5,31 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { homeActionPrimary } from '@/components/ui/homeActionStyles'
 import type { HomepageContent } from '@/lib/sanity/homepage'
-import { locations } from '@/data/site'
-
-const STATS = [
-  { value: '5K+', label: 'Patients Served' },
-  { value: String(locations.length), label: 'Clinic Locations' },
-  { value: '10+', label: 'Healthcare Providers' },
-  { value: '98%', label: 'Patient Satisfaction' },
-]
 
 const fallbackStatement = 'One trusted network of medical clinics across Calgary and Cochrane, offering family medicine, walk-in access and selected specialist services through coordinated, patient-centred care.'
 
 export function About({ content }: { content?: HomepageContent['about'] }) {
-  const containerRef = useRef<HTMLDivElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
   const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
     let frame = 0
 
     const updateProgress = () => {
-      const container = containerRef.current
-      if (!container) return
+      const section = sectionRef.current
+      if (!section) return
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setScrollProgress(1)
+        return
+      }
 
-      const rect = container.getBoundingClientRect()
+      // The section is taller than the screen and its content stays pinned, so the reveal plays out
+      // across that whole scroll: it starts as the section enters and finishes just before it un-pins.
+      const rect = section.getBoundingClientRect()
       const viewportHeight = window.innerHeight || 1
-      const revealStart = viewportHeight * 0.82
-      const revealEnd = viewportHeight * 0.22
-      const progress = (revealStart - rect.top) / (revealStart - revealEnd)
+      const start = viewportHeight * 0.45
+      const distance = rect.height - viewportHeight * 0.75
+      const progress = (start - rect.top) / Math.max(1, distance)
 
       setScrollProgress(Math.max(0, Math.min(1, progress)))
     }
@@ -52,78 +50,46 @@ export function About({ content }: { content?: HomepageContent['about'] }) {
     }
   }, [])
 
-  const statement = fallbackStatement
+  const statement = content?.statement || fallbackStatement
   const words = statement.split(/\s+/)
-  const suppliedStats = content?.stats?.filter((item) => item.value && item.label) || STATS
-  const stats = suppliedStats.map((item) =>
-    item.label?.toLowerCase().includes('clinic location')
-      ? { ...item, value: String(locations.length) }
-      : item
-  )
+  const totalLetters = words.reduce((count, word) => count + word.length, 0)
+  const FADE_SPAN = 18
+  const revealedLetters = scrollProgress * (totalLetters + FADE_SPAN)
+  let letterIndex = 0
 
   return (
-    <section 
-      ref={containerRef}
-      className="relative overflow-hidden bg-white px-5 pb-20 pt-24 sm:px-10 sm:pb-24 sm:pt-32 lg:px-16 lg:pb-32 lg:pt-40 antialiased"
+    <section
+      ref={sectionRef}
+      aria-labelledby="home-about-heading"
+      className="relative h-[170svh] bg-white antialiased motion-reduce:h-auto lg:h-[200svh]"
     >
-      <div className="mx-auto max-w-[1400px]">
-        
-        <div className="relative text-center">
-          <span className="relative z-20 mb-5 block text-[18px] font-normal text-[#2AA7A1] sm:mb-6 sm:text-[20px]">
-            {content?.eyebrow || 'About Us'}
-          </span>
-
-          {/* ================= SCROLL TEXT REVEAL ================= */}
-          <div className="relative z-20 mx-auto max-w-[1040px] select-none">
-            <h2
-              className="text-[30px] font-normal leading-snug tracking-tight text-black sm:text-[40px] lg:text-[48px]"
-              aria-label={statement}
-            >
-              {words.map((word, index) => {
-                const threshold = index / words.length
-                const isRevealed = scrollProgress >= threshold
+      <div className="sticky top-0 flex min-h-svh items-center py-20 motion-reduce:static motion-reduce:min-h-0 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[52rem] px-5 text-center sm:px-6 lg:max-w-[70rem]">
+        <h2 id="home-about-heading" className="text-base font-medium text-teal-text sm:text-lg">
+          {content?.eyebrow || 'About Us'}
+        </h2>
+        <p className="mt-5 font-serif text-[30px] font-normal leading-[1.28] tracking-tight text-ink sm:text-[40px] lg:text-[52px]">
+          <span className="sr-only">{statement}</span>
+          {words.map((word, wordIndex) => (
+            <span key={`${word}-${wordIndex}`} className="inline-block whitespace-nowrap" aria-hidden="true">
+              {word.split('').map((letter, index) => {
+                const amount = Math.max(0, Math.min(1, (revealedLetters - letterIndex++) / FADE_SPAN))
 
                 return (
-                  <span
-                    key={`${word}-${index}`}
-                    className={`mr-[0.24em] inline-block transition-colors duration-300 ${
-                      isRevealed ? 'text-black' : 'text-neutral-300'
-                    }`}
-                    aria-hidden="true"
-                  >
-                    {word}
+                  <span key={index} style={{ opacity: 0.16 + amount * 0.84 }}>
+                    {letter}
                   </span>
                 )
               })}
-            </h2>
-          </div>
-
-          {/* Action Link Button */}
-          <div className="relative z-20 mt-12">
-            <Link
-              href={content?.buttonHref || '/about'}
-              className={homeActionPrimary}
-            >
-              {content?.buttonLabel || 'More About Us'}
-              <ArrowRight className="transition-transform group-hover:translate-x-1" size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Stats Grid Container */}
-        <div className="mx-auto mt-20 grid max-w-[1200px] grid-cols-2 gap-x-5 gap-y-10 border-t border-neutral-100 pt-10 sm:mt-28 sm:gap-x-8 sm:gap-y-16 sm:pt-16 lg:grid-cols-4">
-          {stats.map(({ value, label }) => (
-            <div key={label} className="text-center">
-              <p className="text-[38px] font-normal leading-none tracking-tight text-black sm:text-[58px] lg:text-[68px]">
-                {value}
-              </p>
-              <p className="mt-3 text-[16px] font-normal text-black sm:mt-4 sm:text-[18px]">
-                {label}
-              </p>
-            </div>
+              {wordIndex < words.length - 1 ? '\u00a0' : null}
+            </span>
           ))}
-        </div>
-
+        </p>
+        <Link href={content?.buttonHref || '/about'} className={`${homeActionPrimary} mt-9 sm:mt-10`}>
+          {content?.buttonLabel || 'More About Us'}
+          <ArrowRight className="transition-transform group-hover:translate-x-1" size={16} aria-hidden="true" />
+        </Link>
+      </div>
       </div>
     </section>
   )

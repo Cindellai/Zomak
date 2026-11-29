@@ -15,11 +15,11 @@ export function PatientReviews({
   const reviewData = cmsReviews?.length
     ? cmsReviews.map((review, index) => ({
         category: review.category || 'Patient Care',
-        badgeColor: index === 0 ? 'bg-[#F4F6F7] text-[#333333]' : 'bg-[#BFEAE7] text-[#333333]',
+        badgeColor: index === 0 ? 'bg-cloud text-ink' : 'bg-mint text-ink',
         headline: review.headline || review.quote!,
         body: review.quote!,
         name: review.source!,
-        stars: review.rating || 5,
+        stars: review.rating,
         googleProfileUrl: review.googleProfileUrl!,
         locationName: review.locationName
       }))
@@ -27,17 +27,16 @@ export function PatientReviews({
   if (!reviewData.length) return null
 
   return (
-    <section className="bg-[#F4F6F7] px-5 py-16 sm:px-10 sm:py-24 lg:px-16 lg:py-32 border-t border-[#333333]/12">
+    <section className="bg-cloud px-5 py-16 sm:px-10 sm:py-24 lg:px-16 lg:py-32 border-t border-ink/10">
       <div className="mx-auto max-w-[1400px]">
 
         {/* 1. Asymmetric Editorial Header Block (Elevating image_ac950a.jpg structure) */}
-        <div className="mb-16 grid gap-8 lg:grid-cols-12 lg:items-end border-b border-[#333333]/16 pb-10">
+        <div className="mb-16 grid gap-8 lg:grid-cols-12 lg:items-end border-b border-ink/15 pb-10">
           <div className="lg:col-span-7">
           
-            <h2 className="text-[38px] font-normal leading-tight text-[#333333] sm:text-[64px] lg:text-[76px]">
-              {content?.headingNumber || '1800+'}{' '}
+            <h2 className="text-[38px] font-normal leading-tight text-ink sm:text-[64px] lg:text-[76px]">
               <em
-                className="font-normal italic text-[#2AA7A1] inline-block ml-1"
+                className="font-normal italic text-teal-text inline-block ml-1"
               >
                 {content?.headingAccent || 'Reviews'}
               </em>
@@ -45,8 +44,8 @@ export function PatientReviews({
           </div>
 
           <div className="lg:col-span-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 lg:pl-6">
-            <p className="text-[14px] leading-relaxed text-[#333333]/60 max-w-[340px]">
-              {content?.description || 'Real patient clinical feedback collected directly from our active care centers in Alberta.'}
+            <p className="text-[14px] leading-relaxed text-ink/60 max-w-[340px]">
+                {content?.description || 'Read reviews from patients at Zomak clinics.'}
             </p>
             
             {/* Custom Styled Navigation Buttons */}
@@ -58,8 +57,8 @@ export function PatientReviews({
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {reviewData.slice(0, visible).map((review) => (
             <article
-              key={review.category}
-              className="flex min-h-[360px] flex-col justify-between rounded-2xl bg-white p-7 border border-[#333333]/12 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#333333]/20"
+              key={`${review.googleProfileUrl}-${review.name}-${review.body}`}
+              className="flex min-h-[360px] flex-col justify-between rounded-2xl bg-white p-7 border border-ink/10 shadow-sm transition-all duration-300 hover:shadow-md hover:border-ink/20"
             >
               <div>
                 {/* Clean, perfectly proportioned pill label */}
@@ -67,34 +66,37 @@ export function PatientReviews({
                   {review.category}
                 </span>
 
-                <h3 className="mt-6 text-[18px] font-normal leading-snug text-[#333333]">
+                <h3 className="mt-6 text-[18px] font-normal leading-snug text-ink">
                   “{review.headline}”
                 </h3>
 
-                <p className="mt-3 text-[14px] leading-[1.65] text-[#333333]/60">
+                <p className="mt-3 text-[14px] leading-[1.65] text-ink/60">
                   {review.body}
                 </p>
               </div>
 
               {/* Card Footer with explicit line break divider */}
-              <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#333333]/8 pt-5">
+              <div className="mt-8 flex items-center justify-between gap-4 border-t border-ink/10 pt-5">
                 <div>
-                  <p className="text-[13px] font-bold text-[#333333]">{review.name}</p>
-                  {review.locationName && <p className="mt-1 text-[11px] text-[#333333]/50">{review.locationName}</p>}
+                  <p className="text-[13px] font-bold text-ink">{review.name}</p>
+                  {review.locationName && <p className="mt-1 text-[11px] text-ink/70">{review.locationName}</p>}
                 </div>
 
                 {/* Elegant Minimal Star Grid */}
-                <div className="flex items-center gap-0.5 text-[#2AA7A1]">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      size={14}
-                      className={i < review.stars ? 'fill-current' : 'text-[#333333]/20'}
-                    />
-                  ))}
-                </div>
+                {review.stars && (
+                  <div className="flex items-center gap-0.5 text-teal-text" role="img" aria-label={`${review.stars} out of 5 stars`}>
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        size={14}
+                        aria-hidden="true"
+                        className={i < (review.stars ?? 0) ? 'fill-current' : 'text-ink/30'}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
-              <a href={review.googleProfileUrl} target="_blank" rel="noopener noreferrer" className="mt-4 text-xs font-medium text-[#178C87] no-underline hover:underline">View on Google</a>
+              <a href={review.googleProfileUrl} target="_blank" rel="noopener noreferrer" className="mt-4 text-xs font-medium text-teal-text no-underline hover:underline">View on Google</a>
             </article>
           ))}
         </div>
