@@ -20,7 +20,7 @@ export const walkInStatus = defineType({
       name: 'status',
       title: 'Walk-in Availability',
       type: 'string',
-      initialValue: 'Walk-ins now',
+      initialValue: 'Call for walk-in availability',
       options: {
         list: ['Walk-ins now', 'Call for walk-in availability', 'At capacity', 'No walk-ins available', 'Closed'],
         layout: 'radio'
@@ -31,7 +31,6 @@ export const walkInStatus = defineType({
       name: 'busyness',
       title: 'How busy is the clinic right now?',
       type: 'string',
-      initialValue: 'quiet',
       options: {
         list: busynessLevels.map(({ value, title }) => ({ value, title })),
         layout: 'radio'
@@ -41,7 +40,7 @@ export const walkInStatus = defineType({
       name: 'waitTime',
       title: 'Estimated Wait',
       type: 'string',
-      initialValue: 'Short wait',
+      initialValue: 'Call for current wait',
       options: {
         list: ['No wait', 'Short wait', '15–30 minutes', '30–60 minutes', 'Long wait', 'More than 60 minutes', 'Call for current wait', 'Not accepting walk-ins'],
         layout: 'radio'

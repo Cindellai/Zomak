@@ -11,7 +11,7 @@ const walkInClinics = [
 
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title('ZOMAK Website Content')
+    .title('Zomak Website Content')
     .items([
       S.listItem()
         .title('Homepage & Site Settings')

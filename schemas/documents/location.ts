@@ -21,7 +21,7 @@ export const location = defineType({
       type: 'string',
       hidden: true,
       description: 'Update this throughout the day. It appears in the sticky banner on this clinic page.',
-      initialValue: 'Walk-ins now',
+      initialValue: 'Call for walk-in availability',
       options: {
         list: ['Walk-ins now', 'Call for walk-in availability', 'At capacity', 'Closed'],
         layout: 'radio'
@@ -33,7 +33,7 @@ export const location = defineType({
       type: 'string',
       hidden: true,
       description: 'The current estimated wait shown beside the live status. Publish the clinic document after updating.',
-      initialValue: 'Short wait',
+      initialValue: 'Call for current wait',
       options: {
         list: ['No wait', 'Short wait', '15–30 minutes', '30–60 minutes', 'More than 60 minutes', 'Call for current wait']
       }

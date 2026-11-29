@@ -5,7 +5,7 @@ export const siteSettings = defineType({
   title: 'Site Settings',
   type: 'document',
   fields: [
-    defineField({ name: 'title', title: 'Site Title', type: 'string', initialValue: 'ZOMAK Medical' }),
+    defineField({ name: 'title', title: 'Site Title', type: 'string', initialValue: 'Zomak Medical' }),
     defineField({ name: 'primaryPhone', title: 'Primary Phone', type: 'string' }),
     defineField({ name: 'bookingUrl', title: 'Global Booking URL', type: 'url' }),
     defineField({ name: 'announcement', title: 'Announcement Bar', type: 'string' }),
@@ -18,7 +18,7 @@ export const siteSettings = defineType({
       fields: [
         defineField({ name: 'title', title: 'Main Heading', type: 'string', initialValue: 'Walk-In Clinics and Family Doctors Across Calgary and Cochrane' }),
         defineField({ name: 'accentTitle', title: 'Accent Heading', type: 'string', initialValue: 'Care made simple' }),
-        defineField({ name: 'description', title: 'Description', type: 'text', rows: 3, initialValue: 'Find same-day medical care or walk-in, register with a family physician, complete an immigration or visa medical, or access referral-based specialist care through five convenient ZOMAK locations.' }),
+        defineField({ name: 'description', title: 'Description', type: 'text', rows: 3, initialValue: 'Find same-day medical care or walk-in, register with a family physician, complete an immigration or visa medical, or access referral-based specialist care through five convenient Zomak locations.' }),
         defineField({ name: 'image', title: 'Background Image', type: 'image', options: { hotspot: true } }),
         defineField({ name: 'imageAlt', title: 'Background Image Alt Text', type: 'string' }),
         defineField({ name: 'primaryLabel', title: 'Primary Button Label', type: 'string' }),
@@ -57,6 +57,7 @@ export const siteSettings = defineType({
         defineField({
           name: 'stats',
           title: 'Statistics',
+          hidden: true,
           type: 'array',
           validation: (rule) => rule.max(4),
           of: [{
@@ -75,7 +76,7 @@ export const siteSettings = defineType({
       title: 'Homepage — Services',
       type: 'object',
       fields: [
-        defineField({ name: 'heading', title: 'Heading', type: 'string', initialValue: 'ZOMAK Services' }),
+        defineField({ name: 'heading', title: 'Heading', type: 'string', initialValue: 'Zomak Services' }),
         defineField({
           name: 'cards',
           title: 'Homepage Service Cards',
@@ -167,7 +168,7 @@ export const siteSettings = defineType({
       title: 'Homepage — Reviews',
       type: 'object',
       fields: [
-        defineField({ name: 'headingNumber', title: 'Heading Number', type: 'string' }),
+        defineField({ name: 'headingNumber', title: 'Heading Number', type: 'string', hidden: true }),
         defineField({ name: 'headingAccent', title: 'Heading Accent', type: 'string' }),
         defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 })
       ]
