@@ -5,7 +5,7 @@ import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { locations } from '@/data/site'
-import { centreStreetImmigrationPhone, centreStreetImmigrationPhoneHref } from '@/data/visa-medicals'
+import { centreStreetImmigrationAltPhone, centreStreetImmigrationAltPhoneHref, centreStreetImmigrationEmail, centreStreetImmigrationEmailHref } from '@/data/visa-medicals'
 import { getClinicDirectionsHref } from '@/lib/routes'
 import { pageMetadata } from '@/lib/seo'
 
@@ -82,15 +82,31 @@ export default function ContactPage() {
                 </div>
 
                 <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
-                  <DetailRow icon={Phone} label="Phone">
+                  <DetailRow icon={Phone} label="Contact">
                     {isCentreStreet ? (
                       <>
-                        <a className={linkClass} href={`tel:${location.phone.replace(/\D/g, '')}`}>General clinic: {location.phone}</a>
+                        <a className={linkClass} href={`tel:${location.phone.replace(/\D/g, '')}`}>Clinic &amp; immigration medicals: {location.phone}</a>
                         <br />
-                        <a className={linkClass} href={centreStreetImmigrationPhoneHref}>Immigration medicals: {centreStreetImmigrationPhone}</a>
+                        {location.email && (
+                          <>
+                            <a className={linkClass} href={`mailto:${location.email}`}>General: {location.email}</a>
+                            <br />
+                          </>
+                        )}
+                        <a className={linkClass} href={centreStreetImmigrationEmailHref}>Immigration medicals: {centreStreetImmigrationEmail}</a>
+                        <br />
+                        <a className={linkClass} href={centreStreetImmigrationAltPhoneHref}>Immigration alternate line: {centreStreetImmigrationAltPhone}</a>
                       </>
                     ) : (
-                      <a className={linkClass} href={`tel:${location.phone.replace(/\D/g, '')}`}>{location.phone}</a>
+                      <>
+                        <a className={linkClass} href={`tel:${location.phone.replace(/\D/g, '')}`}>{location.phone}</a>
+                        {location.email && (
+                          <>
+                            <br />
+                            <a className={`${linkClass} break-words`} href={`mailto:${location.email}`}>{location.email}</a>
+                          </>
+                        )}
+                      </>
                     )}
                     {location.fax && <span className="block text-[14px]">Fax {location.fax}</span>}
                   </DetailRow>

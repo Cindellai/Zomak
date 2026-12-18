@@ -1,4 +1,4 @@
-import { centreStreetImmigrationPhone, centreStreetImmigrationPhoneHref } from '@/data/visa-medicals'
+import { centreStreetImmigrationAltPhone, centreStreetImmigrationAltPhoneHref, centreStreetImmigrationEmail, centreStreetImmigrationEmailHref, centreStreetImmigrationPhone, centreStreetImmigrationPhoneHref } from '@/data/visa-medicals'
 
 export function ImmigrationCancellationPolicy() {
   return (
@@ -12,7 +12,8 @@ export function ImmigrationCancellationPolicy() {
           To reschedule or cancel, call{' '}
           <a className="font-medium underline underline-offset-4" href={centreStreetImmigrationPhoneHref}>{centreStreetImmigrationPhone}</a>{' '}
           or email{' '}
-          <a className="break-words font-medium underline underline-offset-4" href="mailto:immigrationmedicals@csnmc.ca">immigrationmedicals@csnmc.ca</a>.
+          <a className="break-words font-medium underline underline-offset-4" href={centreStreetImmigrationEmailHref}>{centreStreetImmigrationEmail}</a>. You can also reach the immigration desk at{' '}
+          <a className="font-medium underline underline-offset-4" href={centreStreetImmigrationAltPhoneHref}>{centreStreetImmigrationAltPhone}</a>.
         </p>
       </div>
     </section>

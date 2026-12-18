@@ -4,13 +4,32 @@ const commonLocationServices = [
   "Driver's Medical"
 ]
 
-export const clinicHours = [
-  { days: 'Monday to Friday', hours: '9:00 a.m. to 6:00 p.m.', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
-  { days: 'Saturday', hours: '10:00 a.m. to 3:00 p.m.', dayOfWeek: 'Saturday', opens: '10:00', closes: '15:00' },
-  { days: 'Sunday', hours: 'Closed' }
-] as const
+/**
+ * Regular hours for one clinic. Weekday closing time differs by clinic; Saturday (10–3) and Sunday (closed) are shared.
+ * `closes` is 24-hour ("17:00") for structured data; `closesLabel` is the display text ("5:00 p.m.").
+ */
+function clinicHoursClosingAt(closes: string, closesLabel: string) {
+  return [
+    { days: 'Monday to Friday', hours: `9:00 a.m. to ${closesLabel}`, dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes },
+    { days: 'Saturday', hours: '10:00 a.m. to 3:00 p.m.', dayOfWeek: 'Saturday', opens: '10:00', closes: '15:00' },
+    { days: 'Sunday', hours: 'Closed' }
+  ] as const
+}
 
-export const clinicHoursSummary = `${clinicHours.map(({ days, hours }) => `${days} ${hours}`).join('; ')}.`
+/** Verified weekday hours per clinic. */
+export const clinicHoursBySlug = {
+  lewisburg: clinicHoursClosingAt('19:00', '7:00 p.m.'),
+  'griffin-road-medical-clinic': clinicHoursClosingAt('18:30', '6:30 p.m.'),
+  fairview: clinicHoursClosingAt('17:00', '5:00 p.m.'),
+  northmount: clinicHoursClosingAt('17:00', '5:00 p.m.'),
+  'centre-street-north-medical-clinic': clinicHoursClosingAt('17:00', '5:00 p.m.')
+}
+
+/** Shared weekend hours, for copy that applies to every clinic. */
+export const saturdayHours = '10:00 a.m. to 3:00 p.m.'
+
+export const clinicHoursSummary =
+  'Monday to Friday from 9:00 a.m., closing at 7:00 p.m. at Lewisburg, 6:30 p.m. at Griffin Road and 5:00 p.m. at Fairview, Northmount and Centre Street; Saturday 10:00 a.m. to 3:00 p.m.; Sunday closed.'
 /** Per-clinic walk-in wording, so cards don't imply every clinic offers the same thing. */
 export function getWalkInLabel(walkIns: 'accepted' | 'call-ahead') {
   return walkIns === 'accepted' ? 'Walk-ins accepted, subject to daily capacity' : 'Call ahead to check walk-in availability'
@@ -76,17 +95,17 @@ export const locations = [
       'Griffin Road combines everyday primary care with selected services available at this location, including medical aesthetics. Internal medicine consultations are arranged by referral, with the appointment location and timing confirmed after review.',
     summary:
       'Family medicine in Cochrane, plus medical aesthetics and referral-based internal medicine.',
-    address: '239 Griffin Rd E #2145',
+    address: '239 Griffin Rd E, #2145',
     city: 'Cochrane',
     province: 'AB',
     postalCode: 'T4C 2B9',
     phone: '403-513-6040',
-    email: 'griffinrdmedreception@gmail.com',
+    email: 'griffinroad@zomak.ca',
     fax: '587-515-2507',
     status: 'Active',
     walkInStatus: 'Call to confirm walk-in availability',
     waitTime: '',
-    hours: clinicHours,
+    hours: clinicHoursBySlug['griffin-road-medical-clinic'],
     heroImageUrl: '/images/locations/griffin-road-photo-storefront-sign.webp',
     heroImageAlt: 'Griffin Road Med Clinic sign above the entrance in Cochrane',
     cardImageUrl: '/images/locations/griffin-road-photo-storefront-sign.webp',
@@ -137,7 +156,7 @@ export const locations = [
     status: 'Active',
     walkInStatus: 'Call to confirm walk-in availability',
     waitTime: '',
-    hours: clinicHours,
+    hours: clinicHoursBySlug['centre-street-north-medical-clinic'],
     heroImageUrl: '/images/locations/centre-street-reception.webp',
     heroImageAlt: 'Reception desk and waiting area at Zomak Centre Street',
     // Consistent, high-resolution reception/waiting-area photo used on clinic cards across the site.
@@ -179,17 +198,17 @@ export const locations = [
       'Lewisburg patients can register with a family physician, call about same-day walk-in capacity or start a referral through the clinic. The location serves growing communities on both sides of Calgary’s north-central corridor.',
     summary:
       'Family medicine in Northeast Calgary, plus referral-based internal medicine.',
-    address: '1100 140 Avenue NE, Unit 220',
+    address: '1100 140 Ave NE, Unit 220',
     city: 'Calgary',
     province: 'AB',
     postalCode: 'T3P 0T7',
     phone: '403-255-8200',
-    email: '',
+    email: 'lewisburginfo@zomak.ca',
     fax: '403-906-4775',
     status: 'Active',
     walkInStatus: 'Call to confirm walk-in availability',
     waitTime: '',
-    hours: clinicHours,
+    hours: clinicHoursBySlug['lewisburg'],
     heroImageUrl: '/images/locations/lewisburg-hero.jpg',
     heroImageAlt: 'Reception desk and Zomak Medical Clinic logo at Lewisburg',
     // Consistent, high-resolution reception/waiting-area photo used on clinic cards across the site.
@@ -236,12 +255,12 @@ export const locations = [
     province: 'AB',
     postalCode: 'T2K 3J3',
     phone: '403-250-2150',
-    email: 'zomakmedreception@gmail.com',
+    email: 'northmount@zomak.ca',
     fax: '403-538-6747',
     status: 'Active',
     walkInStatus: 'Call to confirm walk-in availability',
     waitTime: '',
-    hours: clinicHours,
+    hours: clinicHoursBySlug['northmount'],
     heroImageUrl: '/images/locations/northmount-waiting-room.jpg',
     heroImageAlt: 'Bright waiting room with red chairs and large front windows at Zomak Northmount',
     // Consistent, high-resolution reception/waiting-area photo used on clinic cards across the site.
@@ -288,12 +307,12 @@ export const locations = [
     province: 'AB',
     postalCode: 'T2H 0X9',
     phone: '403-251-2690',
-    email: 'dmmc.calgary1@gmail.com',
+    email: 'fairview@zomak.ca',
     fax: '403-251-2695',
     status: 'Active',
     walkInStatus: 'Call to confirm walk-in availability',
     waitTime: '',
-    hours: clinicHours,
+    hours: clinicHoursBySlug['fairview'],
     heroImageUrl: '/images/locations/fairview-hero.jpg',
     heroImageAlt: 'Reception desk and branded sign at Zomak Medical Clinic in Fairview',
     // Consistent, high-resolution reception/waiting-area photo used on clinic cards across the site.
@@ -1048,7 +1067,7 @@ export const services = [
     bestFor: ['Immigration medical examinations', 'Panel physician documentation', 'Patients directed to complete an immigration medical'],
     whatToBring: ['Valid government-issued identification or passport', 'Immigration medical form or IME/UMI number, if issued', 'Eyeglasses or contact lenses', 'Medication list and relevant medical records'],
     visitFlow: ['Confirm requirements with Centre St', 'Document review and examination', 'Partner-facility testing and submission instructions'],
-    faq: [{ question: 'Where are panel physician appointments offered?', answer: 'Only at Zomak Medical Clinic - Centre St. Call the dedicated immigration line at 587-586-6999 or use the Centre Street IRCC booking portal.' }]
+    faq: [{ question: 'Where are panel physician appointments offered?', answer: 'Only at Zomak Medical Clinic - Centre St. Call the clinic at 403-906-0210 (alternate line 587-586-6999), email immigrationmedicals@csnmc.ca or use the Centre Street IRCC booking portal.' }]
   }
 ]
 

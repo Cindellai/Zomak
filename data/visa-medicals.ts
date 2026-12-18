@@ -9,8 +9,14 @@ export type VisaMedicalCountry = {
 export const offsiteTestingNotice =
   'Required laboratory testing and X-rays are completed at partner facilities approximately ten minutes away.'
 
-export const centreStreetImmigrationPhone = '587-586-6999'
-export const centreStreetImmigrationPhoneHref = 'tel:5875866999'
+/** Primary immigration-medicals contact: the Centre Street clinic line and email. */
+export const centreStreetImmigrationPhone = '403-906-0210'
+export const centreStreetImmigrationPhoneHref = 'tel:4039060210'
+export const centreStreetImmigrationEmail = 'immigrationmedicals@csnmc.ca'
+export const centreStreetImmigrationEmailHref = 'mailto:immigrationmedicals@csnmc.ca'
+/** Secondary/alternate immigration line. */
+export const centreStreetImmigrationAltPhone = '587-586-6999'
+export const centreStreetImmigrationAltPhoneHref = 'tel:5875866999'
 export const centreStreetIrccBookingUrl = 'https://booking.csnmc.ca/'
 export const centreStreetIrccDetailsUrl = 'https://csnmc.ca/panel-physicians/'
 

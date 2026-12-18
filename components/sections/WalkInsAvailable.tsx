@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import { Reveal } from '@/components/ui/Reveal'
-import { clinicHours, formatCompactClinicHours, locations } from '@/data/site'
+import { formatCompactClinicHours, locations, saturdayHours } from '@/data/site'
 
 // Which clinics take walk-ins comes from each clinic's `walkIns` setting in data/site.ts.
 const walkInClinics = locations.filter((location) => location.walkIns === 'accepted').map((location) => location.shortName)
@@ -15,7 +15,7 @@ function listNames(names: string[]) {
 
 const highlights = [
   `No appointment needed at ${listNames(walkInClinics)}, subject to daily capacity`,
-  `Open weekdays ${formatCompactClinicHours(clinicHours[0].hours)} and Saturdays ${formatCompactClinicHours(clinicHours[1].hours)}`,
+  `Open weekdays from 9 a.m. and Saturdays ${formatCompactClinicHours(saturdayHours)}`,
   'Walk-in care and family doctors under one roof',
   `${locations.length} clinics across ${listNames(cities)}`
 ]

@@ -19,6 +19,10 @@ import { locations } from '@/data/site'
 import {
   centreStreetImmigrationPhone,
   centreStreetImmigrationPhoneHref,
+  centreStreetImmigrationAltPhone,
+  centreStreetImmigrationAltPhoneHref,
+  centreStreetImmigrationEmail,
+  centreStreetImmigrationEmailHref,
   centreStreetVisaResultsTiming,
   offsiteTestingNotice,
   visaMedicalCountries
@@ -185,7 +189,13 @@ export default function VisaMedicalsPage() {
                 </div>
                 <div className="grid gap-1 py-5 sm:grid-cols-[130px_1fr] sm:gap-5">
                   <p className="font-medium">Immigration desk</p>
-                  <a className="text-[#333333]/68 underline decoration-[#333333]/20 underline-offset-4 hover:text-[#247F7A]" href={centreStreetImmigrationPhoneHref}>{centreStreetImmigrationPhone}</a>
+                  <p className="text-[#333333]/68">
+                    <a className="text-[#333333]/68 underline decoration-[#333333]/20 underline-offset-4 hover:text-[#247F7A]" href={centreStreetImmigrationPhoneHref}>{centreStreetImmigrationPhone}</a>
+                    <br />
+                    <a className="text-[#333333]/68 underline decoration-[#333333]/20 underline-offset-4 hover:text-[#247F7A]" href={centreStreetImmigrationEmailHref}>{centreStreetImmigrationEmail}</a>
+                    <br />
+                    Alternate line: <a className="text-[#333333]/68 underline decoration-[#333333]/20 underline-offset-4 hover:text-[#247F7A]" href={centreStreetImmigrationAltPhoneHref}>{centreStreetImmigrationAltPhone}</a>
+                  </p>
                 </div>
               </div>
 

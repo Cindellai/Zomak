@@ -11,7 +11,7 @@ import { LocationProviders } from '@/components/sections/LocationProviders'
 import { LocationServicesCarousel } from '@/components/sections/LocationServicesCarousel'
 import { getProviderLocationLabels, providers } from '@/data/providers'
 import { formatCompactClinicHours, getServiceCategorySlug, locations, services } from '@/data/site'
-import { centreStreetImmigrationPhone, centreStreetImmigrationPhoneHref } from '@/data/visa-medicals'
+import { centreStreetImmigrationAltPhone, centreStreetImmigrationAltPhoneHref, centreStreetImmigrationEmail, centreStreetImmigrationEmailHref } from '@/data/visa-medicals'
 import { getClinicDirectionsHref } from '@/lib/routes'
 import { getEditableWalkInStatus, getLiveWalkInStatus } from '@/lib/sanity/walkIns'
 import { absoluteUrl, pageMetadata } from '@/lib/seo'
@@ -215,7 +215,17 @@ export default async function LocationPage({ params }: LocationPageProps) {
                   {isCentreStreet && (
                     <>
                       <dt className="whitespace-nowrap font-medium">Immigration:</dt>
-                      <dd><a className="whitespace-nowrap underline decoration-ink/25 underline-offset-4" href={centreStreetImmigrationPhoneHref}>{centreStreetImmigrationPhone}</a></dd>
+                      <dd>
+                        <a className="break-words underline decoration-ink/25 underline-offset-4" href={centreStreetImmigrationEmailHref}>{centreStreetImmigrationEmail}</a>
+                        <br />
+                        Alternate: <a className="whitespace-nowrap underline decoration-ink/25 underline-offset-4" href={centreStreetImmigrationAltPhoneHref}>{centreStreetImmigrationAltPhone}</a>
+                      </dd>
+                    </>
+                  )}
+                  {clinic.email && (
+                    <>
+                      <dt className="whitespace-nowrap font-medium">Email:</dt>
+                      <dd><a className="break-words underline decoration-ink/25 underline-offset-4" href={`mailto:${clinic.email}`}>{clinic.email}</a></dd>
                     </>
                   )}
                   {clinic.fax && (
@@ -252,7 +262,17 @@ export default async function LocationPage({ params }: LocationPageProps) {
                   {isCentreStreet && (
                     <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3">
                       <dt className="font-medium text-ink">Immigration</dt>
-                      <dd><a className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={centreStreetImmigrationPhoneHref}>{centreStreetImmigrationPhone}</a></dd>
+                      <dd>
+                        <a className="break-words underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={centreStreetImmigrationEmailHref}>{centreStreetImmigrationEmail}</a>
+                        <br />
+                        Alternate: <a className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={centreStreetImmigrationAltPhoneHref}>{centreStreetImmigrationAltPhone}</a>
+                      </dd>
+                    </div>
+                  )}
+                  {clinic.email && (
+                    <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3">
+                      <dt className="font-medium text-ink">Email</dt>
+                      <dd><a className="break-words underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={`mailto:${clinic.email}`}>{clinic.email}</a></dd>
                     </div>
                   )}
                   {clinic.fax && (

@@ -1,4 +1,7 @@
-import { clinicHours, walkInCapacityNotice } from '@/data/site'
+import { clinicHoursBySlug, walkInCapacityNotice } from '@/data/site'
+
+// Not currently used on any page. Weekday closing times vary by clinic, so this shows Centre Street's hours as an example.
+const clinicHours = clinicHoursBySlug['centre-street-north-medical-clinic']
 
 export function ClinicHours() {
   return (
