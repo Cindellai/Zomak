@@ -1,0 +1,126 @@
+# BEGIN Zomak csnmc.ca migration
+# Merge above the WordPress block in this host's document root. Apache 2.4 + mod_rewrite.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^csnmc\.ca(?::[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^ - [E=ZOMAK_CSNMC_PAGE:1]
+
+# Preserve WordPress query routes such as /?attachment_id=160.
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^$ https://zomakmedicalclinic.com/locations/centre-street-north-medical-clinic [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^about-us/?$ https://zomakmedicalclinic.com/locations/centre-street-north-medical-clinic [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^blog/?$ https://zomakmedicalclinic.com/blog [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^contact-us/?$ https://zomakmedicalclinic.com/locations/centre-street-north-medical-clinic [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^dr-desmond-obih/?$ https://zomakmedicalclinic.com/doctors/desmond-obih [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^dr-ugonna-nwakuna/?$ https://zomakmedicalclinic.com/doctors/ugonna-nwakuna [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^medical-exam-for-canada-visa/?$ https://zomakmedicalclinic.com/immigration-medical-exam-calgary [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^our-doctors/?$ https://zomakmedicalclinic.com/locations/centre-street-north-medical-clinic#providers [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^our-doctors/dr-desmond-obih/?$ https://zomakmedicalclinic.com/doctors/desmond-obih [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^our-doctors/dr-ugonna-nwakuna/?$ https://zomakmedicalclinic.com/doctors/ugonna-nwakuna [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^services/drivers-medical-exam/?$ https://zomakmedicalclinic.com/services/details/drivers-medical [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^services/medical-piercings/?$ https://zomakmedicalclinic.com/services/details/medical-piercings [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^services/womens-healthcare/?$ https://zomakmedicalclinic.com/services/womens-health [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/?$ https://zomakmedicalclinic.com/visa-medical-calgary [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/angola-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#angola [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/angola-visa-medicals/?$ https://zomakmedicalclinic.com/visa-medical-calgary#angola [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/antigua-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#antigua [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/bahrain-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#bahrain [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/barbados-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#barbados [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/brunei-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#brunei [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/cayman-islands-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#cayman-islands [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/china-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#china [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/dubai-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#united-arab-emirates [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/fiji-islands-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#fiji-islands [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/greece-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#greece [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/indonesia-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#indonesia [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/kuwait-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#kuwait [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/malaysia-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#malaysia [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/oman-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#oman [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/papua-new-guinea-visa/?$ https://zomakmedicalclinic.com/visa-medical-calgary#papua-new-guinea [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/philippines-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#philippines [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/qatar-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#qatar [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/saudi-arabia-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#saudi-arabia [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/seychelles-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#seychelles [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/south-africa-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#south-africa [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/st-kitts-nevis-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#st-kitts-nevis [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^visa-medicals/vietnam-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#vietnam [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^what-to-expect-during-an-ircc-panel-physician-medical-exam/?$ https://zomakmedicalclinic.com/ircc-panel-physician-calgary#prepare-for-your-appointment [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^who-is-a-panel-physician/?$ https://zomakmedicalclinic.com/ircc-panel-physician-calgary [R=301,L,NE,QSD]
+# END Zomak csnmc.ca migration

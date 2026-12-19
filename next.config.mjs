@@ -2,6 +2,8 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Middleware resolves both WordPress slash variants in a single redirect.
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       {

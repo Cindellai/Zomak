@@ -1,0 +1,66 @@
+# BEGIN Zomak griffinroadmedclinic.com migration
+# Merge above the WordPress block in this host's document root. Apache 2.4 + mod_rewrite.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^griffinroadmedclinic\.com(?::[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^ - [E=ZOMAK_GRIFFINROADMEDCLINIC_PAGE:1]
+
+# Preserve WordPress query routes such as /?attachment_id=160.
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^$ https://zomakmedicalclinic.com/locations/griffin-road-medical-clinic [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^about-us/?$ https://zomakmedicalclinic.com/locations/griffin-road-medical-clinic [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^category/get-latest-tips-tricks/?$ https://zomakmedicalclinic.com/blog [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^clinic-near-me/?$ https://zomakmedicalclinic.com/locations/griffin-road-medical-clinic [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^contact-us/?$ https://zomakmedicalclinic.com/locations/griffin-road-medical-clinic [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^family-doctor-accepting-new-patients-cochrane/?$ https://zomakmedicalclinic.com/family-doctors-accepting-new-patients-cochrane [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^latest-news-tips/?$ https://zomakmedicalclinic.com/blog [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^medical-clinic-cochrane/?$ https://zomakmedicalclinic.com/locations/griffin-road-medical-clinic [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^our-doctors/?$ https://zomakmedicalclinic.com/locations/griffin-road-medical-clinic#providers [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^our-doctors/dr-abimbola-uwaoluetan/?$ https://zomakmedicalclinic.com/doctors/abimbola-uwaoluetan [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^our-doctors/dr-anderimam-waquong/?$ https://zomakmedicalclinic.com/doctors/anderimam-waquong [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^our-doctors/dr-ijeoma-ofoto-md/?$ https://zomakmedicalclinic.com/doctors/ijeoma-ofoto [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^our-doctors/dr-izuchukwu-ezeh/?$ https://zomakmedicalclinic.com/doctors/izuchukwu-ezeh [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^our-doctors/dr-rose-kalu/?$ https://zomakmedicalclinic.com/doctors/rose-kalu [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^our-locations/?$ https://zomakmedicalclinic.com/locations [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^privacy-policy/?$ https://zomakmedicalclinic.com/privacy [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^same-day-medical-care-cochrane/?$ https://zomakmedicalclinic.com/walk-in-clinic-cochrane [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^terms-and-conditions/?$ https://zomakmedicalclinic.com/terms [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^walk-in-clinic/?$ https://zomakmedicalclinic.com/walk-in-clinic-cochrane [R=301,L,NE,QSD]
+# END Zomak griffinroadmedclinic.com migration
