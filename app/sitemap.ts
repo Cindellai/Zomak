@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
 
-import { articles } from '@/data/articles'
 import { providers } from '@/data/providers'
 import {
   getServiceCategorySlug,
@@ -10,11 +9,16 @@ import {
 } from '@/data/site'
 import { absoluteUrl, isProductionIndexingEnabled } from '@/lib/seo'
 import { searchLandingPages } from '@/data/search-pages'
+import { getBlogPosts } from '@/lib/sanity/blog'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!isProductionIndexingEnabled()) {
     return []
   }
+
+  const articles = await getBlogPosts()
 
   const paths = [
     '/',

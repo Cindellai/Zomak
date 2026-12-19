@@ -1,9 +1,12 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { PortableText, type PortableTextComponents } from '@portabletext/react'
 
-import { articles } from '@/data/articles'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { getBlogPost, getBlogPosts } from '@/lib/sanity/blog'
 import { absoluteUrl, pageMetadata } from '@/lib/seo'
+
+export const revalidate = 300 // Keep in sync with BLOG_REVALIDATE_SECONDS.
 
 type BlogPageProps = {
   params: Promise<{
@@ -11,31 +14,63 @@ type BlogPageProps = {
   }>
 }
 
-export function generateStaticParams() {
-  return articles.map((article) => ({ slug: article.slug }))
+const bodyComponents: PortableTextComponents = {
+  block: {
+    normal: ({ children }) => <p>{children}</p>,
+    h2: ({ children }) => <h2 className="pt-4 text-[30px] font-normal leading-tight text-[#333333]">{children}</h2>,
+    h3: ({ children }) => <h3 className="pt-2 text-[23px] font-medium leading-snug text-[#333333]">{children}</h3>
+  },
+  list: {
+    bullet: ({ children }) => <ul className="list-disc space-y-3 pl-6 marker:text-teal">{children}</ul>,
+    number: ({ children }) => <ol className="list-decimal space-y-3 pl-6 marker:text-teal-text">{children}</ol>
+  },
+  marks: {
+    strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
+    link: ({ value, children }) => {
+      const href: string = value?.href ?? ''
+      const linkClass = 'text-teal-text underline decoration-teal/50 underline-offset-4 transition hover:decoration-teal-text'
+
+      if (href.startsWith('/')) {
+        return <Link href={href} className={linkClass}>{children}</Link>
+      }
+
+      return <a href={href} className={linkClass} target="_blank" rel="noopener noreferrer">{children}</a>
+    }
+  }
+}
+
+export async function generateStaticParams() {
+  const posts = await getBlogPosts()
+  return posts.map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({ params }: BlogPageProps) {
   const { slug } = await params
-  const article = articles.find((item) => item.slug === slug)
+  const article = await getBlogPost(slug)
 
   if (!article) {
     return {}
   }
 
-  return pageMetadata({ pathname: `/blog/${article.slug}`, title: `${article.title} | Zomak Medical`, description: article.summary, image: article.image })
+  return pageMetadata({
+    pathname: `/blog/${article.slug}`,
+    title: `${article.seoTitle || article.title} | Zomak Medical`,
+    description: article.seoDescription || article.excerpt,
+    image: article.image?.url
+  })
 }
 
 export default async function BlogPage({ params }: BlogPageProps) {
   const { slug } = await params
-  const article = articles.find((item) => item.slug === slug)
-  const relatedArticles = articles
-    .filter((item) => item.slug !== slug)
-    .slice(0, 3)
+  const [article, allArticles] = await Promise.all([getBlogPost(slug), getBlogPosts()])
 
   if (!article) {
     notFound()
   }
+
+  const relatedArticles = allArticles
+    .filter((item) => item.slug !== slug)
+    .slice(0, 3)
 
   return (
     <article className="min-h-screen bg-[#F4F6F7] text-[#333333] antialiased">
@@ -43,20 +78,22 @@ export default async function BlogPage({ params }: BlogPageProps) {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: article.title,
-        description: article.summary,
-        image: article.image,
-        datePublished: new Date(article.date).toISOString(),
-        author: { '@type': 'Organization', name: 'Zomak Medical', url: absoluteUrl('/') },
+        description: article.excerpt,
+        ...(article.image ? { image: article.image.url } : {}),
+        datePublished: new Date(article.publishedAt).toISOString(),
+        author: { '@type': 'Organization', name: article.authorName, url: absoluteUrl('/') },
         publisher: { '@type': 'MedicalOrganization', name: 'Zomak Medical', url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/images/home-zomak-logo.jpg') } },
         mainEntityOfPage: absoluteUrl(`/blog/${article.slug}`)
       }} />
       {/* 1. Immersive Full-Bleed Top Banner Layer */}
       <header className="relative h-[58vh] min-h-[360px] w-full overflow-hidden bg-[#333333]">
-        <img
-          src={article.image}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-80"
-        />
+        {article.image && (
+          <img
+            src={article.image.url}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover opacity-80"
+          />
+        )}
         <div className="absolute inset-0 bg-[#333333]/48" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#333333]/48 via-[#333333]/10 to-[#333333]/20" />
 
@@ -69,22 +106,24 @@ export default async function BlogPage({ params }: BlogPageProps) {
           </div>
 
           {/* Clean Timestamp Print */}
-          <span className="pb-1 text-[15px] font-medium text-white/90">
-            {article.date}
-          </span>
+          <time dateTime={article.publishedAt} className="pb-1 text-[15px] font-medium text-white/90">
+            {article.dateLabel}
+          </time>
         </div>
       </header>
 
       {/* 2. Main Content Frame Area */}
       <div className="mx-auto max-w-[1120px] px-6 py-12 sm:px-10 lg:px-14">
         <header className="mx-auto max-w-[900px] text-center">
-          <h1 className="text-[42px] font-normal leading-tight text-[#333333] sm:text-[56px] lg:text-[68px]">
+          <h1 className="text-[38px] font-normal leading-tight text-[#333333] sm:text-[52px] lg:text-[62px]">
             {article.title}
           </h1>
 
-          <p className="mx-auto mt-7 max-w-[760px] text-[18px] font-normal leading-8 text-[#333333]/60">
-            {article.summary}
-          </p>
+          {article.excerpt && (
+            <p className="mx-auto mt-7 max-w-[760px] text-[18px] font-normal leading-8 text-[#333333]/60">
+              {article.excerpt}
+            </p>
+          )}
 
           <div className="mt-10 flex items-center justify-center gap-3">
             <div className="flex size-11 items-center justify-center rounded-full bg-[#333333] text-[14px] font-normal text-white">
@@ -92,29 +131,18 @@ export default async function BlogPage({ params }: BlogPageProps) {
             </div>
             <div className="text-left">
               <p className="text-[14px] font-normal leading-tight text-[#333333]">
-                Zomak Medical
+                {article.authorName}
               </p>
               <p className="mt-1 text-[12px] font-medium leading-tight text-[#333333]/45">
-                {article.date} / {article.readTime}
+                {article.dateLabel} / {article.readTime}
               </p>
             </div>
           </div>
         </header>
 
-        <div className="mx-auto mt-24 max-w-[760px]">
-          <div className="space-y-8 text-[19px] font-normal leading-9 text-[#333333]">
-            {article.body.map((paragraph, index) => (
-              <p
-                key={paragraph}
-                className={
-                  index === 0
-                    ? 'first-letter:float-left first-letter:mr-3 first-letter:text-[72px] first-letter:font-normal first-letter:leading-[0.85] first-letter:text-[#333333]'
-                    : undefined
-                }
-              >
-                {paragraph}
-              </p>
-            ))}
+        <div className="mx-auto mt-20 max-w-[760px]">
+          <div className="space-y-7 text-[18px] font-normal leading-8 text-[#333333] sm:text-[19px] sm:leading-9 [&>p:first-child]:first-letter:float-left [&>p:first-child]:first-letter:mr-3 [&>p:first-child]:first-letter:text-[72px] [&>p:first-child]:first-letter:leading-[0.85]">
+            <PortableText value={article.body} components={bodyComponents} />
           </div>
 
           <div className="mt-12 border-t border-[#333333]/20 pt-8">
@@ -128,37 +156,42 @@ export default async function BlogPage({ params }: BlogPageProps) {
         </div>
 
         {/* Bottom Carousel Grid Context */}
-        <section className="mt-24 pt-12 border-t border-[#333333]/20">
-          <h2 className="text-[26px] font-normal text-[#333333]">
-            More articles
-          </h2>
+        {relatedArticles.length > 0 && (
+          <section className="mt-24 pt-12 border-t border-[#333333]/20">
+            <h2 className="text-[26px] font-normal text-[#333333]">
+              More articles
+            </h2>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {relatedArticles.map((relatedArticle) => (
-              <Link
-                key={relatedArticle.slug}
-                href={`/blog/${relatedArticle.slug}`}
-                className="group flex flex-col justify-between rounded-xl bg-white p-4 text-[#333333] no-underline transition-all shadow-sm hover:shadow-md"
-              >
-                <div>
-                  <div className="aspect-[1.5/1] overflow-hidden rounded-lg bg-[#F4F6F7]">
-                    <img
-                      src={relatedArticle.image}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {relatedArticles.map((relatedArticle) => (
+                <Link
+                  key={relatedArticle.slug}
+                  href={`/blog/${relatedArticle.slug}`}
+                  className="group flex flex-col justify-between rounded-xl bg-white p-4 text-[#333333] no-underline transition-all shadow-sm hover:shadow-md"
+                >
+                  <div>
+                    <div className="aspect-[1.5/1] overflow-hidden rounded-lg bg-teal-soft">
+                      {relatedArticle.image && (
+                        <img
+                          src={relatedArticle.image.url}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <h3 className="mt-4 text-[17px] font-normal leading-snug text-[#333333]">
+                      {relatedArticle.title}
+                    </h3>
                   </div>
-                  <h3 className="mt-4 text-[17px] font-normal leading-snug text-[#333333]">
-                    {relatedArticle.title}
-                  </h3>
-                </div>
-                <p className="mt-6 text-[12px] font-medium text-[#333333]/45">
-                  {relatedArticle.date}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
+                  <p className="mt-6 text-[12px] font-medium text-[#333333]/45">
+                    {relatedArticle.dateLabel}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
       </div>
     </article>

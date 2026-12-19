@@ -63,4 +63,19 @@ RewriteRule ^terms-and-conditions/?$ https://zomakmedicalclinic.com/terms [R=301
 
 RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
 RewriteRule ^walk-in-clinic/?$ https://zomakmedicalclinic.com/walk-in-clinic-cochrane [R=301,L,NE,QSD]
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^from-menstrual-health-to-menopause-a-womans-journey/?$ https://zomakmedicalclinic.com/blog/from-menstrual-health-to-menopause-a-womans-journey [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^doctors-are-essential-in-healthcare-systems/?$ https://zomakmedicalclinic.com/blog/doctors-are-essential-in-healthcare-systems [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^tips-for-managing-stress-and-mental-wellbeing-in-todays-busy-families/?$ https://zomakmedicalclinic.com/blog/tips-for-managing-stress-and-mental-wellbeing-in-todays-busy-families [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^why-having-a-family-doctor-matters/?$ https://zomakmedicalclinic.com/blog/why-having-a-family-doctor-matters [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_GRIFFINROADMEDCLINIC_PAGE} ^1$
+RewriteRule ^the-undeniable-benefits-of-routine-medical-checkups/?$ https://zomakmedicalclinic.com/blog/the-undeniable-benefits-of-routine-medical-checkups [R=301,L,NE,QSD]
+
 # END Zomak griffinroadmedclinic.com migration

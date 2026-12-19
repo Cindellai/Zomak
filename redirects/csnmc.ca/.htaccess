@@ -26,7 +26,7 @@ RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
 RewriteRule ^dr-ugonna-nwakuna/?$ https://zomakmedicalclinic.com/doctors/ugonna-nwakuna [R=301,L,NE,QSD]
 
 RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
-RewriteRule ^medical-exam-for-canada-visa/?$ https://zomakmedicalclinic.com/immigration-medical-exam-calgary [R=301,L,NE,QSD]
+RewriteRule ^medical-exam-for-canada-visa/?$ https://zomakmedicalclinic.com/blog/medical-exam-for-canada-visa [R=301,L,NE,QSD]
 
 RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
 RewriteRule ^our-doctors/?$ https://zomakmedicalclinic.com/locations/centre-street-north-medical-clinic#providers [R=301,L,NE,QSD]
@@ -119,8 +119,17 @@ RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
 RewriteRule ^visa-medicals/vietnam-visa-medical/?$ https://zomakmedicalclinic.com/visa-medical-calgary#vietnam [R=301,L,NE,QSD]
 
 RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
-RewriteRule ^what-to-expect-during-an-ircc-panel-physician-medical-exam/?$ https://zomakmedicalclinic.com/ircc-panel-physician-calgary#prepare-for-your-appointment [R=301,L,NE,QSD]
+RewriteRule ^what-to-expect-during-an-ircc-panel-physician-medical-exam/?$ https://zomakmedicalclinic.com/blog/what-to-expect-during-an-ircc-panel-physician-medical-exam [R=301,L,NE,QSD]
 
 RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
-RewriteRule ^who-is-a-panel-physician/?$ https://zomakmedicalclinic.com/ircc-panel-physician-calgary [R=301,L,NE,QSD]
+RewriteRule ^who-is-a-panel-physician/?$ https://zomakmedicalclinic.com/blog/who-is-a-panel-physician [R=301,L,NE,QSD]
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^immigration-medical-exam-in-calgary-how-to-check-your-results/?$ https://zomakmedicalclinic.com/blog/immigration-medical-exam-in-calgary-how-to-check-your-results [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^cic-medical-exam-processing-time/?$ https://zomakmedicalclinic.com/blog/cic-medical-exam-processing-time [R=301,L,NE,QSD]
+
+RewriteCond %{ENV:ZOMAK_CSNMC_PAGE} ^1$
+RewriteRule ^ifhp-sponsored-medical-exams/?$ https://zomakmedicalclinic.com/blog/ifhp-sponsored-medical-exams [R=301,L,NE,QSD]
+
 # END Zomak csnmc.ca migration

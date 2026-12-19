@@ -2,12 +2,16 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 const siteHost = /^(?:(?:www\.)?zomakmedicalclinic\.com|[a-z0-9-]+\.vercel\.app|localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i
 
-// Only approved same-site rows from redirects/redirect-map.csv.
+// Only approved same-site rows from redirects/redirect-map.csv, plus old posts migrated to the Sanity blog.
 const legacyPages = new Map([
   ['/about-us', '/about'],
   ['/articles-health-tips', '/blog'],
   ['/category/health-tips', '/blog'],
   ['/clinic-near-me', '/locations'],
+  ['/common-childhood-illnesses-and-how-to-prevent-them', '/blog/common-childhood-illnesses-and-how-to-prevent-them'],
+  ['/comprehensive-womens-health-care', '/blog/comprehensive-womens-health-care'],
+  ['/pediatric-care-at-every-stage', '/blog/pediatric-care-at-every-stage'],
+  ['/the-importance-of-preventive-care-in-womens-health', '/blog/the-importance-of-preventive-care-in-womens-health'],
   ['/contact-us', '/contact'],
   ['/family-doctor-accepting-new-patients-calgary', '/family-doctors-accepting-new-patients-calgary'],
   ['/faqs', '/#faqs'],
