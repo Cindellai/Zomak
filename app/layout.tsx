@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import type { ReactNode } from 'react'
 
 import { Footer } from '@/components/layout/Footer'
@@ -9,6 +10,10 @@ import { InteractionAnalytics } from '@/components/analytics/InteractionAnalytic
 import { clinicOptions } from '@/lib/clinicNavigation'
 import { getSiteUrl, isProductionIndexingEnabled } from '@/lib/seo'
 import './globals.css'
+
+const googleTagManagerId = process.env.NEXT_PUBLIC_GTM_ID?.trim()
+const isLiveSite = process.env.NODE_ENV === 'production' &&
+  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, '') === 'https://zomakmedicalclinic.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -40,6 +45,11 @@ export default async function RootLayout({
   return (
     <html lang="en-CA">
       <body>
+        {googleTagManagerId && isLiveSite && (
+          <Script id="google-tag-manager" strategy="afterInteractive">
+            {`if (window.location.hostname === 'zomakmedicalclinic.com' || window.location.hostname === 'www.zomakmedicalclinic.com') {(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${googleTagManagerId}');}`}
+          </Script>
+        )}
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:text-ink">Skip to main content</a>
         <InteractionAnalytics />
         <SiteChrome>

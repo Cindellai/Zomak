@@ -51,6 +51,6 @@ Preview and staging deployments are intentionally excluded from search engines. 
 5. Verify a representative homepage, location, physician, service and article in Google Rich Results Test and Schema Markup Validator.
 6. Add and verify the final domain property in Google Search Console and Bing Webmaster Tools, then submit `/sitemap.xml` in each service.
 7. Supply the old-site URL inventory before launch and add one-to-one redirects in `next.config.mjs`; do not redirect unrelated old pages to the homepage.
-8. Connect Google Tag Manager or the approved analytics platform to the existing `dataLayer` events: `call_click`, `directions_click`, `registration_start`, `booking_start` and `referral_action`.
+8. Set `NEXT_PUBLIC_GTM_ID` to the approved Google Tag Manager container ID in the production environment. The app loads GTM only when `NEXT_PUBLIC_SITE_URL` is `https://zomakmedicalclinic.com`; local and preview deployments do not load it. Connect GTM to the existing `dataLayer` events: `call_click`, `directions_click`, `registration_start`, `booking_start` and `referral_action`.
 
 Do not enable indexing until the final domain, clinic details, redirects and approved public content have been checked.
