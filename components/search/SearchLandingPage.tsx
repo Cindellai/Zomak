@@ -96,7 +96,7 @@ export function SearchLandingPage({ page }: { page: SearchLandingPageConfig }) {
           <div className="mx-auto max-w-[1200px]">
             <div className="max-w-[760px]">
               <h2 className="font-serif text-[36px] font-normal leading-tight sm:text-[48px]">Family doctors accepting new patients</h2>
-              <p className="mt-5 text-[16px] leading-7 text-ink">Call the doctor’s clinic to confirm availability and ask how to register.</p>
+              <p className="mt-5 text-[16px] leading-7 text-ink">Call the doctor’s clinic to confirm availability and ask how to register, or <Link className="underline decoration-[#333333]/25 underline-offset-4 hover:text-[#247F7A]" href="/request-callback">request a callback</Link>.</p>
             </div>
 
             <div className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
@@ -120,6 +120,7 @@ export function SearchLandingPage({ page }: { page: SearchLandingPageConfig }) {
                     <div className="mt-5 flex flex-wrap gap-4 text-sm font-medium">
                       <Link className="text-[#333333] underline decoration-[#333333]/20 underline-offset-4 hover:text-[#2AA7A1]" href={`/doctors/${provider.slug}`}>View profile</Link>
                       {clinic && <a className="text-[#333333] underline decoration-[#333333]/20 underline-offset-4 hover:text-[#2AA7A1]" href={`tel:${clinic.phone.replace(/\D/g, '')}`}>Call clinic</a>}
+                      {clinic && <Link className="text-[#333333] underline decoration-[#333333]/20 underline-offset-4 hover:text-[#2AA7A1]" href={`/request-callback?clinic=${clinic.slug}`}>Request a callback</Link>}
                     </div>
                   </article>
                 )

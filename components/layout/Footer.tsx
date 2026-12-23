@@ -87,6 +87,7 @@ export function Footer() {
             <FooterColumn title="Contact">
               <FooterLink href="/locations#choose-clinic">Choose a Clinic</FooterLink>
               <FooterLink href="/contact">Contact Support</FooterLink>
+              <FooterLink href="/request-callback">Request a Callback</FooterLink>
               <FooterLink href="/locations">Clinic Hours</FooterLink>
             </FooterColumn>
           </div>
