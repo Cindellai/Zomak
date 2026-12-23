@@ -1,0 +1,169 @@
+'use client'
+
+import { CheckCircle2 } from 'lucide-react'
+import Link from 'next/link'
+import { useState, type FormEvent } from 'react'
+
+import { callbackPreferredTimes, callbackRequestTypes } from '@/lib/callbackRequest'
+
+type ClinicOption = { slug: string; shortName: string; phone: string }
+
+type Status =
+  | { state: 'idle' | 'sending' | 'sent' }
+  | { state: 'error'; message: string }
+
+const fieldClass =
+  'mt-1.5 block w-full rounded-lg border border-ink/20 bg-white px-3.5 py-2.5 text-[16px] text-ink outline-none transition focus:border-teal focus:ring-2 focus:ring-teal/30'
+const labelClass = 'block text-[14px] font-medium text-ink'
+
+export function CallbackRequestForm({ clinics, defaultClinic }: { clinics: ClinicOption[]; defaultClinic?: string }) {
+  const [status, setStatus] = useState<Status>({ state: 'idle' })
+  const [clinic, setClinic] = useState(defaultClinic ?? '')
+  const clinicPhone = clinics.find((option) => option.slug === clinic)?.phone
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    setStatus({ state: 'sending' })
+
+    try {
+      const response = await fetch('/api/callback-request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.get('name'),
+          phone: data.get('phone'),
+          email: data.get('email'),
+          clinic: data.get('clinic'),
+          requestType: data.get('requestType'),
+          preferredTime: data.get('preferredTime'),
+          note: data.get('note'),
+          consent: data.get('consent') === 'on',
+          website: data.get('website')
+        })
+      })
+      const result = (await response.json().catch(() => ({}))) as { error?: string; phone?: string }
+
+      if (response.ok) {
+        setStatus({ state: 'sent' })
+        window.dataLayer = window.dataLayer || []
+        window.dataLayer.push({ event: 'callback_request', clinic: data.get('clinic'), request_type: data.get('requestType') })
+        return
+      }
+      if (response.status === 400 && result.error) {
+        setStatus({ state: 'error', message: result.error })
+        return
+      }
+      const phone = result.phone ?? clinicPhone
+      setStatus({
+        state: 'error',
+        message: `We couldn't send your request right now. Please call the clinic${phone ? ` at ${phone}` : ''}.`
+      })
+    } catch {
+      setStatus({ state: 'error', message: 'We couldn’t send your request. Please check your connection or call the clinic.' })
+    }
+  }
+
+  if (status.state === 'sent') {
+    return (
+      <div className="rounded-2xl bg-white p-6 sm:p-8" role="status">
+        <CheckCircle2 className="text-teal-text" size={32} aria-hidden="true" />
+        <h2 className="mt-3 font-serif text-[28px] font-normal leading-tight">Request sent</h2>
+        <p className="mt-2 text-[16px] leading-relaxed">
+          Thank you. The clinic team will call you back, usually within one business day. If you need care today,
+          call the clinic directly or visit a walk-in clinic.
+        </p>
+        <Link href="/locations" className="mt-5 inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-4 hover:text-teal-text">
+          View clinic locations
+        </Link>
+      </div>
+    )
+  }
+
+  const sending = status.state === 'sending'
+
+  return (
+    <form onSubmit={handleSubmit} className="relative grid gap-5 rounded-2xl bg-white p-6 sm:grid-cols-2 sm:p-8">
+      <div className="sm:col-span-2">
+        <label className={labelClass} htmlFor="callback-clinic">Clinic</label>
+        <select id="callback-clinic" name="clinic" required className={fieldClass} value={clinic} onChange={(event) => setClinic(event.target.value)}>
+          <option value="" disabled>Choose a clinic</option>
+          {clinics.map((option) => (
+            <option key={option.slug} value={option.slug}>Zomak {option.shortName}</option>
+          ))}
+        </select>
+      </div>
+
+      <div className="sm:col-span-2">
+        <label className={labelClass} htmlFor="callback-type">What do you need?</label>
+        <select id="callback-type" name="requestType" required defaultValue="" className={fieldClass}>
+          <option value="" disabled>Choose one</option>
+          {Object.entries(callbackRequestTypes).map(([value, label]) => (
+            <option key={value} value={value}>{label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label className={labelClass} htmlFor="callback-name">Full name</label>
+        <input id="callback-name" name="name" required maxLength={100} autoComplete="name" className={fieldClass} />
+      </div>
+
+      <div>
+        <label className={labelClass} htmlFor="callback-phone">Phone number</label>
+        <input id="callback-phone" name="phone" type="tel" required maxLength={30} autoComplete="tel" className={fieldClass} />
+      </div>
+
+      <div>
+        <label className={labelClass} htmlFor="callback-email">Email <span className="font-normal text-ink/60">(optional)</span></label>
+        <input id="callback-email" name="email" type="email" maxLength={200} autoComplete="email" className={fieldClass} />
+      </div>
+
+      <div>
+        <label className={labelClass} htmlFor="callback-time">Best time to call</label>
+        <select id="callback-time" name="preferredTime" defaultValue="any" className={fieldClass}>
+          {Object.entries(callbackPreferredTimes).map(([value, label]) => (
+            <option key={value} value={value}>{label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div className="sm:col-span-2">
+        <label className={labelClass} htmlFor="callback-note">Anything else? <span className="font-normal text-ink/60">(optional)</span></label>
+        <textarea id="callback-note" name="note" rows={3} maxLength={500} className={fieldClass} aria-describedby="callback-note-hint" />
+        <p id="callback-note-hint" className="mt-1.5 text-[13px] text-ink/70">
+          Please don’t include symptoms or other medical details. The clinic will discuss these with you by phone.
+        </p>
+      </div>
+
+      {/* Honeypot for bots: hidden from people and screen readers. */}
+      <div className="absolute -left-[9999px]" aria-hidden="true">
+        <label htmlFor="callback-website">Website</label>
+        <input id="callback-website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <label className="flex items-start gap-3 text-[14px] leading-relaxed sm:col-span-2">
+        <input name="consent" type="checkbox" required className="mt-1 size-4 shrink-0 accent-teal" />
+        <span>
+          I agree to be contacted by the clinic by phone or email about this request. See our{' '}
+          <Link href="/privacy" className="underline decoration-ink/30 underline-offset-4 hover:text-teal-text">privacy policy</Link>.
+        </span>
+      </label>
+
+      {status.state === 'error' && (
+        <p className="rounded-lg bg-red-50 px-4 py-3 text-[14px] text-red-800 sm:col-span-2" role="alert">{status.message}</p>
+      )}
+
+      <div className="sm:col-span-2">
+        <button
+          type="submit"
+          disabled={sending}
+          className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 text-[15px] text-white transition-colors hover:bg-teal hover:text-ink-dark disabled:opacity-60"
+        >
+          {sending ? 'Sending…' : 'Request a callback'}
+        </button>
+        <p className="mt-3 text-[13px] text-ink/70">For urgent medical concerns, call 911 or go to the nearest emergency department.</p>
+      </div>
+    </form>
+  )
+}
