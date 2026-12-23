@@ -22,11 +22,11 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
     slug: 'walk-in-clinic-calgary',
     title: 'Walk-In Clinics in Calgary | Hours and Availability | Zomak',
     description:
-      'Compare four Zomak clinics in Calgary. Check walk-in availability, clinic hours, phone numbers and directions before you leave.',
+      'Walk-in and same-day care at four Zomak clinics in Calgary, with family doctors, clinic hours, phone numbers and directions in one place.',
     eyebrow: 'Walk-in care in Calgary',
     h1: 'Walk-In Clinics in Calgary',
     introduction:
-      'Looking for walk-in care in Calgary? Check which Zomak clinics take walk-ins and which ask you to call first. Availability can change throughout the day.',
+      'Zomak’s four Calgary clinics offer walk-in visits, same-day care and family medicine across the city, from Lewisburg in the northeast to Fairview in the southeast.',
     locationSlugs: [
       'centre-street-north-medical-clinic',
       'lewisburg',
@@ -35,13 +35,13 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
     ],
     locationHeading: 'Choose a Calgary walk-in clinic',
     locationIntroduction:
-      'Compare walk-in availability below. Select a clinic for its hours, or call the clinic before heading out.',
+      'Choose the clinic closest to you to see its hours, doctors and services.',
     primaryAction: { label: 'Choose a Calgary clinic', href: '#calgary-clinics' },
     secondaryAction: { label: 'View all locations', href: '/locations' },
     details: [
       {
-        heading: 'Call before you leave',
-        body: 'Walk-in capacity changes throughout the day. The clinic team can confirm whether patients are still being accepted when you call.'
+        heading: 'Care when you need it',
+        body: 'Walk-in visits cover everyday health concerns, from colds and infections to minor injuries and prescription questions, without waiting for a booked appointment.'
       },
       {
         heading: 'Bring the essentials',
@@ -56,12 +56,12 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
       {
         question: 'Which Zomak clinics offer walk-in care in Calgary?',
         answer:
-          'Lewisburg and Northmount accept walk-ins when capacity allows. Call Centre Street or Fairview to check walk-in availability before visiting.'
+          'Lewisburg and Northmount welcome walk-ins. At Centre Street and Fairview, phone the clinic and the team will arrange a same-day or next available visit.'
       },
       {
-        question: 'Can I confirm a same-day doctor before travelling?',
+        question: 'Can I become a regular patient after a walk-in visit?',
         answer:
-          'Call the clinic before you leave. The reception team can tell you whether they are still accepting walk-ins that day.'
+          'Yes. Several Zomak family doctors in Calgary are accepting new patients. Ask the clinic team at your visit, or request an appointment online.'
       },
       {
         question: 'Are pediatric and internal medicine visits available as walk-ins?',
@@ -239,11 +239,11 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
     slug: 'walk-in-clinic-cochrane',
     title: 'Walk-In Clinic Cochrane and Same-Day Doctor | Zomak',
     description:
-      'Contact Zomak Griffin Road for walk-in care and same-day medical concerns in Cochrane. Review hours, directions and call-to-confirm availability.',
+      'Walk-in care, same-day visits and family doctors in Cochrane at Zomak Griffin Road, with clinic hours, directions and the clinic phone number.',
     eyebrow: 'Walk-in care in Cochrane',
     h1: 'Walk-In Clinic in Cochrane',
     introduction:
-      'Zomak Griffin Road provides walk-in and family medical care in Cochrane. Walk-ins are subject to daily capacity and provider availability, so call the clinic to confirm before travelling.',
+      'Zomak Griffin Road brings walk-in care, family medicine and medical aesthetics to Cochrane, with a family doctor accepting new patients.',
     locationSlugs: ['griffin-road-medical-clinic'],
     locationHeading: 'Visit Zomak Griffin Road',
     locationIntroduction:
@@ -252,8 +252,8 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
     secondaryAction: { label: 'View Griffin Road clinic', href: '/locations/griffin-road-medical-clinic' },
     details: [
       {
-        heading: 'Confirm same-day capacity',
-        body: 'Call before you leave because walk-in capacity changes throughout the day.'
+        heading: 'Same-day care in Cochrane',
+        body: 'See a doctor the same day for everyday health concerns, from colds and infections to minor injuries and prescription questions.'
       },
       {
         heading: 'Family medicine',
@@ -268,12 +268,12 @@ export const searchLandingPages: SearchLandingPageConfig[] = [
       {
         question: 'Does Zomak offer walk-in care in Cochrane?',
         answer:
-          'Yes. Zomak Griffin Road offers walk-in access subject to daily capacity and provider availability.'
+          'Yes. Zomak Griffin Road welcomes walk-ins for everyday and same-day medical concerns.'
       },
       {
-        question: 'Can I call before travelling to the clinic?',
+        question: 'Can I register as a regular patient at Griffin Road?',
         answer:
-          'Yes. Call Griffin Road directly at 403-513-6040 to confirm current walk-in capacity.'
+          'Yes. Dr. Abimbola Uwaoluetan is accepting new patients. Call Griffin Road at 403-513-6040 or request an appointment online.'
       },
       {
         question: 'Is internal medicine available as a walk-in service in Cochrane?',

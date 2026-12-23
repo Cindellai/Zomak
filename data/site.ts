@@ -32,7 +32,7 @@ export const clinicHoursSummary =
   'Monday to Friday from 9:00 a.m., closing at 7:00 p.m. at Lewisburg, 6:30 p.m. at Griffin Road and 5:00 p.m. at Fairview, Northmount and Centre Street; Saturday 10:00 a.m. to 3:00 p.m.; Sunday closed.'
 /** Per-clinic walk-in wording, so cards don't imply every clinic offers the same thing. */
 export function getWalkInLabel(walkIns: 'accepted' | 'call-ahead') {
-  return walkIns === 'accepted' ? 'Walk-ins accepted, subject to daily capacity' : 'Call ahead to check walk-in availability'
+  return walkIns === 'accepted' ? 'Walk-ins welcome' : 'Same-day visits booked by phone'
 }
 
 export const walkInCapacityNotice = 'Walk-ins are available, subject to daily capacity and provider availability.'
