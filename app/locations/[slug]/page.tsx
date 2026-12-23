@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Clock3, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, Clock3, MapPin, Phone } from 'lucide-react'
 import { Fragment } from 'react'
 
 import { LocationCareCta } from '@/components/sections/LocationCareCta'
@@ -214,8 +214,6 @@ export default async function LocationPage({ params }: LocationPageProps) {
                 <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
                   <dt className="whitespace-nowrap font-medium">Phone:</dt>
                   <dd><a className="whitespace-nowrap underline decoration-ink/25 underline-offset-4" href={clinicPhoneHref}>{clinic.phone}</a></dd>
-                  <dt className="whitespace-nowrap font-medium">Appointment:</dt>
-                  <dd><Link className="underline decoration-ink/25 underline-offset-4" href={appointmentHref}>Request an appointment</Link></dd>
                   {isCentreStreet && (
                     <>
                       <dt className="whitespace-nowrap font-medium">Immigration:</dt>
@@ -263,10 +261,6 @@ export default async function LocationPage({ params }: LocationPageProps) {
                     <dt className="font-medium text-ink">Phone</dt>
                     <dd><a className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={clinicPhoneHref}>{clinic.phone}</a></dd>
                   </div>
-                  <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3">
-                    <dt className="font-medium text-ink">Appointment</dt>
-                    <dd><Link className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={appointmentHref}>Request an appointment</Link></dd>
-                  </div>
                   {isCentreStreet && (
                     <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3">
                       <dt className="font-medium text-ink">Immigration</dt>
@@ -300,6 +294,23 @@ export default async function LocationPage({ params }: LocationPageProps) {
                   </div>
                 </dl>
               </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-ink/10 pt-6">
+              <Link
+                href={appointmentHref}
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm text-white no-underline transition-colors hover:bg-teal hover:text-ink-dark"
+              >
+                Request an appointment
+                <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+              <a
+                href={clinicPhoneHref}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-5 text-sm text-ink no-underline transition-colors hover:border-teal hover:text-teal-text"
+              >
+                <Phone size={15} aria-hidden="true" />
+                Call {clinic.phone}
+              </a>
             </div>
           </div>
         </div>
@@ -351,7 +362,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
       <LocationCareCta
         clinicName={displayClinicName}
         phone={clinic.phone}
-        walkInStatus={liveWalkIn.status}
+        appointmentHref={appointmentHref}
         image={(walkInImages[clinic.slug] ?? { src: clinic.heroImageUrl }).src}
         imageAlt={(walkInImages[clinic.slug] ?? { alt: clinic.heroImageAlt }).alt ?? clinic.heroImageAlt}
         imagePosition={walkInImages[clinic.slug]?.position}

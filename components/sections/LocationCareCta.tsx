@@ -1,14 +1,16 @@
+import Link from 'next/link'
+
 export function LocationCareCta({
   clinicName,
   phone,
-  walkInStatus,
+  appointmentHref,
   image,
   imageAlt,
   imagePosition = 'center'
 }: {
   clinicName: string
   phone: string
-  walkInStatus: string
+  appointmentHref: string
   image: string
   imageAlt: string
   imagePosition?: string
@@ -29,22 +31,27 @@ export function LocationCareCta({
             <h2
               className="mt-8 max-w-[520px] font-serif text-[40px] font-normal leading-[1.05] text-[#333333] sm:text-[50px] lg:text-[56px]"
             >
-              Walk-in care
+              Care for you and your family
             </h2>
 
             <p className="mt-6 max-w-[500px] text-[16px] leading-7 text-[#333333]/72">
-              Visit {clinicName} for walk-in care.{' '}
-              <strong className="font-medium text-[#333333]">{walkInStatus}.</strong>{' '}
-              Availability changes with provider schedules and patient volume, so call ahead before visiting.
+              {clinicName} brings family medicine, walk-in visits and everyday health care together in one place.
+              Our doctors and team are here for check-ups, new concerns and ongoing care, close to home.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={`tel:${phone.replaceAll(' ', '')}`}
-                aria-label={`Call ${clinicName} at ${phone}`}
+              <Link
+                href={appointmentHref}
                 className="inline-flex min-h-12 min-w-[220px] items-center justify-center rounded-full bg-[#333333] px-7 py-3 text-sm font-medium text-white no-underline transition hover:bg-teal hover:text-ink-dark"
               >
-                Call now
+                Request an appointment
+              </Link>
+              <a
+                href={`tel:${phone.replace(/\D/g, '')}`}
+                aria-label={`Call ${clinicName} at ${phone}`}
+                className="inline-flex min-h-12 min-w-[180px] items-center justify-center rounded-full border border-[#333333]/20 px-7 py-3 text-sm font-medium text-[#333333] no-underline transition hover:border-teal hover:text-teal-text"
+              >
+                Call {phone}
               </a>
             </div>
           </div>
