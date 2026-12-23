@@ -1,18 +1,18 @@
 import { NextResponse } from 'next/server'
 
 import { locations } from '@/data/site'
-import { callbackPreferredTimes, callbackRequestTypes } from '@/lib/callbackRequest'
+import { appointmentPreferredTimes, appointmentRequestTypes } from '@/lib/appointmentRequest'
 
 /**
- * Callback request form → email to the chosen clinic's inbox, sent with Resend.
+ * Appointment request form → email to the chosen clinic's inbox, sent with Resend.
  * Replaces the old zomakmedicalclinic.com/appointment and csnmc.ca/new-patient forms.
  * Contact details only: the form asks patients not to include medical information.
  */
 
-const requestTypes = callbackRequestTypes
-const preferredTimes = callbackPreferredTimes
+const requestTypes = appointmentRequestTypes
+const preferredTimes = appointmentPreferredTimes
 
-type CallbackRequest = {
+type AppointmentRequest = {
   name: string
   phone: string
   email: string
@@ -25,7 +25,7 @@ type CallbackRequest = {
 const oneLine = (value: unknown, max: number) =>
   typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : ''
 
-function parse(body: Record<string, unknown>): CallbackRequest | string {
+function parse(body: Record<string, unknown>): AppointmentRequest | string {
   const name = oneLine(body.name, 100)
   const phone = oneLine(body.phone, 30)
   const email = oneLine(body.email, 200)
@@ -44,8 +44,8 @@ function parse(body: Record<string, unknown>): CallbackRequest | string {
 
   return {
     name, phone, email, clinic, note,
-    requestType: requestType as CallbackRequest['requestType'],
-    preferredTime: preferredTime as CallbackRequest['preferredTime']
+    requestType: requestType as AppointmentRequest['requestType'],
+    preferredTime: preferredTime as AppointmentRequest['preferredTime']
   }
 }
 
@@ -64,18 +64,18 @@ export async function POST(request: Request) {
   if (typeof parsed === 'string') return NextResponse.json({ error: parsed }, { status: 400 })
 
   const apiKey = process.env.RESEND_API_KEY?.trim()
-  const from = process.env.CALLBACK_FROM_EMAIL?.trim()
+  const from = process.env.APPOINTMENT_FROM_EMAIL?.trim()
   const location = locations.find((item) => item.slug === parsed.clinic)!
-  // During testing, CALLBACK_TEST_RECIPIENT sends every request to one inbox instead of the clinic.
-  const to = process.env.CALLBACK_TEST_RECIPIENT?.trim() || location.email
+  // During testing, APPOINTMENT_TEST_RECIPIENT sends every request to one inbox instead of the clinic.
+  const to = process.env.APPOINTMENT_TEST_RECIPIENT?.trim() || location.email
 
   if (!apiKey || !from || !to) {
-    console.error('Callback form is not configured: set RESEND_API_KEY and CALLBACK_FROM_EMAIL.')
+    console.error('Appointment request form is not configured: set RESEND_API_KEY and APPOINTMENT_FROM_EMAIL.')
     return NextResponse.json({ error: 'not-configured', phone: location.phone }, { status: 503 })
   }
 
   const text = [
-    `New callback request from the Zomak website for ${location.shortName}.`,
+    `New appointment request from the Zomak website for ${location.shortName}.`,
     '',
     `Name: ${parsed.name}`,
     `Phone: ${parsed.phone}`,
@@ -94,7 +94,7 @@ export async function POST(request: Request) {
       from,
       to: [to],
       ...(parsed.email ? { reply_to: parsed.email } : {}),
-      subject: `Callback request: ${requestTypes[parsed.requestType]} – ${parsed.name}`,
+      subject: `Appointment request: ${requestTypes[parsed.requestType]} – ${parsed.name}`,
       text
     })
   })

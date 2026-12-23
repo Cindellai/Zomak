@@ -5,7 +5,7 @@ const siteHost = /^(?:(?:www\.)?zomakmedicalclinic\.com|[a-z0-9-]+\.vercel\.app|
 // Only approved same-site rows from redirects/redirect-map.csv, plus old posts migrated to the Sanity blog.
 const legacyPages = new Map([
   ['/about-us', '/about'],
-  ['/appointment', '/request-callback'],
+  ['/appointment', '/request-appointment'],
   ['/articles-health-tips', '/blog'],
   ['/category/health-tips', '/blog'],
   ['/clinic-near-me', '/locations'],

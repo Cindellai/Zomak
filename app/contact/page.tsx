@@ -53,10 +53,10 @@ export default function ContactPage() {
               Call your clinic to book a visit, ask about family doctor registration or check walk-in availability.
             </p>
             <Link
-              href="/request-callback"
+              href="/request-appointment"
               className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm text-white no-underline transition-colors hover:bg-teal hover:text-ink-dark"
             >
-              Request a callback
+              Request an appointment
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>

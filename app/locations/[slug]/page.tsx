@@ -73,7 +73,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
   const displayClinicName = removeTitleDash(clinic.name)
   const isCentreStreet = clinic.shortName === 'Centre Street'
   const clinicPhoneHref = `tel:${clinic.phone.replace(/\D/g, '')}`
-  const callbackHref = `/request-callback?clinic=${clinic.slug}`
+  const appointmentHref = `/request-appointment?clinic=${clinic.slug}`
 
   const listedServiceTitles = new Set(clinic.services)
   const relatedServices = services
@@ -214,8 +214,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
                 <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
                   <dt className="whitespace-nowrap font-medium">Phone:</dt>
                   <dd><a className="whitespace-nowrap underline decoration-ink/25 underline-offset-4" href={clinicPhoneHref}>{clinic.phone}</a></dd>
-                  <dt className="whitespace-nowrap font-medium">Callback:</dt>
-                  <dd><Link className="underline decoration-ink/25 underline-offset-4" href={callbackHref}>Request a callback</Link></dd>
+                  <dt className="whitespace-nowrap font-medium">Appointment:</dt>
+                  <dd><Link className="underline decoration-ink/25 underline-offset-4" href={appointmentHref}>Request an appointment</Link></dd>
                   {isCentreStreet && (
                     <>
                       <dt className="whitespace-nowrap font-medium">Immigration:</dt>
@@ -264,8 +264,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
                     <dd><a className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={clinicPhoneHref}>{clinic.phone}</a></dd>
                   </div>
                   <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3">
-                    <dt className="font-medium text-ink">Callback</dt>
-                    <dd><Link className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={callbackHref}>Request a callback</Link></dd>
+                    <dt className="font-medium text-ink">Appointment</dt>
+                    <dd><Link className="underline decoration-ink/25 underline-offset-4 hover:text-teal-text" href={appointmentHref}>Request an appointment</Link></dd>
                   </div>
                   {isCentreStreet && (
                     <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3">
