@@ -1,8 +1,8 @@
 'use client'
 
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
-import { useState, type FormEvent } from 'react'
+import { useState, type ComponentProps, type FormEvent } from 'react'
 
 import { appointmentPreferredTimes, appointmentRequestTypes } from '@/lib/appointmentRequest'
 
@@ -13,8 +13,18 @@ type Status =
   | { state: 'error'; message: string }
 
 const fieldClass =
-  'mt-1.5 block w-full rounded-lg border border-ink/20 bg-white px-3.5 py-2.5 text-[16px] text-ink outline-none transition focus:border-teal focus:ring-2 focus:ring-teal/30'
-const labelClass = 'block text-[14px] font-medium text-ink'
+  'mt-2 block w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-[16px] leading-6 text-ink outline-none transition focus:border-teal focus:ring-2 focus:ring-teal/30'
+const labelClass = 'block text-[15px] font-medium leading-6 text-ink'
+
+/** Native select with the browser arrow replaced by an inset chevron. */
+function Select({ className = '', ...props }: ComponentProps<'select'>) {
+  return (
+    <div className="relative">
+      <select {...props} className={`${fieldClass} appearance-none pr-12 ${className}`} />
+      <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 mt-1 -translate-y-1/2 text-ink/60" aria-hidden="true" />
+    </div>
+  )
+}
 
 export function AppointmentRequestForm({ clinics, defaultClinic }: { clinics: ClinicOption[]; defaultClinic?: string }) {
   const [status, setStatus] = useState<Status>({ state: 'idle' })
@@ -83,25 +93,25 @@ export function AppointmentRequestForm({ clinics, defaultClinic }: { clinics: Cl
   const sending = status.state === 'sending'
 
   return (
-    <form onSubmit={handleSubmit} className="relative grid gap-5 rounded-2xl bg-white p-6 sm:grid-cols-2 sm:p-8">
+    <form onSubmit={handleSubmit} className="relative grid gap-x-5 gap-y-6 rounded-2xl bg-white p-6 sm:grid-cols-2 sm:p-9">
       <div className="sm:col-span-2">
         <label className={labelClass} htmlFor="appointment-clinic">Clinic</label>
-        <select id="appointment-clinic" name="clinic" required className={fieldClass} value={clinic} onChange={(event) => setClinic(event.target.value)}>
+        <Select id="appointment-clinic" name="clinic" required value={clinic} onChange={(event) => setClinic(event.target.value)}>
           <option value="" disabled>Choose a clinic</option>
           {clinics.map((option) => (
             <option key={option.slug} value={option.slug}>Zomak {option.shortName}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="sm:col-span-2">
         <label className={labelClass} htmlFor="appointment-type">What do you need?</label>
-        <select id="appointment-type" name="requestType" required defaultValue="" className={fieldClass}>
+        <Select id="appointment-type" name="requestType" required defaultValue="">
           <option value="" disabled>Choose one</option>
           {Object.entries(appointmentRequestTypes).map(([value, label]) => (
             <option key={value} value={value}>{label}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div>
@@ -121,17 +131,17 @@ export function AppointmentRequestForm({ clinics, defaultClinic }: { clinics: Cl
 
       <div>
         <label className={labelClass} htmlFor="appointment-time">Best time to call</label>
-        <select id="appointment-time" name="preferredTime" defaultValue="any" className={fieldClass}>
+        <Select id="appointment-time" name="preferredTime" defaultValue="any">
           {Object.entries(appointmentPreferredTimes).map(([value, label]) => (
             <option key={value} value={value}>{label}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="sm:col-span-2">
         <label className={labelClass} htmlFor="appointment-note">Anything else? <span className="font-normal text-ink/60">(optional)</span></label>
         <textarea id="appointment-note" name="note" rows={3} maxLength={500} className={fieldClass} aria-describedby="appointment-note-hint" />
-        <p id="appointment-note-hint" className="mt-1.5 text-[13px] text-ink/70">
+        <p id="appointment-note-hint" className="mt-2 text-[14px] leading-relaxed text-ink/70">
           Please don’t include symptoms or other medical details. The clinic will discuss these with you by phone.
         </p>
       </div>
@@ -142,8 +152,8 @@ export function AppointmentRequestForm({ clinics, defaultClinic }: { clinics: Cl
         <input id="appointment-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <label className="flex items-start gap-3 text-[14px] leading-relaxed sm:col-span-2">
-        <input name="consent" type="checkbox" required className="mt-1 size-4 shrink-0 accent-teal" />
+      <label className="flex items-start gap-3 text-[15px] leading-relaxed sm:col-span-2">
+        <input name="consent" type="checkbox" required className="mt-1 size-[18px] shrink-0 accent-teal" />
         <span>
           I agree to be contacted by the clinic by phone or email about this request. See our{' '}
           <Link href="/privacy" className="underline decoration-ink/30 underline-offset-4 hover:text-teal-text">privacy policy</Link>.
@@ -162,7 +172,7 @@ export function AppointmentRequestForm({ clinics, defaultClinic }: { clinics: Cl
         >
           {sending ? 'Sending…' : 'Request an appointment'}
         </button>
-        <p className="mt-3 text-[13px] text-ink/70">For urgent medical concerns, call 911 or go to the nearest emergency department.</p>
+        <p className="mt-4 text-[14px] leading-relaxed text-ink/70">For urgent medical concerns, call 911 or go to the nearest emergency department.</p>
       </div>
     </form>
   )
